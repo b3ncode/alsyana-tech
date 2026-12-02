@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block topbar %}<h1>{{ title }}</h1>{% endblock %}
+{% block extra_css %}
+  <style>
+    .account-card { max-width: 760px; margin: 0 auto; padding: 0; overflow: hidden; }
+    .account-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 22px 26px;
+      border-bottom: 1px solid #e8edf3;
+      background: linear-gradient(110deg, #f8fbff, #fff);
+    }
+    .account-heading-icon {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: #eaf3ff;
+      color: #0468d7;
+    }
+    .account-heading h2 { margin: 0 0 4px; color: #20344a; font-size: 20px; }
+    .account-heading p { margin: 0; color: #697889; font-size: 14px; line-height: 1.6; }
+    .account-form { padding: 24px 26px 26px; }
+    .account-form .form-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 0 0 22px;
+      padding: 12px 14px;
+      border: 1px solid #d8e9fa;
+      border-radius: 10px;
+      background: #f3f8fe;
+      color: #405b77;
+      line-height: 1.65;
+    }
+    .account-form .form-notice .material-symbols-rounded { color: #0468d7; }
+    .account-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+    .account-field { min-width: 0; }
+    .account-field label { display: block; margin: 0 0 7px; color: #26384b; font-size: 14px; font-weight: 800; }
+    .account-field input {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid #cfd9e5;
+      border-radius: 9px;
+      padding: 10px 12px;
+      background: #fff;
+      color: #1f2937;
+      font: inherit;
+      transition: border-color .16s ease, box-shadow .16s ease;
+    }
+    .account-field input:hover { border-color: #9db8d3; }
+    .account-field input:focus { outline: none; border-color: #0468d7; box-shadow: 0 0 0 3px rgba(4,104,215,.11); }
+    .account-password-wrap { position: relative; height: 46px; }
+    .account-password-wrap input {
+      height: 46px;
+      padding-right: 52px;
+      padding-left: 12px;
+    }
+    .account-password-wrap input::-ms-reveal,
+    .account-password-wrap input::-ms-clear {
+      display: none;
+    }
+    .account-password-toggle,
+    form .account-password-toggle {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      width: 34px;
+      height: 34px;
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      transform: translateY(-50%);
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #64758a;
+      cursor: pointer;
+    }
+    .account-password-toggle:hover,
+    form .account-password-toggle:hover {
+      transform: translateY(-50%);
+      background: #edf4fb;
+      color: #0468d7;
+    }
+    .account-password-toggle:focus-visible { outline: 2px solid #0468d7; outline-offset: 1px; }
+    .account-field .helptext { display: block; margin-top: 7px; line-height: 1.55; }
+    .account-field .errorlist { margin-top: 8px; }
+    .account-errors { margin: 0 0 18px; }
+    .account-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #edf1f5; }
+    .account-actions .btn, .account-actions button { min-height: 44px; }
+    .account-actions .btn { display: inline-flex; align-items: center; justify-content: center; }
+    @media (max-width: 600px) {
+      .account-heading { padding: 18px; }
+      .account-form { padding: 18px; }
+      .account-fields { grid-template-columns: 1fr; gap: 16px; }
+      .account-actions { display: grid; grid-template-columns: 1fr; }
+      .account-actions .btn, .account-actions button { width: 100%; }
+    }
+  </style>
+{% endblock %}
+{% block content %}
+  <section class="page-card account-card">
+    <header class="account-heading">
+      <div class="account-heading-icon"><span class="material-symbols-rounded">{% if target %}lock_reset{% else %}person_add{% endif %}</span></div>
+      <div>
+        <h2>{% if target %}تحديث بيانات الدخول{% else %}إنشاء حساب مستخدم{% endif %}</h2>
+        <p>{% if target %}تعيين كلمة مرور جديدة للمستخدم {{ target.username }}.{% else %}أدخل اسم المستخدم وكلمة المرور لإضافة حساب جديد للنظام.{% endif %}</p>
+      </div>
+    </header>
+    <form class="account-form" method="post">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="account-errors">{{ form.non_field_errors }}</div>
+      {% endif %}
+      <div class="form-notice">
+        <span class="material-symbols-rounded">info</span>
+        <span>كلمة المرور 8 أحرف على الأقل، وليست أرقامًا فقط أو كلمة شائعة.</span>
+      </div>
+      <div class="account-fields">
+        {% for field in form %}
+          {% if field.is_hidden %}
+            {{ field }}
+          {% else %}
+            <div class="account-field">
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {% if field.field.widget.input_type == "password" %}
+                <div class="account-password-wrap">
+                  {{ field }}
+                  <button class="account-password-toggle" type="button" data-password-toggle title="إظهار كلمة المرور" aria-label="إظهار كلمة المرور">
+                    <span class="material-symbols-rounded">visibility</span>
+                  </button>
+                </div>
+              {% else %}
+                {{ field }}
+              {% endif %}
+              {% if field.help_text %}<span class="helptext">{{ field.help_text }}</span>{% endif %}
+              {% if field.errors %}{{ field.errors }}{% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <div class="account-actions">
+        <button class="icon-btn" type="submit"><span class="material-symbols-rounded">save</span>حفظ</button>
+        <a class="btn secondary icon-btn" href="{% url 'user_list' %}"><span class="material-symbols-rounded">arrow_forward</span>رجوع للمستخدمين</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

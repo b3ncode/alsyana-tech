@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}المستخدمون{% endblock %}
+{% block topbar %}<h1>إدارة المستخدمين</h1>{% endblock %}
+{% block extra_css %}
+  <style>
+    .users-toolbar { display: flex; justify-content: flex-end; margin-bottom: 18px; }
+    .users-table { width: 100%; min-width: 540px; border-collapse: separate; border-spacing: 0; }
+    .users-table th { background: #f7f9fc; color: #617184; padding: 12px; border-bottom: 1px solid #dde5ed; }
+    .users-table td { padding: 14px 12px; border-bottom: 1px solid #edf1f5; }
+    .role { display: inline-block; border-radius: 999px; background: #eaf3ff; color: #0764c7; padding: 5px 10px; font-size: 13px; font-weight: 800; }
+    .role.user { background: #eef1f4; color: #52616f; }
+    @media (max-width: 600px) {
+      .users-table, .users-table tbody { display: block; width: 100%; }
+      .users-table { min-width: 0; }
+      .users-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .users-table tbody tr {
+        display: block;
+        margin-bottom: 12px;
+        padding: 4px 12px;
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        background: #fff;
+      }
+      .users-table td {
+        display: grid;
+        grid-template-columns: minmax(88px, 35%) minmax(0, 1fr);
+        gap: 8px;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid #edf1f5;
+        overflow-wrap: anywhere;
+      }
+      .users-table td::before {
+        content: attr(data-label);
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .users-table td:last-child { border-bottom: 0; }
+    }
+  </style>
+{% endblock %}
+{% block content %}
+  <section class="page-card">
+    <div class="users-toolbar"><a class="btn icon-btn" href="{% url 'user_add' %}"><span class="material-symbols-rounded">person_add</span>مستخدم جديد</a></div>
+    <div class="table-wrap">
+      <table class="users-table">
+        <thead><tr><th>اسم المستخدم</th><th>النوع</th><th>كلمة المرور</th></tr></thead>
+        <tbody>
+          {% for u in users %}
+          <tr>
+            <td data-label="اسم المستخدم"><strong>{{ u.username }}</strong></td>
+            <td data-label="النوع">{% if u.is_superuser %}<span class="role">مدير</span>{% else %}<span class="role user">مستخدم عادي</span>{% endif %}</td>
+            <td data-label="كلمة المرور"><a class="table-link" href="{% url 'user_password' u.id %}"><span class="material-symbols-rounded">lock_reset</span>إعادة تعيين</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

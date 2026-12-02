@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}تعذر الحذف{% endblock %}
+{% block topbar %}<h1>تعذر الحذف</h1>{% endblock %}
+{% block extra_css %}
+  <style>
+    .blocked-content { display: flex; align-items: flex-start; gap: 12px; }
+    .blocked-icon { color: #d64545; font-size: 36px; }
+    .blocked-content h2 { margin-top: 0; }
+    .blocked-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    @media (max-width: 520px) {
+      .blocked-actions { display: grid; grid-template-columns: 1fr; }
+      .blocked-actions .btn { justify-content: center; }
+    }
+  </style>
+{% endblock %}
+{% block content %}
+  <section class="page-card">
+    <div class="blocked-content">
+      <span class="material-symbols-rounded blocked-icon">error</span>
+      <div>
+        <h2>ما قدرنا نحذف</h2>
+        <p>{{ what }}، فما اتحذف عشان ما نفقد سجل الصيانة.</p>
+        <div class="blocked-actions">
+          <a class="btn icon-btn" href="{% url 'ticket_list' %}"><span class="material-symbols-rounded">build</span>رجوع للطلبات</a>
+          <a class="btn secondary icon-btn" href="{% url 'customer_list' %}"><span class="material-symbols-rounded">group</span>رجوع للعملاء</a>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

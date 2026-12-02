@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}طلب صيانة جديد{% endblock %}
+{% block topbar %}<h1>إضافة طلب صيانة</h1>{% endblock %}
+{% block content %}
+  <section class="page-card">
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="icon-btn" type="submit"><span class="material-symbols-rounded">save</span>حفظ</button>
+      <a class="btn secondary icon-btn" href="{% url 'ticket_list' %}"><span class="material-symbols-rounded">arrow_forward</span>رجوع للقائمة</a>
+    </form>
+  </section>
+{% endblock %}

@@ -1,0 +1,304 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تسجيل الدخول |الصيانه تـكـ</title>
+  <link rel="icon" type="image/png" href="{% static 'repairs/icon.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..120,400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 0;
+      background: #f3f6fa;
+      color: #1d2b3f;
+      font-family: "Google Sans Flex", "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+    .login-shell {
+      width: min(960px, calc(100% - 40px));
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      align-items: center;
+      overflow: hidden;
+      border: 1px solid #e3eaf2;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 20px 56px rgba(31,51,74,.09);
+    }
+    .login-brand {
+      position: relative;
+      aspect-ratio: 1;
+      margin: 14px;
+      overflow: hidden;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #12304d, #1a456b);
+    }
+    .brand-logo {
+      position: absolute;
+      inset: 12px;
+      width: calc(100% - 24px);
+      height: calc(100% - 24px);
+      display: block;
+      object-fit: contain;
+      border: 1px solid rgba(121,207,255,.22);
+      border-radius: 14px;
+    }
+    .login-form-wrap { display: grid; align-content: center; padding: 48px; }
+    .login-form-wrap h2 { margin: 0 0 10px; font-size: 30px; line-height: 1.3; }
+    .login-form-wrap p { margin: 0 0 28px; color: #68778a; font-size: 15px; line-height: 1.7; }
+    .login-form-wrap label { display: block; margin: 18px 0 8px; color: #34445a; font-size: 14px; font-weight: 700; }
+    .login-form-wrap input {
+      width: 100%;
+      height: 52px;
+      border: 1px solid #d6dfeb;
+      border-radius: 12px;
+      padding: 11px 14px;
+      background: #fbfcfe;
+      color: #1d2b3f;
+      font-family: inherit;
+      font-size: 15px;
+      transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .login-form-wrap input:focus {
+      outline: none;
+      border-color: #2672c9;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(38,114,201,.12);
+    }
+    .password-wrap { position: relative; height: 52px; }
+    .password-wrap input {
+      height: 52px;
+      padding-right: 48px;
+      padding-left: 14px;
+    }
+    .password-wrap input::-ms-reveal,
+    .password-wrap input::-ms-clear,
+    .password-wrap input::-webkit-credentials-auto-fill-button,
+    .password-wrap input::-webkit-textfield-decoration-container {
+      display: none;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .password-toggle {
+      position: absolute;
+      right: 7px !important;
+      left: auto !important;
+      top: 50%;
+      width: 38px;
+      height: 38px;
+      transform: translateY(-50%);
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #68778a;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 1;
+    }
+    .login-form-wrap .password-wrap .password-toggle {
+      width: 38px;
+      height: 38px;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #68778a;
+      box-shadow: none;
+      transform: translateY(-50%);
+    }
+    .login-form-wrap .password-wrap .password-toggle:hover {
+      background: #eef4fa;
+      color: #1d66b5;
+      transform: translateY(-50%);
+    }
+    .password-toggle:focus-visible,
+    .login-form-wrap button:focus-visible {
+      outline: 3px solid rgba(38,114,201,.28);
+      outline-offset: 3px;
+    }
+    .login-shell { animation: login-in .45s ease both; }
+    @keyframes login-in {
+      from { opacity: 0; transform: translateY(16px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .login-form-wrap button {
+      width: 100%;
+      min-height: 52px;
+      margin-top: 26px;
+      border: 0;
+      border-radius: 12px;
+      background: #1768b7;
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .18s ease, transform .18s ease;
+    }
+    .login-form-wrap button[type="submit"]:hover {
+      background: #125a9f;
+      transform: translateY(-1px);
+    }
+    .errorlist {
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      border: 1px solid #f3ceca;
+      border-radius: 10px;
+      background: #fff6f5;
+      color: #a52c24;
+      list-style: none;
+    }
+    .splash-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(19,185,255,.16), transparent 22rem),
+        linear-gradient(145deg, #0b1f33, #123b63);
+      color: #fff;
+      opacity: 1;
+      transition: opacity .35s ease, visibility .35s ease;
+    }
+    .splash-enabled .splash-screen { display: grid; }
+    .splash-screen.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+    .splash-content { display: grid; justify-items: center; gap: 16px; }
+    .splash-mark {
+      width: 76px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #075cc1, #13b9ff);
+      box-shadow: 0 16px 42px rgba(19,185,255,.28);
+      font-size: 25px;
+      font-weight: 850;
+      animation: splash-pulse 1.15s ease-in-out infinite alternate;
+    }
+    .splash-name { font-size: 24px; font-weight: 850; }
+    .splash-name span { color: #79cfff; }
+    .splash-caption { margin-top: -10px; color: #bfd1e2; font-size: 14px; }
+    .splash-loader { width: 112px; height: 3px; overflow: hidden; border-radius: 4px; background: rgba(255,255,255,.16); }
+    .splash-loader::after {
+      content: "";
+      display: block;
+      width: 42%;
+      height: 100%;
+      border-radius: inherit;
+      background: #64c8ff;
+      animation: splash-progress .8s ease-in-out infinite alternate;
+    }
+    @keyframes splash-pulse { to { transform: translateY(-4px) scale(1.03); } }
+    @keyframes splash-progress { to { transform: translateX(140%); } }
+    .material-symbols-rounded { font-family: "Material Symbols Rounded"; vertical-align: middle; }
+    @media (max-width: 700px) {
+      body { display: block; padding: 16px 0; }
+      .login-shell { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; }
+      .login-brand { width: min(100% - 24px, 360px); justify-self: center; margin: 12px 12px 0; }
+      .login-form-wrap { padding: 28px 32px 36px; }
+    }
+    @media (max-width: 360px) {
+      .login-shell { width: calc(100% - 20px); border-radius: 16px; }
+      .login-brand { width: calc(100% - 24px); }
+      .login-form-wrap { padding: 22px 18px; }
+      .login-form-wrap h2 { font-size: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      .splash-screen { transition-duration: .15s; }
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        if (!window.sessionStorage.getItem("repairtrack-splash-seen-v2")) {
+          window.sessionStorage.setItem("repairtrack-splash-seen-v2", "1");
+          document.documentElement.classList.add("splash-enabled");
+        }
+      } catch (error) {
+        document.documentElement.classList.add("splash-enabled");
+      }
+    
+    })();
+  </script>
+</head>
+<body>
+  <div class="splash-screen" id="splash-screen" role="status" aria-live="polite" aria-label="جارٍ تحميل RepairTrack">
+    <div class="splash-content">
+      <div class="splash-mark">ST</div>
+      <div class="splash-name">الصبانه<span> </span><span>تك</span></div>
+      <div class="splash-caption">نجهز مساحة عملك</div>
+      <div class="splash-loader" aria-hidden="true"></div>
+    </div>
+  </div>
+  <main class="login-shell">
+    <section class="login-brand">
+      <img class="brand-logo" src="{% static 'repairs/icon.png' %}" alt="الصيانه تك">
+     
+    </section>
+    <section class="login-form-wrap">
+      <h2>تسجيل الدخول</h2>
+      <p>أدخل بيانات حسابك للمتابعة.</p>
+      {% if form.non_field_errors %}{{ form.non_field_errors }}{% endif %}
+      <form method="post">
+        {% csrf_token %}
+        <label for="{{ form.username.id_for_label }}">اسم المستخدم</label>
+        {{ form.username }}
+        {% if form.username.errors %}{{ form.username.errors }}{% endif %}
+        <label for="{{ form.password.id_for_label }}">كلمة المرور</label>
+        <div class="password-wrap">
+          {{ form.password }}
+          <button class="password-toggle" type="button" id="password-toggle" title="إظهار كلمة المرور" aria-label="إظهار كلمة المرور">
+            <span class="material-symbols-rounded">visibility</span>
+          </button>
+        </div>
+        {% if form.password.errors %}{{ form.password.errors }}{% endif %}
+        <button type="submit">دخول</button>
+      </form>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var splash = document.getElementById("splash-screen");
+      if (splash) {
+        window.setTimeout(function () {
+          splash.classList.add("is-leaving");
+          document.documentElement.classList.remove("splash-enabled");
+          window.setTimeout(function () { splash.remove(); }, 400);
+        }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 300 : 950);
+      }
+
+      var toggle = document.getElementById("password-toggle");
+      var input = document.querySelector(".password-wrap input");
+      if (!toggle || !input) return;
+      toggle.addEventListener("click", function () {
+        var show = input.type === "password";
+        input.type = show ? "text" : "password";
+        toggle.querySelector(".material-symbols-rounded").textContent = show ? "visibility_off" : "visibility";
+        toggle.title = show ? "إخفاء كلمة المرور" : "إظهار كلمة المرور";
+        toggle.setAttribute("aria-label", toggle.title);
+        input.focus();
+      });
+
+      var loginForm = document.querySelector(".login-form-wrap form");
+      loginForm.addEventListener("submit", function () {
+        var button = loginForm.querySelector("button[type='submit']");
+        if (!button) return;
+        button.disabled = true;
+        button.textContent = "جارٍ تسجيل الدخول...";
+      });
+    })();
+  </script>
+</body>
+</html>

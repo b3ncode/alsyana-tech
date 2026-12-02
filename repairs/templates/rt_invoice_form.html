@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}فاتورة جديدة{% endblock %}
+{% block topbar %}<h1>فاتورة الطلب رقم {{ ticket.id }}</h1>{% endblock %}
+{% block extra_css %}
+  <style>
+    .invoice-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(260px, .75fr);
+      gap: 20px;
+    }
+    .invoice-summary {
+      background: linear-gradient(135deg, #0468d7, #234a88);
+      color: #fff;
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .invoice-summary h2 { margin: 0 0 18px; font-size: 17px; }
+    .summary-row {
+      display: grid;
+      grid-template-columns: 82px minmax(0, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+      line-height: 1.55;
+    }
+    .summary-row span:first-child { color: #cfe3ff; font-weight: 700; }
+    .invoice-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .invoice-form-grid p { margin: 0; }
+    .invoice-form-grid p:last-child { grid-column: 1 / -1; }
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    @media (max-width: 900px) {
+      .invoice-layout { grid-template-columns: 1fr; }
+      .invoice-form-grid { grid-template-columns: 1fr; }
+      .form-actions { flex-direction: column; }
+      .form-actions .btn, .form-actions button { width: 100%; text-align: center; }
+    }
+    .summary-row strong { min-width: 0; overflow-wrap: anywhere; }
+  </style>
+{% endblock %}
+{% block content %}
+  <div class="invoice-layout">
+    <section class="page-card">
+      <form method="post">
+        {% csrf_token %}
+        <div class="invoice-form-grid">
+          {{ form.as_p }}
+        </div>
+        <div class="form-actions">
+          <button class="icon-btn" type="submit"><span class="material-symbols-rounded">receipt_long</span>حفظ وعرض الفاتورة</button>
+          <a class="btn secondary icon-btn" href="{% url 'ticket_list' %}"><span class="material-symbols-rounded">arrow_forward</span>رجوع للقائمة</a>
+        </div>
+      </form>
+    </section>
+
+    <aside class="invoice-summary">
+      <h2>ملخص الطلب</h2>
+      <div class="summary-row"><span>العميل</span><strong>{{ ticket.device.customer.name }}</strong></div>
+      <div class="summary-row"><span>الجهاز</span><strong>{{ ticket.device.brand }} {{ ticket.device.model }}</strong></div>
+      {% if ticket.device.serial_number %}
+      <div class="summary-row"><span>التسلسلي</span><strong>{{ ticket.device.serial_number }}</strong></div>
+      {% endif %}
+      <div class="summary-row"><span>المشكلة</span><strong>{{ ticket.reported_issue }}</strong></div>
+    </aside>
+  </div>
+{% endblock %}

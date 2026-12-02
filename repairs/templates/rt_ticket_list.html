@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}طلبات الصيانة{% endblock %}
+{% block topbar %}<h1>طلبات الصيانة</h1>{% endblock %}
+{% block extra_css %}
+  <title>طلبات الصيانة</title>
+  <link rel="icon" type="image/png" href="{% static 'repairs/icon.png' %}">
+  <style>
+    .tickets-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .tickets-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+    .tickets-table th { background: #f7f9fc; color: #617184; padding: 12px; border-bottom: 1px solid #dde5ed; white-space: nowrap; }
+    .tickets-table td { padding: 13px 12px; border-bottom: 1px solid #edf1f5; vertical-align: middle; }
+    .tickets-table tbody tr:hover td { background: #fbfdff; }
+    .ticket-id { color: var(--primary); font-weight: 800; direction: ltr; }
+    .issue-cell { max-width: 280px; line-height: 1.55; }
+    .status-form { display: flex; align-items: center; gap: 6px; }
+    .status-form select { width: 145px; min-height: 38px; padding: 7px 9px; }
+    .status-form button { min-height: 38px; padding: 7px 11px; }
+    .table-link { display: inline-flex; align-items: center; gap: 5px; color: var(--primary); font-weight: 750; text-decoration: none; white-space: nowrap; }
+    .delete-button { background: #fff; color: #c33; border: 1px solid #eccaca; padding: 8px 10px; white-space: nowrap; }
+    .empty-state { text-align: center; color: var(--muted); padding: 38px 12px !important; }
+    .tickets-table tbody tr { transition: background .16s ease, transform .16s ease; }
+    .tickets-table tbody tr:hover { transform: scale(1.002); }
+    .status-form select { transition: border-color .16s ease, box-shadow .16s ease; cursor: pointer; }
+    .status-form select:hover { border-color: #91b8df; }
+    .delete-button:hover { background: #fff2f2; border-color: #dfa0a0; color: #a91f1f; }
+    .table-link { border-radius: 7px; padding: 6px 4px; }
+    .table-link:hover { background: var(--primary-soft); }
+    @media (max-width: 1280px) {
+      .tickets-toolbar { align-items: flex-start; }
+      .tickets-table, .tickets-table tbody { display: block; width: 100%; }
+      .tickets-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .tickets-table tbody tr {
+        display: block;
+        margin: 0 0 14px;
+        padding: 4px 14px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 5px 16px rgba(31,41,55,.04);
+      }
+      .tickets-table tbody tr:hover { transform: none; }
+      .tickets-table tbody tr:hover td { background: transparent; }
+      .tickets-table td {
+        display: grid;
+        grid-template-columns: minmax(76px, 26%) minmax(0, 1fr);
+        gap: 10px;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid #edf1f5;
+        overflow-wrap: anywhere;
+      }
+      .tickets-table td::before {
+        content: attr(data-label);
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .tickets-table td:last-child { border-bottom: 0; }
+      .tickets-table .status-form {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px;
+        min-width: 0;
+      }
+      .tickets-table .status-form select { width: 100%; min-width: 0; }
+      .tickets-table .status-form button { white-space: nowrap; }
+      .tickets-table .empty-state { display: block; text-align: center; padding: 22px 10px !important; }
+      .tickets-table .empty-state::before { content: none; }
+    }
+    @media (max-width: 480px) {
+      .tickets-table tbody tr { padding-right: 11px; padding-left: 11px; }
+      .tickets-table td { grid-template-columns: minmax(64px, 25%) minmax(0, 1fr); gap: 7px; }
+      .tickets-table .status-form { grid-template-columns: minmax(0, 1fr); }
+      .tickets-table .status-form button { justify-content: center; }
+      .tickets-table .table-link { white-space: normal; }
+    }
+  </style>
+{% endblock %}
+{% block content %}
+  <section class="page-card">
+    <div class="tickets-toolbar">
+      <div class="page-actions">
+        <a class="btn icon-btn" href="{% url 'ticket_add' %}"><span class="material-symbols-rounded">note_add</span>طلب جديد</a>
+        <a class="btn secondary icon-btn" href="{% url 'customer_add' %}"><span class="material-symbols-rounded">person_add</span>عميل جديد</a>
+        <a class="btn secondary icon-btn" href="{% url 'device_add' %}"><span class="material-symbols-rounded">devices</span>جهاز جديد</a>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="tickets-table">
+        <thead>
+          <tr><th>رقم الطلب</th><th>العميل</th><th>الجهاز</th><th>المشكلة</th><th>الحالة</th><th>الفاتورة</th><th>حذف</th></tr>
+        </thead>
+        <tbody>
+          {% for t, sform in rows %}
+          <tr>
+            <td data-label="رقم الطلب"><span class="ticket-id">#{{ t.id }}</span></td>
+            <td data-label="العميل"><strong>{{ t.device.customer.name }}</strong></td>
+            <td data-label="الجهاز">{{ t.device.brand }} {{ t.device.model }}</td>
+            <td class="issue-cell" data-label="المشكلة">{{ t.reported_issue }}</td>
+            <td data-label="الحالة">
+              <form class="status-form" method="post" action="{% url 'ticket_status' t.id %}">
+                {% csrf_token %}
+                {{ sform.status }}
+                <button type="submit" class="icon-btn"><span class="material-symbols-rounded">save</span>حفظ</button>
+              </form>
+            </td>
+            <td data-label="الفاتورة">
+              {% if t.invoice %}
+                <a class="table-link" href="{% url 'invoice_print' t.invoice.id %}"><span class="material-symbols-rounded">receipt_long</span>عرض وطباعة</a>
+              {% else %}
+                <a class="table-link" href="{% url 'invoice_add' t.id %}"><span class="material-symbols-rounded">add_card</span>إضافة فاتورة</a>
+              {% endif %}
+            </td>
+            <td data-label="حذف">
+              <form method="post" action="{% url 'ticket_delete' t.id %}" data-confirm="تحذف الطلب رقم {{ t.id }} وفاتورته (إن وجدت)؟">
+                {% csrf_token %}
+                <button class="delete-button" type="submit"><span class="material-symbols-rounded">delete</span>حذف</button>
+              </form>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td class="empty-state" colspan="7">لا توجد طلبات صيانة مسجلة حاليًا.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}
