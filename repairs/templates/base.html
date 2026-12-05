@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}الصيانه تك{% endblock %}</title>
+  <title>{% block title %}{% endblock %}</title>
   <link rel="icon" type="image/png" href="{% static 'repairs/icon.png' %}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,12 +52,15 @@
       font-size: 20px;
       font-weight: 800;
       letter-spacing: -.3px;
+      
+      
     }
     .brand-mark {
-      display: block;
-      width: 56px;
+     
+      width: 100px;
       height: auto;
-      border-radius: 12px;
+      
+      align: center;
     }
     .brand span { color: #79b7ff; }
     .side-nav { padding: 18px 12px; }
@@ -479,7 +482,7 @@
       .page-card { border-radius: 11px; }
       .table-wrap { margin-inline: -2px; width: calc(100% + 4px); }
       .page-actions { flex-wrap: nowrap; gap: 6px; }
-      .page-actions .btn { min-width: 0; flex: 1 1 0; white-space: nowrap; padding: 8px 4px; font-size: 13px; gap: 4px; overflow: hidden; }
+      .page-actions .btn { min-width: 0; flex: 1 1 0; white-space: nowrap; font-size: 13px; overflow: hidden; }
       .toast { left: 12px; bottom: 12px; max-width: calc(100% - 24px); }
     }
     @media (max-width: 420px) {
@@ -491,7 +494,7 @@
     @media (max-width: 360px) {
       .page-actions { grid-template-columns: 1fr; }
       
-      .topbar { gap: 8px; padding-right: 10px; padding-left: 10px; }
+      .topbar { padding-right: 10px; padding-left: 10px; }
       .topbar h1 { font-size: 17px; }
     }
     @media print {
@@ -529,7 +532,7 @@
   </div>
   <input class="menu-toggle" type="checkbox" id="menu-toggle">
   <aside class="sidebar">
-    <div class="brand"><img class="brand-mark" src="{% static 'repairs/icon.png' %}" alt="الصيانة تك"><div> الصيانه <span>   </span><span> تـك</span></div></div>
+    <div class="brand"><img class="brand-mark" src="{% static 'repairs/icon.png' %}" alt="الصيانة تك"></div>
     <nav class="side-nav">
       <div class="nav-label">القائمة الرئيسية</div>
       <a href="{% url 'ticket_list' %}" class="{% if request.resolver_match.url_name == 'ticket_list' %}active{% endif %}">

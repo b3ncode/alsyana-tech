@@ -25,11 +25,11 @@ class Device(models.Model):
 
 class RepairTicket(models.Model):
     class Status(models.TextChoices):
-        RECEIVED = "received", "Received"
-        CHECKING = "checking", "Checking"
-        WAITING_PARTS = "waiting_parts", "Waiting for parts"
-        READY = "ready", "Ready"
-        DELIVERED = "delivered", "Delivered"
+        RECEIVED = "تم الاستلام", "تم الاستلام"
+        CHECKING = "جاري الفحص", "جاري الفحص"
+        WAITING_PARTS = "في انتظار قطع غيار", "في انتظار قطع غيار"
+        READY = "جاهز للتسليم", "جاهز للتسليم"
+        DELIVERED = "تم التسليم", "تم التسليم"
 
     device = models.ForeignKey(
         Device, on_delete=models.PROTECT, related_name="tickets"
