@@ -4,6 +4,7 @@ from django.urls import path
 
 from . import views
 
+
 urlpatterns = [
     path("", login_required(views.ticket_list, login_url="/login/"), name="ticket_list"),
     path("add/", login_required(views.ticket_add, login_url="/login/"), name="ticket_add"),
@@ -22,6 +23,8 @@ urlpatterns = [
     path("users/", views.user_list, name="user_list"),
     path("users/add/", views.user_add, name="user_add"),
     path("users/<int:user_id>/password/", views.user_password, name="user_password"),
+    path("chat/", views.admin_chat, name="admin_chat"),
+    
 ]
 
 

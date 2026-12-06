@@ -592,6 +592,9 @@
       <a href="{% url 'user_list' %}" class="{% if request.resolver_match.url_name == 'user_list' or request.resolver_match.url_name == 'user_add' or request.resolver_match.url_name == 'user_password' %}active{% endif %}">
         <span class="nav-icon"><span class="material-symbols-rounded" data-icon="manage_accounts" data-hover-icon="admin_panel_settings">manage_accounts</span></span> المستخدمون
       </a>
+	   <a href="{% url 'admin_chat' %}" class="{% if request.resolver_match.url_name == 'admin_chat' %}active{% endif %}">
+        <span class="nav-icon"><span class="material-symbols-rounded" data-icon="smart_toy" data-hover-icon="robot_2">smart_toy</span></span> المساعد الذكي
+      </a>
       {% endif %}
     </nav>
   </aside>
@@ -721,15 +724,17 @@
         });
       });
 
-      document.querySelectorAll("[data-password-toggle]").forEach(function (toggle) {
+     document.querySelectorAll("[data-password-toggle]").forEach(function (toggle) {
         toggle.addEventListener("click", function () {
           var wrapper = toggle.closest(".account-password-wrap");
           var input = wrapper && wrapper.querySelector("input");
-          var icon = toggle.querySelector(".material-symbols-rounded");
-          if (!input || !icon) return;
+          var eye = toggle.querySelector(".icon-eye");
+          var eyeOff = toggle.querySelector(".icon-eye-off");
+          if (!input || !eye || !eyeOff) return;
           var show = input.type === "password";
           input.type = show ? "text" : "password";
-          icon.textContent = show ? "visibility_off" : "visibility";
+          eye.style.display = show ? "none" : "";
+          eyeOff.style.display = show ? "" : "none";
           toggle.title = show ? "إخفاء كلمة المرور" : "إظهار كلمة المرور";
           toggle.setAttribute("aria-label", toggle.title);
           input.focus();

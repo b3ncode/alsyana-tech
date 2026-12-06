@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block title %}المساعد الذكي{% endblock %}
+{% block topbar %}المساعد الذكي{% endblock %}
+{% block extra_css %}
+<style>
+  .chat-card {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 190px);
+    min-height: 380px;
+  }
+  .chat-hint {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0 0 12px;
+  }
+  #chat-log {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 2px 12px;
+  }
+  .msg {
+    max-width: 78%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    line-height: 1.8;
+    font-size: 15px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .msg.user {
+    align-self: flex-start;
+    background: var(--primary);
+    color: #fff;
+  }
+  .msg.bot {
+    align-self: flex-end;
+    background: #eef3f9;
+    border: 1px solid var(--border);
+  }
+  .msg.thinking { color: var(--muted); }
+  .msg.error {
+    background: #fff2f2;
+    color: #b42318;
+    border-color: #f3c2c2;
+  }
+  .chat-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .chat-row input {
+    flex: 1;
+    border: 1px solid #cfd9e5;
+    border-radius: 9px;
+    padding: 11px 12px;
+    font-family: inherit;
+    font-size: 15px;
+  }
+  .chat-row input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(4, 104, 215, .10);
+  }
+  .chat-row button {
+    border: 0;
+    border-radius: 9px;
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 20px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .chat-row button:hover { background: var(--primary-dark); }
+  .chat-row button:disabled { opacity: .6; cursor: default; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="page-card chat-card">
+  <p class="chat-hint">يساعدك في استخدام النظام ويرى أرقامًا إجمالية فقط، بدون أسماء العملاء أو بياناتهم.</p>
+  <div id="chat-log">
+    <div class="msg bot">أهلًا! أنا مساعد الصيانة تك. اسألني عن النظام أو عن الأرقام الحالية.</div>
+  </div>
+  <div class="chat-row">
+    <input id="chat-input" type="text" placeholder="اكتب سؤالك هنا…" autocomplete="off">
+    <button id="chat-send" type="button">إرسال</button>
+  </div>
+</div>
+<script>
+(function () {
+  var log = document.getElementById("chat-log");
+  var input = document.getElementById("chat-input");
+  var sendBtn = document.getElementById("chat-send");
+  var history = [];
+
+  function addBubble(text, cls) {
+    var div = document.createElement("div");
+    div.className = "msg " + cls;
+    div.textContent = text;
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+    return div;
+  }
+
+  function send() {
+    var text = input.value.trim();
+    if (!text) return;
+    input.value = "";
+    addBubble(text, "user");
+    var thinking = addBubble("يكتب…", "bot thinking");
+    sendBtn.disabled = true;
+    fetch("{% url 'admin_chat' %}", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": "{{ csrf_token }}"
+      },
+      body: JSON.stringify({ message: text, history: history })
+    })
+      .then(function (r) {
+        return r.json().then(function (d) { return { ok: r.ok, data: d }; });
+      })
+      .then(function (res) {
+        thinking.remove();
+        if (res.ok && res.data.reply) {
+          addBubble(res.data.reply, "bot");
+          history.push(["user", text], ["model", res.data.reply]);
+        } else {
+          addBubble(res.data.error || "حدث خطأ غير متوقع", "bot error");
+        }
+      })
+      .catch(function () {
+        thinking.remove();
+        addBubble("تعذر الاتصال بالخادم", "bot error");
+      })
+      .finally(function () {
+        sendBtn.disabled = false;
+        input.focus();
+      });
+  }
+
+  sendBtn.addEventListener("click", send);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") send();
+  });
+  input.focus();
+})();
+</script>
+{% endblock %}
+
+

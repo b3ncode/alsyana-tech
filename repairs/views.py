@@ -10,6 +10,107 @@ from django.db.models.deletion import ProtectedError
 from .forms import CustomerForm, DeviceForm, InvoiceForm, TicketForm, TicketStatusForm
 from .models import Customer, Invoice, RepairTicket
 
+# ===== المساعد الذكي (للمدير فقط) =====
+import json
+import os
+
+from django.db.models import Count
+from django.http import JsonResponse
+
+CHAT_MODEL = "gemini-3.5-flash-lite"
+
+CHAT_SYSTEM = (
+    "أنت «مساعد الصيانة تك» داخل نظام لتتبع صيانة أجهزة اللابتوب، وتتحدث مع مدير النظام. "
+    "أجب دائمًا بالعربية، باختصار ووضوح. "
+    "حالات الطلب في النظام: تم الاستلام، جاري الفحص، في انتظار قطع غيار، جاهز للتسليم، تم التسليم. "
+    "كل طلب مرتبط بجهاز وعميل، ويمكن أن تكون له فاتورة (أجور عمل + قطع غيار). "
+    "الأرقام المعطاة لك (الأعداد الإجمالية، وعدد الطلبات حسب الحالة، وعدد الأجهزة حسب الماركة) ليست بيانات خاصة، اذكرها للمدير بحرية وفسّرها له. "
+    "لا تخترع أرقامًا غير موجودة. "
+    "لا تصل إليك أسماء العملاء أو بياناتهم؛ إذا سُئلت عنها فوضّح ذلك."
+)
+
+
+
+def _chat_stats():
+    """أرقام إجمالية فقط، بدون أسماء أو أي بيانات تعرّف بالعملاء."""
+    rows = (
+        RepairTicket.objects.values("status")
+        .annotate(n=Count("id"))
+        .order_by("status")
+    )
+    by_status = "\n".join("- %s: %s" % (r["status"], r["n"]) for r in rows) or "لا توجد طلبات"
+    brands = (
+        Device.objects.values("brand")
+        .annotate(n=Count("id"))
+        .order_by("-n", "brand")
+    )
+    by_brand = "\n".join("- %s: %s" % (b["brand"], b["n"]) for b in brands) or "لا توجد أجهزة"
+    return (
+        "عدد العملاء: %d\n"
+        "عدد الأجهزة: %d\n"
+        "عدد طلبات الصيانة: %d\n"
+        "الطلبات حسب الحالة:\n%s\n"
+        "الأجهزة حسب النوع (الماركة):\n%s"
+        % (
+            Customer.objects.count(),
+            Device.objects.count(),
+            RepairTicket.objects.count(),
+            by_status,
+            by_brand,
+        )
+    )
+
+
+def _ask_gemini(history):
+    from google import genai
+
+    api_key = os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        return None, "مفتاح Gemini غير موجود. تأكد من متغير البيئة GEMINI_API_KEY ثم أعد تشغيل الخادم."
+    client = genai.Client(api_key=api_key)
+    contents = [
+        {"role": role, "parts": [{"text": text}]} for role, text in history
+    ]
+    try:
+        response = client.models.generate_content(
+            model=CHAT_MODEL,
+            contents=contents,
+            config={
+                "system_instruction": CHAT_SYSTEM
+                + "\n\nأرقام النظام الحالية:\n"
+                + _chat_stats(),
+                "temperature": 0.4,
+                "max_output_tokens": 500,
+            },
+        )
+        return response.text, None
+    except Exception as exc:
+        return None, "تعذر الاتصال بخدمة Gemini: %s" % exc
+
+admin_only = user_passes_test(lambda u: u.is_superuser, login_url="/")
+@admin_only
+def admin_chat(request):
+    if request.method == "POST":
+        try:
+            data = json.loads(request.body.decode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            return JsonResponse({"error": "طلب غير صالح"}, status=400)
+        message = (data.get("message") or "").strip()
+        if not message:
+            return JsonResponse({"error": "الرسالة فارغة"}, status=400)
+        history = []
+        for item in (data.get("history") or [])[-10:]:
+            try:
+                role, text = item
+            except (TypeError, ValueError):
+                continue
+            history.append(("user" if role == "user" else "model", str(text)[:2000]))
+        history.append(("user", message[:2000]))
+        reply, error = _ask_gemini(history)
+        if error:
+            return JsonResponse({"error": error}, status=503)
+        return JsonResponse({"reply": reply})
+    return render(request, "rt_chat.html")
 
 def ticket_list(request):
     tickets = RepairTicket.objects.select_related("device__customer", "invoice")

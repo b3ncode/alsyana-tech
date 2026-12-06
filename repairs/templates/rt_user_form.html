@@ -65,13 +65,15 @@
       display: none;
     }
     .account-password-toggle,
-    form .account-password-toggle {
+    form .account-password-toggle,
+    .page-card form .account-password-toggle {
       position: absolute;
       right: 6px;
       top: 50%;
       width: 34px;
       height: 34px;
       min-height: 0;
+      margin: 0;
       display: grid;
       place-items: center;
       padding: 0;
@@ -83,7 +85,8 @@
       cursor: pointer;
     }
     .account-password-toggle:hover,
-    form .account-password-toggle:hover {
+    form .account-password-toggle:hover,
+    .page-card form .account-password-toggle:hover {
       transform: translateY(-50%);
       background: #edf4fb;
       color: #0468d7;
@@ -132,9 +135,18 @@
               {% if field.field.widget.input_type == "password" %}
                 <div class="account-password-wrap">
                   {{ field }}
-                  <button class="account-password-toggle" type="button" data-password-toggle title="إظهار كلمة المرور" aria-label="إظهار كلمة المرور">
-                    <span class="material-symbols-rounded">visibility</span>
-                  </button>
+                 
+<button class="account-password-toggle" type="button" data-password-toggle title="إظهار كلمة المرور" aria-label="إظهار كلمة المرور">
+  <svg class="icon-eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+    <circle cx="12" cy="12" r="3"/>
+  </svg>
+  <svg class="icon-eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 10 8 10 8a17.8 17.8 0 0 1-2.16 3.19M6.06 6.06A16.9 16.9 0 0 0 2 12s3.5 7 10 7a9.9 9.9 0 0 0 5.94-1.94"/>
+    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+    <line x1="2" y1="2" x2="22" y2="22"/>
+  </svg>
+</button>
                 </div>
               {% else %}
                 {{ field }}
