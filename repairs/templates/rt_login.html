@@ -213,6 +213,31 @@
       .login-form-wrap { padding: 22px 18px; }
       .login-form-wrap h2 { font-size: 24px; }
     }
+    @media (max-width: 600px) {
+      body { padding: 8px 0; }
+      .login-shell { border-radius: 18px; }
+      .login-brand {
+        width: min(calc(100% - 24px), 300px);
+        aspect-ratio: 1.7;
+        margin: 8px auto 0;
+      }
+      .login-form-wrap { padding: 14px 22px 18px; }
+      .login-form-wrap h2 { margin-bottom: 4px; }
+      .login-form-wrap p { margin-bottom: 12px; line-height: 1.5; }
+      .login-form-wrap label { margin: 10px 0 5px; }
+      .login-form-wrap input,
+      .password-wrap,
+      .password-wrap input { height: 44px; }
+      .login-form-wrap button[type="submit"] { min-height: 46px; margin-top: 16px; }
+      .login-form-wrap h2 { font-size: 25px; }
+      .login-form-wrap p { font-size: 14px; }
+      .login-form-wrap label { font-size: 13px; }
+      .login-form-wrap input,
+      .login-form-wrap button { font-size: 14px; }
+    }
+    @media (max-width: 360px) {
+      .login-form-wrap h2 { font-size: 22px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
       .splash-screen { transition-duration: .15s; }

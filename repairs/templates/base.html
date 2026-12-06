@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{% endblock %}</title>
-  <link rel="icon" type="image/png" href="{% static 'repairs/icon.png' %}">
+  <link rel="icon" type="image/webp" href="{% static 'repairs/icon.webp' %}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..120,400..700&display=swap" rel="stylesheet">
@@ -520,6 +520,44 @@
     })();
   </script>
   {% block extra_css %}{% endblock %}
+  <style>
+    @media screen and (max-width: 600px) {
+      body { font-size: 14px; }
+      .main .topbar h1 { font-size: 18px; }
+      .main .btn,
+      .main button,
+      .main form input,
+      .main form select,
+      .main form textarea { font-size: 14px; }
+      .main .page-card h2,
+      .main .invoice-summary h2 { font-size: 16px; }
+      .main .account-heading h2 { font-size: 17px; }
+      .main .account-heading p,
+      .main .account-field label { font-size: 13px; }
+      .main .role { font-size: 12px; }
+      .main .invoice-page { font-size: 14px; }
+      .main .invoice-page .invoice-title { font-size: 16px; }
+      .main .invoice-page .invoice-number { font-size: 13px; }
+      .main .invoice-page .detail-card h2 { font-size: 14px; }
+      .main .invoice-page .total td { font-size: 16px; }
+      .main .invoice-page .amount { font-size: 12px; }
+    }
+    @media screen and (max-width: 360px) {
+      body { font-size: 13px; }
+      .main .topbar h1 { font-size: 16px; }
+      .main .btn,
+      .main button,
+      .main form input,
+      .main form select,
+      .main form textarea { font-size: 13px; }
+      .main .page-card h2,
+      .main .invoice-summary h2 { font-size: 15px; }
+      .main .account-heading h2 { font-size: 16px; }
+      .main .invoice-page .invoice-title { font-size: 15px; }
+      .main .invoice-page .invoice-number { font-size: 12px; }
+      .main .invoice-page .total td { font-size: 15px; }
+    }
+  </style>
 </head>
 <body>
   <div class="splash-screen" id="splash-screen" role="status" aria-live="polite" aria-label="جارٍ تحميل الصيانه تك">
@@ -532,7 +570,7 @@
   </div>
   <input class="menu-toggle" type="checkbox" id="menu-toggle">
   <aside class="sidebar">
-    <div class="brand"><img class="brand-mark" src="{% static 'repairs/icon.png' %}" alt="الصيانة تك"></div>
+    <div class="brand"><img class="brand-mark" src="{% static 'repairs/icon.webp' %}" alt="الصيانة تك"></div>
     <nav class="side-nav">
       <div class="nav-label">القائمة الرئيسية</div>
       <a href="{% url 'ticket_list' %}" class="{% if request.resolver_match.url_name == 'ticket_list' %}active{% endif %}">
