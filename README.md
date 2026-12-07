@@ -1,34 +1,76 @@
-# الصيانة تك - نظام متابعة صيانة أجهزة الكمبيوتر و اللابتوب والاجهزه التقنية 
+# 🔧 الصيانة تك | Al-Siyana Tech
 
-تطبيق ويب بإطار Django لإدارة تذاكر الصيانة والعملاء والأجهزة والفواتير. مشروع شخصي لعرض مهاراتي، مبني على سير العمل الحقيقي في محل صيانة.
+نظام ويب عربي (RTL) لإدارة ورشة صيانة أجهزة: تسجيل العملاء والأجهزة وطلبات الإصلاح، متابعة حالة كل طلب، فواتير جاهزة للطباعة، تنبيهات فورية للمدير، ومساعد ذكي يعمل بالذكاء الاصطناعي.
 
-الموقع التجريبي (بيانات وهمية فقط): https://bencode.pythonanywhere.com
-حساب الزائر: new / user1234
-يمكن للزائر تصفح البيانات والسجلات فقط لا يمكنه التعديل او الاضافه أو الحذف. 
+An Arabic (RTL) web app for running a device-repair shop: register customers and devices, track repair tickets, print invoices, get live admin notifications, and chat with a built-in AI assistant.
 
-## المميزات
+## 🔗 العرض المباشر | Live Demo
 
-- العملاء والأجهزة وتذاكر الصيانة
-- فواتير قابلة للطباعة
-- حسابات مستخدمين بصلاحيات
-- قفل تسجيل الدخول بعد محاولات خاطئة متكررة (django-axes)
-- واجهة تدعم العربية
-- اضافه شات لمساعده المدير.
-- إضافة شات لمساعدة الزوار
+**https://bencode.pythonanywhere.com**
 
-## التقنيات
+| الحساب / Account | اسم المستخدم / Username | كلمة المرور / Password |
+|---|---|---|
+| زائر تجريبي (للاطلاع فقط) / Demo visitor (read-only) | `new` | `user1234` |
 
-Python, Django, SQLite, HTML/CSS, django-axes
+حساب الزائر للاطلاع فقط حتى يستكشف أصحاب العمل النظام بأمان دون تغيير بيانات العرض.
+The visitor account is read-only so employers can explore the system safely.
 
-## التشغيل محلياً
+## 📸 لقطات | Screenshots
 
-1. أنشئ بيئة افتراضية وفعّلها.
-2. ثبّت المكتبات: `pip install -r requirements.txt`
-3. (اختياري) حدد مفتاح سري: `set DJANGO_SECRET_KEY=your-key`
-4. شغّل: `python manage.py migrate`
-5. أنشئ مدير: `python manage.py createsuperuser`
-6. ابدأ: `python manage.py runserver`
+| الرئيسية (كمبيوتر) | الرئيسية (جوال) |
+|:---:|:---:|
+| ![الرئيسية على الكمبيوتر](screenshots/home-desktop.png) | ![الرئيسية على الجوال](screenshots/home-mobile.png) |
 
-## ملاحظة
+| تسجيل الدخول (كمبيوتر) | تسجيل الدخول (جوال) |
+|:---:|:---:|
+| ![تسجيل الدخول على الكمبيوتر](screenshots/login-desktop.png) | ![تسجيل الدخول على الجوال](screenshots/login-mobile.png) |
 
-الموقع التجريبي فيه بيانات وهمية فقط. المشروع للتعلم وعرض الأعمال، مش نظام جاهز للإنتاج.
+| فاتورة جاهزة للطباعة |
+|:---:|
+| ![فاتورة](screenshots/invoice-desktop.png) |
+
+## ✨ المميزات | Features
+
+### بالعربي
+
+- 📋 لوحة طلبات الصيانة: إضافة وتعديل وحذف وتغيير حالة كل طلب
+- 👥 إدارة العملاء والأجهزة وربطها بالطلبات
+- 🧾 فاتورة نهائية لكل طلب بتصميم جاهز للطباعة
+- 🔔 تنبيهات فورية للمدير (جرس + عداد): طلب جديد، جاهز للتسليم، وبدون تحديث منذ ٣ أيام
+- 🤖 مساعدان بالذكاء الاصطناعي (Google Gemini): شات خاص للمدير وشات عام يشرح النظام للزوار
+- 🛡️ حساب زائر محمي: استعراض كامل للاطلاع فقط دون تعديل بيانات العرض
+- 📱 تصميم عربي RTL متجاوب يعمل على الجوال والكمبيوتر
+- 🔐 تسجيل دخول وصلاحيات (مدير / زائر)
+
+### In English
+
+- 📋 Repair-ticket board: add, edit, delete and update the status of every ticket
+- 👥 Customer and device management linked to tickets
+- 🧾 A printable final invoice for every ticket
+- 🔔 Live admin notifications (bell + badge): new tickets, ready-for-pickup, and stale tickets
+- 🤖 Two AI assistants (Google Gemini): a private admin chat and a public visitor chat
+- 🛡️ Protected read-only visitor account for safe demos
+- 📱 Fully responsive Arabic RTL design for phones and desktops
+- 🔐 Login with admin and visitor roles
+
+## 🛠️ التقنيات | Tech Stack
+
+- **Backend:** Python 3 + Django
+- **Database:** SQLite
+- **Frontend:** HTML + CSS + JavaScript (بدون إطار عمل / no JS framework)
+- **AI:** Google Gemini API
+- **Hosting:** PythonAnywhere
+
+## 🚀 التشغيل محليًا | Run Locally
+
+```bash
+pip install django
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+ثم افتح `http://127.0.0.1:8000/` | then open `http://127.0.0.1:8000/`
+
+لتفعيل شات الذكاء الاصطناعي ضع مفتاح Gemini في متغير البيئة `GEMINI_API_KEY` (لا يُكتب المفتاح في الكود إطلاقًا).
+To enable the AI chat, set your Gemini key in the `GEMINI_API_KEY` environment variable (the key never goes into code).
