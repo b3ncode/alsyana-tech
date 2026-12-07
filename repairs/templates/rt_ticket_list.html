@@ -115,11 +115,11 @@
                 <button type="submit" class="icon-btn"><span class="material-symbols-rounded">save</span>حفظ</button>
               </form>
             </td>
-            <td data-label="الفاتورة">
+           <td data-label="الفاتورة">
               {% if t.invoice %}
                 <a class="table-link" href="{% url 'invoice_print' t.invoice.id %}"><span class="material-symbols-rounded">receipt_long</span>عرض وطباعة</a>
               {% else %}
-                <a class="table-link" href="{% url 'invoice_add' t.id %}"><span class="material-symbols-rounded">add_card</span>إضافة فاتورة</a>
+                {% if user.is_superuser %}<a class="table-link" href="{% url 'invoice_add' t.id %}"><span class="material-symbols-rounded">add_card</span>إضافة فاتورة</a>{% else %}—{% endif %}
               {% endif %}
             </td>
             <td data-label="حذف">
