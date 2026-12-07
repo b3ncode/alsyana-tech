@@ -4,6 +4,10 @@ from .models import Customer, Device, Invoice, RepairTicket
 
 
 class TicketForm(forms.ModelForm):
+    device = forms.ModelChoiceField(
+        queryset=Device.objects.all(), label="الجهاز", empty_label="- اختر -"
+    )
+
     class Meta:
         model = RepairTicket
         fields = ["device", "reported_issue", "status"]
@@ -51,6 +55,10 @@ class CustomerForm(forms.ModelForm):
 
 
 class DeviceForm(forms.ModelForm):
+    customer = forms.ModelChoiceField(
+        queryset=Customer.objects.all(), label="العميل", empty_label="- اختر -"
+    )
+
     class Meta:
         model = Device
         fields = ["customer", "brand", "model", "serial_number"]

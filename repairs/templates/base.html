@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{% endblock %}</title>
-  <link rel="icon" type="image/webp" href="{% static 'repairs/icon.webp' %}">
+  <link rel="icon" type="image/png" href="{% static 'repairs/icon.png' %}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..120,400..700&display=swap" rel="stylesheet">
@@ -84,6 +84,25 @@
       font-weight: 700;
       transition: .15s ease;
     }
+    .side-logout { display: none; }
+    .side-logout button {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      margin: 4px 0;
+      padding: 12px 14px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #dfe7ef;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .15s ease;
+    }
+    .side-logout button:hover { background: var(--sidebar-soft); color: #fff; }
     .side-nav a:hover { background: rgba(255,255,255,.07); color: #fff; }
     .side-nav a.active {
       background: var(--primary);
@@ -449,9 +468,10 @@
         margin: 0 -16px 16px;
         padding: 12px 16px;
       }
-      .topbar h1 { min-width: 0; font-size: 20px; line-height: 1.4; }
-      .topbar-user { grid-column: 1 / -1; justify-self: start; }
-      .topbar-user button { max-width: 100%; overflow-wrap: anywhere; }
+      .topbar h1 { min-width: 0; font-size: 20px; line-height: 1.4; grid-column: 3; grid-row: 1; }
+      .topbar-user { grid-column: 2; grid-row: 1; }
+      .topbar-user form { display: none; }
+      .side-logout { display: block; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.10); }
       .page-actions {
         grid-column: 1 / -1;
         display: flex;
@@ -505,6 +525,79 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
       .splash-screen { transition-duration: .15s; }
+    }
+  </style>
+  <style>
+    .notif-wrap { position: relative; }
+    .notif-bell {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: #fff;
+      color: #1768b7;
+      cursor: pointer;
+      transition: background .18s ease, box-shadow .18s ease;
+    }
+    .notif-bell:hover { background: #eef5fd; box-shadow: 0 0 0 4px rgba(23,104,183,.10); }
+    .notif-badge {
+      position: absolute;
+      top: -5px;
+      inset-inline-start: -5px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: #f02849;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+      box-shadow: 0 0 0 2px #fff, 0 2px 6px rgba(240,40,73,.5);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .notif-panel {
+      position: absolute;
+      top: calc(100% + 12px);
+      inset-inline-end: 0;
+      width: min(350px, calc(100vw - 24px));
+      max-height: 430px;
+      overflow: auto;
+      background: #fff;
+      border: 0;
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(31,51,74,.22);
+      z-index: 60;
+    }
+    .notif-head { padding: 14px 18px; font-weight: 800; color: #fff; background: linear-gradient(135deg, #075cc1, #13b9ff); }
+    .notif-summary { display: flex; gap: 8px; padding: 10px 14px; background: #f7fafd; border-bottom: 1px solid #eef2f7; }
+    .notif-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .notif-chip.done { background: #e7f7ec; color: #1d7a3d; }
+    .notif-chip.open { background: #fff4e0; color: #9a6200; }
+    .notif-list { list-style: none; margin: 0; padding: 10px; display: grid; gap: 8px; }
+    .notif-list li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; font-size: 14px; color: #34445a; background: #f8fafc; border-inline-start: 4px solid transparent; }
+    .notif-list li.t-new { border-inline-start-color: #1768b7; }
+    .notif-list li.t-ready { border-inline-start-color: #22a35c; }
+    .notif-list li.t-stale { border-inline-start-color: #e8a13c; }
+    .notif-list li.notif-new { background: #f0f7ff; }
+    .notif-list li.notif-empty { display: block; text-align: center; color: #68778a; background: transparent; }
+    .notif-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: #1768b7; font-size: 20px; box-shadow: 0 2px 6px rgba(31,51,74,.08); }
+    .notif-list li.t-ready .notif-icon { color: #22a35c; }
+    .notif-list li.t-stale .notif-icon { color: #e8a13c; }
+    .notif-time { font-size: 12px; color: #93a1b3; white-space: nowrap; }
+    @media (max-width: 700px) {
+      .notif-panel {
+        position: fixed;
+        top: 70px;
+        inset-inline: 12px;
+        width: auto;
+      }
     }
   </style>
   <script>
@@ -570,7 +663,7 @@
   </div>
   <input class="menu-toggle" type="checkbox" id="menu-toggle">
   <aside class="sidebar">
-    <div class="brand"><img class="brand-mark" src="{% static 'repairs/icon.webp' %}" alt="الصيانة تك"></div>
+    <div class="brand"><img class="brand-mark" src="{% static 'repairs/icon.png' %}" alt="الصيانة تك"></div>
     <nav class="side-nav">
       <div class="nav-label">القائمة الرئيسية</div>
       <a href="{% url 'ticket_list' %}" class="{% if request.resolver_match.url_name == 'ticket_list' %}active{% endif %}">
@@ -596,6 +689,12 @@
         <span class="nav-icon"><span class="material-symbols-rounded" data-icon="smart_toy" data-hover-icon="robot_2">smart_toy</span></span> المساعد الذكي
       </a>
       {% endif %}
+      {% if request.user.is_authenticated %}
+      <form method="post" action="{% url 'logout' %}" class="side-logout">
+        {% csrf_token %}
+        <button type="submit" title="تسجيل الخروج"><span class="nav-icon"><span class="material-symbols-rounded">logout</span></span> خروج — {{ request.user.username }}</button>
+      </form>
+      {% endif %}
     </nav>
   </aside>
   <label class="sidebar-backdrop" for="menu-toggle" aria-label="إغلاق القائمة"></label>
@@ -606,6 +705,17 @@
       {% block topbar %}{% endblock %}
       {% if request.user.is_authenticated %}
       <div class="topbar-user">
+        <div class="notif-wrap">
+          <button type="button" class="notif-bell" id="notif-bell" title="الإشعارات" aria-label="الإشعارات">
+            <span class="material-symbols-rounded">notifications</span>
+          </button>
+          <span class="notif-badge" id="notif-badge" hidden>0</span>
+          <div class="notif-panel" id="notif-panel" hidden>
+            <div class="notif-head">الإشعارات</div>
+            <div class="notif-summary" id="notif-summary"></div>
+            <ul class="notif-list" id="notif-list"></ul>
+          </div>
+        </div>
         <form method="post" action="{% url 'logout' %}">
           {% csrf_token %}
           <button type="submit" title="تسجيل الخروج"><span class="material-symbols-rounded">logout</span>{{ request.user.username }}</button>
@@ -755,9 +865,105 @@
         text.textContent = message;
         toast.classList.add("show");
         clearTimeout(window.appToastTimer);
-        window.appToastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2400);
+        window.appToastTimer = setTimeout(function () { toast.classList.remove("show"); }, 6000);
       };
     })();
   </script>
+  <script>
+    (function () {
+      var bell = document.getElementById("notif-bell");
+      if (!bell) return;
+      var badge = document.getElementById("notif-badge");
+      var panel = document.getElementById("notif-panel");
+      var list = document.getElementById("notif-list");
+      var summary = document.getElementById("notif-summary");
+      var SEEN_KEY = "rt-notif-seen-v1";
+      var lastItems = [];
+      var seen = {};
+      try { seen = JSON.parse(localStorage.getItem(SEEN_KEY) || "{}") || {}; } catch (e) { seen = {}; }
+
+      function relTime(iso) {
+        var mins = Math.floor(Math.max(0, Date.now() - new Date(iso).getTime()) / 60000);
+        if (mins < 1) return "الآن";
+        if (mins < 60) return "منذ " + mins + " د";
+        var hours = Math.floor(mins / 60);
+        if (hours < 24) return "منذ " + hours + " س";
+        return "منذ " + Math.floor(hours / 24) + " يوم";
+      }
+
+      function render(data) {
+        lastItems = data.items || [];
+        summary.innerHTML = "";
+        var chipDone = document.createElement("span");
+        chipDone.className = "notif-chip done";
+        chipDone.textContent = "المكتملة: " + data.done;
+        var chipOpen = document.createElement("span");
+        chipOpen.className = "notif-chip open";
+        chipOpen.textContent = "غير المكتملة: " + data.open;
+        summary.appendChild(chipDone);
+        summary.appendChild(chipOpen);
+        list.innerHTML = "";
+        var unseen = 0;
+        if (!lastItems.length) {
+          var li0 = document.createElement("li");
+          li0.className = "notif-empty";
+          li0.textContent = "لا إشعارات حاليًا";
+          list.appendChild(li0);
+        }
+        lastItems.forEach(function (item) {
+          var isNew = !seen[item.id];
+          if (isNew) unseen++;
+          var li = document.createElement("li");
+          li.className = (item.type || "") + (isNew ? " notif-new" : "");
+          var icon = document.createElement("span");
+          icon.className = "material-symbols-rounded notif-icon";
+          icon.textContent = item.icon;
+          var text = document.createElement("span");
+          text.className = "notif-text";
+          text.textContent = item.text;
+          var time = document.createElement("span");
+          time.className = "notif-time";
+          time.textContent = relTime(item.ts);
+          li.appendChild(icon);
+          li.appendChild(text);
+          li.appendChild(time);
+          list.appendChild(li);
+        });
+        badge.hidden = unseen === 0;
+        badge.textContent = unseen;
+      }
+
+      function load() {
+        fetch("{% url 'notifications_feed' %}")
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) { if (data) render(data); })
+          .catch(function () {});
+      }
+
+      bell.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var opening = panel.hidden;
+        panel.hidden = !opening;
+        if (opening) {
+          lastItems.forEach(function (item) { seen[item.id] = 1; });
+          try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (err) {}
+          badge.hidden = true;
+          var fresh = list.querySelectorAll(".notif-new");
+          for (var i = 0; i < fresh.length; i++) fresh[i].classList.remove("notif-new");
+        }
+      });
+      document.addEventListener("click", function (e) {
+        if (!panel.hidden && !panel.contains(e.target) && e.target !== bell) panel.hidden = true;
+      });
+
+      load();
+      setInterval(load, 60000);
+    })();
+  </script>
+  {% if messages %}
+  <script>
+    window.appToast("{% for message in messages %}{{ message|escapejs }}{% endfor %}");
+  </script>
+  {% endif %}
 </body>
 </html>

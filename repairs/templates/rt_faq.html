@@ -1,0 +1,192 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مساعد الزوار | الصيانة تك</title>
+  <link rel="icon" type="image/png" href="{% static 'repairs/icon.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..120,400..700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: #f3f6fa;
+      color: #1d2b3f;
+      font-family: "Google Sans Flex", "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+    .faq-card {
+      width: min(640px, 100%);
+      height: calc(100vh - 32px);
+      min-height: 380px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #e3eaf2;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 20px 56px rgba(31, 51, 74, .09);
+      padding: 20px;
+    }
+    .faq-head { margin-bottom: 12px; }
+    .faq-head h1 { margin: 0 0 6px; font-size: 20px; color: #20344a; }
+    .faq-head p { margin: 0; color: #697889; font-size: 13px; line-height: 1.7; }
+    #chat-log {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 4px 2px 12px;
+      border-top: 1px solid #eef2f7;
+    }
+    .msg {
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      line-height: 1.8;
+      font-size: 15px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .msg.user {
+      align-self: flex-start;
+      background: #0468d7;
+      color: #fff;
+    }
+    .msg.bot {
+      align-self: flex-end;
+      background: #eef3f9;
+      border: 1px solid #d9e2ec;
+    }
+    .msg.thinking { color: #697889; }
+    .msg.error {
+      background: #fff2f2;
+      color: #b42318;
+      border-color: #f3c2c2;
+    }
+    .chat-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .chat-row input {
+      flex: 1;
+      min-height: 46px;
+      border: 1px solid #cfd9e5;
+      border-radius: 9px;
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 15px;
+    }
+    .chat-row input:focus {
+      outline: none;
+      border-color: #0468d7;
+      box-shadow: 0 0 0 3px rgba(4, 104, 215, .10);
+    }
+    .chat-row button {
+      border: 0;
+      border-radius: 9px;
+      background: #0468d7;
+      color: #fff;
+      padding: 10px 20px;
+      min-height: 46px;
+      font-weight: 700;
+      font-size: 15px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .chat-row button:hover { background: #0358ad; }
+    .chat-row button:disabled { opacity: .6; cursor: default; }
+    .faq-back {
+      margin: 12px 0 0;
+      text-align: center;
+      font-size: 14px;
+    }
+    .faq-back a { color: #0468d7; font-weight: 700; text-decoration: none; }
+    .faq-back a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="faq-card">
+    <header class="faq-head">
+      <h1>مساعد الزوار</h1>
+      <p>اسأل عن نظام «الصيانة تك»: ماذا يفعل وكيف بُني. البيانات في هذا العرض تجريبية، والمساعد يرى أرقامًا إجمالية فقط.</p>
+    </header>
+    <div id="chat-log">
+      <div class="msg bot">أهلًا بك! أنا مساعد الزوار في «الصيانة تك». اسألني عن هذا النظام أو عن الأرقام الحالية.</div>
+    </div>
+    <div class="chat-row">
+      <input id="chat-input" type="text" placeholder="اكتب سؤالك هنا…" autocomplete="off">
+      <button id="chat-send" type="button">إرسال</button>
+    </div>
+    <p class="faq-back"><a href="{% url 'login' %}">الدخول إلى النظام</a></p>
+  </main>
+  <script>
+    (function () {
+      var log = document.getElementById("chat-log");
+      var input = document.getElementById("chat-input");
+      var sendBtn = document.getElementById("chat-send");
+      var history = [];
+
+      function addBubble(text, cls) {
+        var div = document.createElement("div");
+        div.className = "msg " + cls;
+        div.textContent = text;
+        log.appendChild(div);
+        log.scrollTop = log.scrollHeight;
+        return div;
+      }
+
+      function send() {
+        var text = input.value.trim();
+        if (!text) return;
+        input.value = "";
+        addBubble(text, "user");
+        var thinking = addBubble("يكتب…", "bot thinking");
+        sendBtn.disabled = true;
+        fetch("{% url 'faq_chat' %}", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": "{{ csrf_token }}"
+          },
+          body: JSON.stringify({ message: text, history: history })
+        })
+          .then(function (r) {
+            return r.json().then(function (d) { return { ok: r.ok, data: d }; });
+          })
+          .then(function (res) {
+            thinking.remove();
+            if (res.ok && res.data.reply) {
+              addBubble(res.data.reply, "bot");
+              history.push(["user", text], ["model", res.data.reply]);
+            } else {
+              addBubble(res.data.error || "حدث خطأ غير متوقع", "bot error");
+            }
+          })
+          .catch(function () {
+            thinking.remove();
+            addBubble("تعذر الاتصال بالخادم", "bot error");
+          })
+          .finally(function () {
+            sendBtn.disabled = false;
+            input.focus();
+          });
+      }
+
+      sendBtn.addEventListener("click", send);
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") send();
+      });
+      input.focus();
+    })();
+  </script>
+</body>
+</html>

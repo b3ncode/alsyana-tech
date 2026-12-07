@@ -9,6 +9,80 @@ from django.db.models.deletion import ProtectedError
 
 from .forms import CustomerForm, DeviceForm, InvoiceForm, TicketForm, TicketStatusForm
 from .models import Customer, Invoice, RepairTicket
+import datetime
+
+FAQ_DAILY_LIMIT = 20
+
+FAQ_SYSTEM = (
+    "أنت «مساعد الزوار» في موقع تجريبي لنظام تتبع صيانة أجهزة اللابتوب اسمه «الصيانة تك»، أعدّه المطور مشروعًا لعرض مهاراته. "
+    "أجب بلغة سؤال الزائر، باختصار ووضوح. "
+    "عن النظام: إدارة العملاء والأجهزة وطلبات الصيانة والفواتير، وحالات الطلب هي: تم الاستلام، جاري الفحص، في انتظار قطع غيار، جاهز للتسليم، تم التسليم. "
+    "التقنيات: Python وDjango وقاعدة بيانات SQLite، وواجهة عربية بتنسيق RTL، والموقع مستضاف على PythonAnywhere، والمحادثة مدعومة بنموذج Gemini. "
+    "كل البيانات في هذا الموقع تجريبية ووهمية وليست لعملاء حقيقيين. "
+    "يمكنك ذكر الأرقام الإجمالية المعطاة لك فقط، ولا تخترع أرقامًا أو حقائق أخرى. "
+    "لا تصل إليك أسماء العملاء أو بياناتهم؛ إذا سُئلت عنها فوضّح أنها غير متاحة في هذا العرض."
+)
+
+
+def _ask_gemini_faq(history):
+    from google import genai
+
+    api_key = os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        return None, "مفتاح Gemini غير موجود. تأكد من متغير البيئة GEMINI_API_KEY ثم أعد تشغيل الخادم."
+    client = genai.Client(api_key=api_key)
+    contents = [
+        {"role": role, "parts": [{"text": text}]} for role, text in history
+    ]
+    try:
+        response = client.models.generate_content(
+            model=CHAT_MODEL,
+            contents=contents,
+            config={
+                "system_instruction": FAQ_SYSTEM
+                + "\n\nأرقام الموقع الحالية:\n"
+                + _chat_stats(),
+                "temperature": 0.4,
+                "max_output_tokens": 400,
+            },
+        )
+        return response.text, None
+    except Exception as exc:
+        return None, "تعذر الاتصال بخدمة Gemini: %s" % exc
+
+
+def faq_chat(request):
+    if request.method == "POST":
+        try:
+            data = json.loads(request.body.decode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            return JsonResponse({"error": "طلب غير صالح"}, status=400)
+        message = (data.get("message") or "").strip()
+        if not message:
+            return JsonResponse({"error": "الرسالة فارغة"}, status=400)
+        today = datetime.date.today().isoformat()
+        usage = request.session.get("faq_usage") or {}
+        if usage.get("day") != today:
+            usage = {"day": today, "n": 0}
+        if usage["n"] >= FAQ_DAILY_LIMIT:
+            return JsonResponse(
+                {"reply": "وصلت للحد اليومي للأسئلة في هذا العرض التجريبي. جرّب مرة ثانية بكرة!"}
+            )
+        history = []
+        for item in (data.get("history") or [])[-10:]:
+            try:
+                role, text = item
+            except (TypeError, ValueError):
+                continue
+            history.append(("user" if role == "user" else "model", str(text)[:2000]))
+        history.append(("user", message[:2000]))
+        reply, error = _ask_gemini_faq(history)
+        if error:
+            return JsonResponse({"error": error}, status=503)
+        usage["n"] += 1
+        request.session["faq_usage"] = usage
+        return JsonResponse({"reply": reply})
+    return render(request, "rt_faq.html")
 
 # ===== المساعد الذكي (للمدير فقط) =====
 import json
@@ -275,3 +349,70 @@ def user_password(request, user_id):
     else:
         form = _arabic(SetPasswordForm(target))
     return render(request, "rt_user_form.html", {"form": form, "title": "إعادة تعيين كلمة المرور", "target": target})
+# ===== الإشعارات (داخل الموقع) =====
+from datetime import timedelta
+
+from django.contrib.auth.decorators import login_required
+from django.utils import timezone
+
+
+def _days_word(n):
+    if n == 1:
+        return "يوم واحد"
+    if n == 2:
+        return "يومين"
+    if 3 <= n <= 10:
+        return "%d أيام" % n
+    return "%d يومًا" % n
+
+
+@login_required(login_url="/login/")
+def notifications_feed(request):
+    """إشعارات محسوبة لحظيًا من بيانات الطلبات، بلا جداول جديدة."""
+    now = timezone.now()
+    items = []
+
+    # طلبات مستلمة حديثًا (خلال ٤٨ ساعة)
+    recent = RepairTicket.objects.filter(
+        created_at__gte=now - timedelta(hours=48)
+    ).select_related("device__customer")
+    for t in recent:
+        items.append({
+            "id": "new-%d" % t.id,
+            "type": "t-new",
+            "icon": "move_to_inbox",
+            "text": "طلب جديد مستلم: %s (%s) — رقم %d" % (t.device, t.device.customer.name, t.id),
+            "ts": t.created_at.isoformat(),
+        })
+
+    # طلبات جاهزة للتسليم بانتظار العميل
+    ready = RepairTicket.objects.filter(
+        status=RepairTicket.Status.READY
+    ).select_related("device__customer")
+    for t in ready:
+        items.append({
+            "id": "ready-%d" % t.id,
+            "type": "t-ready",
+            "icon": "task_alt",
+            "text": "جاهز للتسليم: %s (%s) — رقم %d" % (t.device, t.device.customer.name, t.id),
+            "ts": t.updated_at.isoformat(),
+        })
+
+    # طلبات غير مسلَّمة بلا تحديث منذ أكثر من ٣ أيام
+    stale_limit = now - timedelta(days=3)
+    stale = RepairTicket.objects.filter(
+        updated_at__lt=stale_limit
+    ).exclude(status=RepairTicket.Status.DELIVERED)
+    for t in stale:
+        days = (now - t.updated_at).days
+        items.append({
+            "id": "stale-%d" % t.id,
+            "type": "t-stale",
+            "icon": "schedule",
+            "text": "بدون تحديث منذ %s (الحالة: %s) — رقم %d" % (_days_word(days), t.get_status_display(), t.id),
+            "ts": t.updated_at.isoformat(),
+        })
+
+    done = RepairTicket.objects.filter(status=RepairTicket.Status.DELIVERED).count()
+    open_count = RepairTicket.objects.exclude(status=RepairTicket.Status.DELIVERED).count()
+    return JsonResponse({"items": items, "done": done, "open": open_count})
