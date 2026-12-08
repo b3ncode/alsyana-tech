@@ -20,25 +20,18 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
+SECRET_KEY = __import__('os').environ.get('DJANGO_SECRET_KEY', 'django-insecure-local-dev-only')
 
+<<<<<<< HEAD
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = Falue
-
-#ALLOWED_HOSTS = [""]
-
-#SECURE_SSL_REDIRECT = True
-#SESSION_COOKIE_SECURE = True
-#CSRF_COOKIE_SECURE = True
-#SESSION_COOKIE_HTTPONLY = True
-#SECURE_HSTS_SECONDS = 31536000
-#SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-#SECURE_HSTS_PRELOAD = True
-#SECURE_CONTENT_TYPE_NOSNIFF = True
-#X_FRAME_OPTIONS = "DENY"
+=======
+# SECURITY WARNING: don't run with debug turned on in production
+DEBUG = False
+>>>>>>> 969e021ef8d21a38f40c187743adbfc825a3e80c
 
 ALLOWED_HOSTS = []
-SECRET_KEY = __import__('os').environ.get('DJANGO_SECRET_KEY', 'django-insecure-local-dev-only')
 
 
 # Application definition
@@ -51,7 +44,6 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'repairs',
-    'axes',
 ]
 
 MIDDLEWARE = [
@@ -60,7 +52,6 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'axes.middleware.AxesMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -94,10 +85,6 @@ DATABASES = {
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
-AUTHENTICATION_BACKENDS = [
-    'axes.backends.AxesStandaloneBackend',
-    'django.contrib.auth.backends.ModelBackend',
-]
 
 
 # Password validation
@@ -145,8 +132,3 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
-from datetime import timedelta
-
-AXES_FAILURE_LIMIT = 10
-AXES_COOLOFF_TIME = timedelta(minutes=15)
-AXES_RESET_ON_SUCCESS = True
