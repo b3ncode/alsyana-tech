@@ -3,7 +3,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <title>مساعد الزوار | الصيانة تك</title>
   <link rel="icon" type="image/png" href="{% static 'repairs/icon.png' %}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,6 +14,7 @@
     body {
       margin: 0;
       min-height: 100vh;
+      min-height: 100dvh;
       display: grid;
       place-items: center;
       padding: 16px;
@@ -24,6 +25,7 @@
     .faq-card {
       width: min(640px, 100%);
       height: calc(100vh - 32px);
+      height: calc(100dvh - 32px);
       min-height: 380px;
       display: flex;
       flex-direction: column;
@@ -46,6 +48,7 @@
       padding: 4px 2px 12px;
       border-top: 1px solid #eef2f7;
     }
+    #chat-log > :first-child { margin-top: auto; }
     .msg {
       max-width: 82%;
       padding: 10px 14px;
@@ -75,17 +78,23 @@
       display: flex;
       gap: 8px;
       margin-top: 12px;
+      align-items: flex-end;
     }
-    .chat-row input {
+    .chat-row textarea {
       flex: 1;
+      min-width: 0;
       min-height: 46px;
       border: 1px solid #cfd9e5;
       border-radius: 9px;
       padding: 11px 12px;
       font-family: inherit;
       font-size: 15px;
+      line-height: 1.6;
+      resize: none;
+      field-sizing: content;
+      max-height: 110px;
     }
-    .chat-row input:focus {
+    .chat-row textarea:focus {
       outline: none;
       border-color: #0468d7;
       box-shadow: 0 0 0 3px rgba(4, 104, 215, .10);
@@ -118,12 +127,13 @@
     <header class="faq-head">
       <h1>مساعد الزوار</h1>
       <p>اسأل عن نظام «الصيانة تك»: ماذا يفعل وكيف بُني. البيانات في هذا العرض تجريبية، والمساعد يرى أرقامًا إجمالية فقط.</p>
+	   <p>تم تصميمي بواسطه محمد ابراهيم لقبه BenCode.</p>
     </header>
     <div id="chat-log">
       <div class="msg bot">أهلًا بك! أنا مساعد الزوار في «الصيانة تك». اسألني عن هذا النظام أو عن الأرقام الحالية.</div>
     </div>
     <div class="chat-row">
-      <input id="chat-input" type="text" placeholder="اكتب سؤالك هنا…" autocomplete="off">
+      <textarea id="chat-input" rows="1" placeholder="اكتب سؤالك هنا…" autocomplete="off"></textarea>
       <button id="chat-send" type="button">إرسال</button>
     </div>
     <p class="faq-back"><a href="{% url 'login' %}">الدخول إلى النظام</a></p>
@@ -183,7 +193,10 @@
 
       sendBtn.addEventListener("click", send);
       input.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") send();
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          send();
+        }
       });
       input.focus();
     })();
