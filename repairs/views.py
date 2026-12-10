@@ -418,3 +418,7 @@ def notifications_feed(request):
     done = RepairTicket.objects.filter(status=RepairTicket.Status.DELIVERED).count()
     open_count = RepairTicket.objects.exclude(status=RepairTicket.Status.DELIVERED).count()
     return JsonResponse({"items": items, "done": done, "open": open_count})
+
+
+def about(request):
+    return render(request, "rt_about.html")

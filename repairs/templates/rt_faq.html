@@ -127,7 +127,6 @@
     <header class="faq-head">
       <h1>مساعد الزوار</h1>
       <p>اسأل عن نظام «الصيانة تك»: ماذا يفعل وكيف بُني. البيانات في هذا العرض تجريبية، والمساعد يرى أرقامًا إجمالية فقط.</p>
-	   <p>تم تصميمي بواسطه محمد ابراهيم لقبه BenCode.</p>
     </header>
     <div id="chat-log">
       <div class="msg bot">أهلًا بك! أنا مساعد الزوار في «الصيانة تك». اسألني عن هذا النظام أو عن الأرقام الحالية.</div>
@@ -136,7 +135,8 @@
       <textarea id="chat-input" rows="1" placeholder="اكتب سؤالك هنا…" autocomplete="off"></textarea>
       <button id="chat-send" type="button">إرسال</button>
     </div>
-    <p class="faq-back"><a href="{% url 'login' %}">الدخول إلى النظام</a></p>
+       <p class="faq-back"><a href="{% url 'about' %}">عن المطور</a> · <a href="{% url 'login' %}">الدخول إلى النظام</a></p>
+	  
   </main>
   <script>
     (function () {

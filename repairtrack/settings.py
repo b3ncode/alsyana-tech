@@ -22,14 +22,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = __import__('os').environ.get('DJANGO_SECRET_KEY', 'django-insecure-local-dev-only')
 
-<<<<<<< HEAD
+
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = Falue
-=======
-# SECURITY WARNING: don't run with debug turned on in production
 DEBUG = False
->>>>>>> 969e021ef8d21a38f40c187743adbfc825a3e80c
+
+# SECURITY WARNING: don't run with debug turned on in production
+
+# 969e021ef8d21a38f40c187743adbfc825a3e80c
 
 ALLOWED_HOSTS = []
 
