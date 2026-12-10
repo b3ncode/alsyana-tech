@@ -43,8 +43,14 @@ urlpatterns = [
     path("users/<int:user_id>/password/", views.user_password, name="user_password"),
     path("chat/", views.admin_chat, name="admin_chat"),
     path("faq/", views.faq_chat, name="faq_chat"),
-    path("faq/", views.faq_chat, name="faq_chat"),
     path("about/", views.about, name="about"),
+    
+
+
+
+
+
+
     
     
     
