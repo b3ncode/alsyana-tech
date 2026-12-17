@@ -71,7 +71,7 @@
       font-size: 19px;
       font-weight: 700;
       letter-spacing: .4px;
-      text-align: rtl;
+      text-align: right;
     }
     .side-nav a {
       display: flex;
@@ -296,8 +296,9 @@
       inset: 0;
       z-index: 1000;
       place-items: center;
+      padding: 24px;
       background:
-        radial-gradient(circle at 50% 40%, rgba(19,185,255,.16), transparent 22rem),
+        radial-gradient(circle at 50% 38%, rgba(19,185,255,.18), transparent 24rem),
         linear-gradient(145deg, #0b1f33, #123b63);
       color: #fff;
       opacity: 1;
@@ -305,23 +306,25 @@
     }
     .splash-enabled .splash-screen { display: grid; }
     .splash-screen.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
-    .splash-content { display: grid; justify-items: center; gap: 16px; }
-    .splash-mark {
-      width: 76px;
-      height: 76px;
+    .splash-content {
       display: grid;
-      place-items: center;
-      border-radius: 22px;
-      background: linear-gradient(135deg, #075cc1, #13b9ff);
-      box-shadow: 0 16px 42px rgba(19,185,255,.28);
-      font-size: 25px;
-      font-weight: 850;
+      justify-items: center;
+      gap: 14px;
+      text-align: center;
+      animation: splash-in .45s ease both;
+    }
+    .splash-logo {
+      width: min(230px, 62vw);
+      max-height: 150px;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 36px rgba(19,185,255,.28));
       animation: splash-pulse 1.15s ease-in-out infinite alternate;
     }
-    .splash-name { font-size: 24px; font-weight: 850; letter-spacing: -.4px; }
+    .splash-name { font-size: 30px; font-weight: 850; line-height: 1.3; letter-spacing: -.4px; }
     .splash-name span { color: #79cfff; }
-    .splash-caption { margin-top: -10px; color: #bfd1e2; font-size: 14px; }
-    .splash-loader { width: 112px; height: 3px; overflow: hidden; border-radius: 4px; background: rgba(255,255,255,.16); }
+    .splash-caption { margin-top: -8px; color: #bfd1e2; font-size: 14px; line-height: 1.7; }
+    .splash-loader { width: 128px; height: 3px; overflow: hidden; border-radius: 4px; background: rgba(255,255,255,.16); }
     .splash-loader::after {
       content: "";
       display: block;
@@ -331,7 +334,11 @@
       background: #64c8ff;
       animation: splash-progress .8s ease-in-out infinite alternate;
     }
-    @keyframes splash-pulse { to { transform: translateY(-4px) scale(1.03); } }
+    @keyframes splash-in {
+      from { opacity: 0; transform: translateY(10px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes splash-pulse { to { transform: translateY(-4px) scale(1.02); } }
     @keyframes splash-progress { to { transform: translateX(140%); } }
     :focus-visible { outline: 3px solid rgba(19,185,255,.38); outline-offset: 2px; }
     .table-link {
@@ -409,6 +416,8 @@
       .page-actions { flex-wrap: nowrap; gap: 6px; }
       .page-actions .btn { min-width: 0; flex: 1 1 0; white-space: nowrap; font-size: 13px; overflow: hidden; padding: 8px 4px; }
       .toast { left: 12px; bottom: 12px; max-width: calc(100% - 24px); }
+      .splash-logo { width: min(200px, 64vw); max-height: 132px; }
+      .splash-name { font-size: 27px; }
     }
     @media (max-width: 420px) {
       .main { padding-right: 12px; padding-left: 12px; }
@@ -419,6 +428,9 @@
     @media (max-width: 360px) {
       .topbar { padding-right: 10px; padding-left: 10px; }
       .topbar h1 { font-size: 17px; }
+      .splash-logo { width: min(176px, 66vw); }
+      .splash-name { font-size: 25px; }
+      .splash-caption { font-size: 13px; }
     }
     @media print {
       body { background: #fff; }
@@ -501,8 +513,8 @@
   <script>
     (function () {
       try {
-        if (!window.sessionStorage.getItem("repairtrack-splash-seen-v2")) {
-          window.sessionStorage.setItem("repairtrack-splash-seen-v2", "1");
+        if (!window.sessionStorage.getItem("repairtrack-splash-seen-v3")) {
+          window.sessionStorage.setItem("repairtrack-splash-seen-v3", "1");
           document.documentElement.classList.add("splash-enabled");
         }
       } catch (error) {
@@ -544,9 +556,9 @@
 <body>
   <div class="splash-screen" id="splash-screen" role="status" aria-live="polite" aria-label="جارٍ تحميل الصيانة تك">
     <div class="splash-content">
-      <div class="splash-mark">ST</div>
+      <img class="splash-logo" src="{% static 'repairs/icon.png' %}" alt="الصيانة تك">
       <div class="splash-name">الصيانة <span>تك</span></div>
-      <div class="splash-caption">نجهز مساحة عملك</div>
+      <div class="splash-caption">نظام إدارة طلبات الصيانة والعملاء والأجهزة والفواتير</div>
       <div class="splash-loader" aria-hidden="true"></div>
     </div>
   </div>
