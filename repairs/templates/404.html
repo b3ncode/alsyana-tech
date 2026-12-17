@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الصفحة غير موجودة | الصيانة تك</title>
+  <link rel="icon" type="image/png" href="{% static 'repairs/icon.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..120,400..700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background: #f3f6fa;
+      color: #1d2b3f;
+      font-family: "Google Sans Flex", "Segoe UI", Tahoma, Arial, sans-serif;
+      text-align: center;
+    }
+    .card {
+      width: min(480px, 100%);
+      padding: 36px 24px;
+      border: 1px solid #e3eaf2;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 20px 56px rgba(31, 51, 74, .09);
+    }
+    h1 { margin: 0; font-size: 64px; line-height: 1.1; color: #0468d7; }
+    p { margin: 10px 0 0; font-size: 16px; line-height: 1.8; color: #52616f; }
+    a {
+      min-height: 48px;
+      margin-top: 22px;
+      padding: 0 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: #0468d7;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+      text-decoration: none;
+    }
+    a:hover { background: #0358ad; }
+    @media (max-width: 600px) {
+      .card { padding: 30px 18px; border-radius: 18px; }
+      h1 { font-size: 56px; }
+      a { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>404</h1>
+    <p>الصفحة دي ما موجودة</p>
+    <a href="/">ارجع للرئيسية</a>
+  </main>
+</body>
+</html>

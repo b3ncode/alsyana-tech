@@ -41,7 +41,7 @@
       padding: 4px 14px;
       margin-bottom: 10px;
     }
-    h1 { margin: 0 0 4px; font-size: 26px; color: #20344a; }
+    h1 { margin: 0 0 4px; font-size: 26px; color: #20344a; line-height: 1.4; }
     .tagline { margin: 0 0 4px; color: #697889; font-size: 14px; }
     h2 {
       font-size: 16px;
@@ -58,6 +58,7 @@
       border-radius: 999px;
       padding: 5px 14px;
       font-size: 13px;
+      line-height: 1.6;
     }
     ul.exp { list-style: none; margin: 0; padding: 0; }
     ul.exp li {
@@ -70,20 +71,41 @@
     }
     ul.exp li:last-child { border-bottom: 0; }
     ul.exp .years { color: #697889; font-size: 13px; white-space: nowrap; }
-    .contact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+    .contact { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
     .contact a {
-      display: inline-block;
-      border-radius: 10px;
-      padding: 10px 18px;
+      min-height: 48px;
+      padding: 0 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
       font-size: 14px;
       font-weight: 700;
+      line-height: 1.4;
       text-decoration: none;
+      box-sizing: border-box;
+      overflow-wrap: anywhere;
     }
     .contact a.mail { background: #0468d7; color: #fff; }
     .contact a.git { background: #fff; color: #0468d7; border: 1px solid #0468d7; }
-    .back { margin: 20px 0 0; text-align: center; font-size: 14px; }
-    .back a { color: #0468d7; font-weight: 700; text-decoration: none; }
+    .back { margin: 14px 0 0; text-align: center; font-size: 14px; }
+    .back a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 6px;
+      color: #0468d7;
+      font-weight: 700;
+      text-decoration: none;
+    }
     .back a:hover { text-decoration: underline; }
+    @media (max-width: 600px) {
+      body { padding: 16px 12px; }
+      .card { padding: 22px 18px; border-radius: 18px; }
+      h1 { font-size: 24px; }
+      .contact a { flex: 1; padding: 0 12px; text-align: center; }
+      ul.exp li { flex-wrap: wrap; gap: 2px 12px; }
+    }
   </style>
 </head>
 <body>
@@ -120,7 +142,7 @@
 
     <h2>التواصل</h2>
     <div class="contact">
-      <a class="mail" href="mailto:myangleee6@gmail.com">myangleee6@gmail.com</a>
+      <a class="mail" href="mailto:myangleee6@gmail.com"><bdi dir="ltr">myangleee6@gmail.com</bdi></a>
       <a class="git" href="https://github.com/b3ncode/alsyana-tech" target="_blank" rel="noopener">GitHub — كود هذا المشروع</a>
     </div>
 

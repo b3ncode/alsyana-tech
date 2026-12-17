@@ -7,6 +7,7 @@
       display: grid;
       grid-template-columns: minmax(0, 1.55fr) minmax(260px, .75fr);
       gap: 20px;
+      align-items: start;
     }
     .invoice-summary {
       background: linear-gradient(135deg, #0468d7, #234a88);
@@ -21,27 +22,62 @@
       gap: 10px;
       margin: 12px 0;
       line-height: 1.55;
+      font-size: 14px;
     }
     .summary-row span:first-child { color: #cfe3ff; font-weight: 700; }
+    .summary-row strong { min-width: 0; overflow-wrap: anywhere; }
     .invoice-form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 16px 14px;
     }
     .invoice-form-grid p { margin: 0; }
     .invoice-form-grid p:last-child { grid-column: 1 / -1; }
-    .form-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 18px;
+    .invoice-form-grid label { display: block; margin: 0 0 6px; font-size: 14px; font-weight: 700; color: #34445a; }
+    .invoice-form-grid input,
+    .invoice-form-grid select,
+    .invoice-form-grid textarea {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid #d6dfeb;
+      border-radius: 12px;
+      padding: 10px 14px;
+      background: #fbfcfe;
+      font-family: inherit;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    .invoice-form-grid textarea { min-height: 100px; resize: vertical; line-height: 1.7; }
+    .invoice-form-grid input:focus,
+    .invoice-form-grid select:focus,
+    .invoice-form-grid textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(4,104,215,.12);
+    }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .form-actions button,
+    .form-actions a {
+      min-height: 48px;
+      padding: 0 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+      box-sizing: border-box;
     }
     @media (max-width: 900px) {
       .invoice-layout { grid-template-columns: 1fr; }
+      .invoice-summary { order: -1; padding: 18px; }
       .invoice-form-grid { grid-template-columns: 1fr; }
-      .form-actions { flex-direction: column; }
-      .form-actions .btn, .form-actions button { width: 100%; text-align: center; }
+      .form-actions button, .form-actions a { flex: 1; padding: 0 12px; }
     }
-    .summary-row strong { min-width: 0; overflow-wrap: anywhere; }
   </style>
 {% endblock %}
 {% block content %}
@@ -64,7 +100,7 @@
       <div class="summary-row"><span>العميل</span><strong>{{ ticket.device.customer.name }}</strong></div>
       <div class="summary-row"><span>الجهاز</span><strong>{{ ticket.device.brand }} {{ ticket.device.model }}</strong></div>
       {% if ticket.device.serial_number %}
-      <div class="summary-row"><span>التسلسلي</span><strong>{{ ticket.device.serial_number }}</strong></div>
+      <div class="summary-row"><span>التسلسلي</span><strong><bdi dir="ltr">{{ ticket.device.serial_number }}</bdi></strong></div>
       {% endif %}
       <div class="summary-row"><span>المشكلة</span><strong>{{ ticket.reported_issue }}</strong></div>
     </aside>

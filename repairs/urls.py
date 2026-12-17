@@ -2,7 +2,8 @@ from django.contrib import messages
 from django.contrib.auth import views as auth_views
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect
-from django.urls import path
+from django.urls import path, reverse_lazy
+from django.views.generic import RedirectView
 
 from . import views
 
@@ -44,15 +45,7 @@ urlpatterns = [
     path("chat/", views.admin_chat, name="admin_chat"),
     path("faq/", views.faq_chat, name="faq_chat"),
     path("about/", views.about, name="about"),
-    
-
-
-
-
-
-
-    
-    
-    
+    # روابط قديمة؛ نحوّلها للصفحات الحالية بدل 404
+    path("assistant/", RedirectView.as_view(url=reverse_lazy("faq_chat"), permanent=True)),
+    path("about-developer/", RedirectView.as_view(url=reverse_lazy("about"), permanent=True)),
 ]
-

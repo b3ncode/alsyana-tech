@@ -4,49 +4,82 @@
 {% block extra_css %}
   <style>
     .users-toolbar { display: flex; justify-content: flex-end; margin-bottom: 18px; }
-    .users-table { width: 100%; min-width: 540px; border-collapse: separate; border-spacing: 0; }
+    .users-toolbar .btn {
+      min-height: 48px;
+      padding: 0 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+      box-sizing: border-box;
+    }
+    .users-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+    .users-table th:nth-child(1), .users-table td:nth-child(1) { width: 40%; text-align: right; }
+    .users-table th:nth-child(2), .users-table td:nth-child(2) { width: 30%; text-align: center; }
+    .users-table th:nth-child(3), .users-table td:nth-child(3) { width: 30%; text-align: center; }
     .users-table th { background: #f7f9fc; color: #617184; padding: 12px; border-bottom: 1px solid #dde5ed; }
-    .users-table td { padding: 14px 12px; border-bottom: 1px solid #edf1f5; }
-    .role { display: inline-block; border-radius: 999px; background: #eaf3ff; color: #0764c7; padding: 5px 10px; font-size: 13px; font-weight: 800; }
+    .users-table td { padding: 12px; border-bottom: 1px solid #d6dfeb; vertical-align: middle; }
+    .users-table th, .users-table td { border-inline-start: 1px solid #d6dfeb; }
+    .users-table th:first-child, .users-table td:first-child { border-inline-start: 0; }
+    .role { display: inline-block; border-radius: 999px; background: #eaf3ff; color: #0764c7; padding: 5px 12px; font-size: 13px; font-weight: 800; white-space: nowrap; }
     .role.user { background: #eef1f4; color: #52616f; }
+    .users-table .table-link {
+      min-height: 40px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid #d6dfeb;
+      border-radius: 10px;
+      background: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      box-sizing: border-box;
+    }
+    .users-table .table-link:hover { background: var(--primary-soft); }
+    .empty-state { text-align: center; color: var(--muted); padding: 32px 12px !important; }
     @media (max-width: 600px) {
+      .users-toolbar .btn { width: 100%; }
+      .users-table { table-layout: auto; }
       .users-table, .users-table tbody { display: block; width: 100%; }
-      .users-table { min-width: 0; }
-      .users-table thead {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        clip-path: inset(50%);
-        white-space: nowrap;
-      }
+      .users-table thead { display: none; }
       .users-table tbody tr {
         display: block;
         margin-bottom: 12px;
-        padding: 4px 12px;
+        padding: 6px 14px;
         border: 1px solid var(--border);
-        border-radius: 11px;
+        border-radius: 12px;
         background: #fff;
+        overflow: hidden;
+        box-sizing: border-box;
       }
+      .users-table td:nth-child(n) { width: auto; text-align: right; }
       .users-table td {
-        display: grid;
-        grid-template-columns: minmax(88px, 35%) minmax(0, 1fr);
-        gap: 8px;
+        display: flex;
         align-items: center;
-        padding: 10px 0;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 11px 0;
         border-bottom: 1px solid #edf1f5;
-        overflow-wrap: anywhere;
+        border-inline-start: 0;
+        box-sizing: border-box;
       }
       .users-table td::before {
         content: attr(data-label);
         color: var(--muted);
-        font-size: 12px;
+        font-size: 13px;
         font-weight: 800;
+        flex: 0 0 auto;
       }
       .users-table td:last-child { border-bottom: 0; }
+      .users-table .empty-state { display: block; text-align: center; }
+      .users-table .empty-state::before { content: none; }
     }
   </style>
 {% endblock %}
@@ -63,6 +96,8 @@
             <td data-label="النوع">{% if u.is_superuser %}<span class="role">مدير</span>{% else %}<span class="role user">مستخدم عادي</span>{% endif %}</td>
             <td data-label="كلمة المرور"><a class="table-link" href="{% url 'user_password' u.id %}"><span class="material-symbols-rounded">lock_reset</span>إعادة تعيين</a></td>
           </tr>
+          {% empty %}
+          <tr><td class="empty-state" colspan="3">لا يوجد مستخدمون.</td></tr>
           {% endfor %}
         </tbody>
       </table>

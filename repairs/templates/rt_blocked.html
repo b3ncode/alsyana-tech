@@ -3,21 +3,46 @@
 {% block topbar %}<h1>تعذر الحذف</h1>{% endblock %}
 {% block extra_css %}
   <style>
-    .blocked-content { display: flex; align-items: flex-start; gap: 12px; }
-    .blocked-icon { color: #d64545; font-size: 36px; }
-    .blocked-content h2 { margin-top: 0; }
-    .blocked-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    @media (max-width: 520px) {
-      .blocked-actions { display: grid; grid-template-columns: 1fr; }
-      .blocked-actions .btn { justify-content: center; }
+    .blocked-card { max-width: 760px; margin: 0 auto; }
+    .blocked-content { display: flex; align-items: flex-start; gap: 14px; }
+    .blocked-icon {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: #fff2f2;
+      color: #d64545;
+      font-size: 28px;
+    }
+    .blocked-body { min-width: 0; }
+    .blocked-body h2 { margin: 4px 0 6px; font-size: 20px; color: #20344a; }
+    .blocked-body p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+    .blocked-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .blocked-actions .btn {
+      min-height: 48px;
+      padding: 0 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+      box-sizing: border-box;
+    }
+    @media (max-width: 600px) {
+      .blocked-actions .btn { flex: 1; padding: 0 12px; }
     }
   </style>
 {% endblock %}
 {% block content %}
-  <section class="page-card">
+  <section class="page-card blocked-card">
     <div class="blocked-content">
       <span class="material-symbols-rounded blocked-icon">error</span>
-      <div>
+      <div class="blocked-body">
         <h2>ما قدرنا نحذف</h2>
         <p>{{ what }}، فما اتحذف عشان ما نفقد سجل الصيانة.</p>
         <div class="blocked-actions">

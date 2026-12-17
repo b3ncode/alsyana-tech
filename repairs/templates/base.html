@@ -26,6 +26,7 @@
       --danger: #d64545;
       --shadow: 0 12px 32px rgba(31, 41, 55, .07);
     }
+    html, body { max-width: 100%; overflow-x: hidden; }
     body {
       margin: 0;
       background: var(--background);
@@ -43,33 +44,34 @@
       box-shadow: -8px 0 24px rgba(23, 32, 42, .12);
     }
     .brand {
-      height: 76px;
+      height: auto;
+      min-height: 104px;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
-      padding: 0 24px;
+      padding: 16px;
       border-bottom: 1px solid rgba(255,255,255,.08);
       font-size: 20px;
       font-weight: 800;
       letter-spacing: -.3px;
-      
-      
     }
     .brand-mark {
-     
-      width: 100px;
+      width: 150px;
+      max-width: 80%;
+      max-height: 80px;
       height: auto;
-      
-      align: center;
+      object-fit: contain;
     }
     .brand span { color: #79b7ff; }
     .side-nav { padding: 18px 12px; }
     .nav-label {
-      padding: 8px 14px 10px;
+      padding: 14px 14px 10px;
       color: #94a3b4;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .7px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: .4px;
+      text-align: rtl;
     }
     .side-nav a {
       display: flex;
@@ -80,7 +82,7 @@
       border-radius: 9px;
       color: #dfe7ef;
       text-decoration: none;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       transition: .15s ease;
     }
@@ -144,28 +146,10 @@
     .topbar-user button:hover .material-symbols-rounded {
       font-variation-settings: "FILL" 1, "wght" 600, "GRAD" 0, "opsz" 24;
     }
-    .icon-btn,
-    .btn.icon-btn,
-    .side-nav a {
-      align-items: center;
-    }
-    .icon-btn,
-    .btn.icon-btn {
-      display: inline-flex;
-      gap: 7px;
-    }
-    .delete-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .main {
-      min-height: 100vh;
-      margin-right: 272px;
-      padding: 0 32px 32px;
-      min-width: 0;
-    }
+    .icon-btn, .btn.icon-btn, .side-nav a { align-items: center; }
+    .icon-btn, .btn.icon-btn { display: inline-flex; gap: 7px; }
+    .delete-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .main { min-height: 100vh; margin-right: 272px; padding: 0 32px 32px; min-width: 0; }
     .topbar {
       display: flex;
       align-items: center;
@@ -185,18 +169,9 @@
       box-shadow: var(--shadow);
       padding: 24px;
     }
-    .page-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .btn,
-    button,
-    input[type="submit"] {
-      font-family: inherit;
-    }
-    .btn,
-    button.primary {
+    .page-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn, button, input[type="submit"] { font-family: inherit; }
+    .btn, button.primary {
       border: 0;
       border-radius: 9px;
       background: var(--primary);
@@ -206,22 +181,11 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .btn:hover,
-    button.primary:hover { background: var(--primary-dark); }
-    .btn.secondary {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
+    .btn:hover, button.primary:hover { background: var(--primary-dark); }
+    .btn.secondary { background: #fff; color: var(--text); border: 1px solid var(--border); }
     form p { margin: 14px 0; }
-    form label {
-      display: block;
-      margin-bottom: 6px;
-      font-weight: bold;
-    }
-    form input,
-    form select,
-    form textarea {
+    form label { display: block; margin-bottom: 6px; font-weight: bold; }
+    form input, form select, form textarea {
       width: 100%;
       border: 1px solid #cfd9e5;
       border-radius: 9px;
@@ -231,8 +195,7 @@
       font-size: 15px;
     }
     form textarea { min-height: 100px; resize: vertical; }
-    form button,
-    form input[type="submit"] {
+    form button, form input[type="submit"] {
       border: 0;
       border-radius: 9px;
       background: var(--primary);
@@ -241,9 +204,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    form input:focus,
-    form select:focus,
-    form textarea:focus {
+    form input:focus, form select:focus, form textarea:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(4,104,215,.10);
@@ -257,11 +218,7 @@
       list-style: none;
     }
     .helptext { color: var(--muted); font-size: 13px; }
-    .topbar-user {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .topbar-user { display: flex; align-items: center; gap: 8px; }
     .topbar-user form { margin: 0; }
     .topbar-user button {
       display: inline-flex;
@@ -274,38 +231,13 @@
       border-radius: 8px;
       padding: 8px 11px;
     }
-    .btn,
-    button,
-    a,
-    input,
-    select,
-    textarea {
-      -webkit-tap-highlight-color: transparent;
-    }
-    .btn,
-    button,
-    .side-nav a,
-    .table-link,
-    .menu-button,
-    .brand-mark {
+    .btn, button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+    .btn, button, .side-nav a, .table-link, .menu-button, .brand-mark {
       transition: transform .16s ease, box-shadow .16s ease, background .16s ease, color .16s ease, border-color .16s ease;
     }
-    .btn:hover,
-    button:hover,
-    .menu-button:hover {
-      transform: translateY(-1px);
-    }
-    .btn:active,
-    button:active,
-    .side-nav a:active,
-    .table-link:active,
-    .menu-button:active {
-      transform: translateY(0) scale(.97);
-    }
-    .side-nav a {
-      position: relative;
-      overflow: hidden;
-    }
+    .btn:hover, button:hover, .menu-button:hover { transform: translateY(-1px); }
+    .btn:active, button:active, .side-nav a:active, .table-link:active, .menu-button:active { transform: translateY(0) scale(.97); }
+    .side-nav a { position: relative; overflow: hidden; }
     .side-nav a:hover { transform: translateX(-3px); }
     .side-nav a.active::before {
       content: "";
@@ -316,19 +248,12 @@
       border-radius: 3px;
       background: #91cffc;
     }
-    .nav-icon,
-    .material-symbols-rounded {
-      transition: transform .18s ease, color .18s ease;
-    }
+    .nav-icon, .material-symbols-rounded { transition: transform .18s ease, color .18s ease; }
     .side-nav a:hover .nav-icon,
     .btn:hover .material-symbols-rounded,
     .table-link:hover .material-symbols-rounded,
-    button:hover .material-symbols-rounded {
-      transform: scale(1.10);
-    }
-    .page-card {
-      animation: page-in .38s ease both;
-    }
+    button:hover .material-symbols-rounded { transform: scale(1.10); }
+    .page-card { animation: page-in .38s ease both; }
     @keyframes page-in {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
@@ -342,14 +267,8 @@
       pointer-events: none;
     }
     @keyframes ripple { to { transform: scale(4); opacity: 0; } }
-    .interactive-loading {
-      position: relative;
-      pointer-events: none;
-      opacity: .78;
-    }
-    .interactive-loading .material-symbols-rounded {
-      animation: spin .8s linear infinite;
-    }
+    .interactive-loading { position: relative; pointer-events: none; opacity: .78; }
+    .interactive-loading .material-symbols-rounded { animation: spin .8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
     .toast {
       position: fixed;
@@ -414,10 +333,7 @@
     }
     @keyframes splash-pulse { to { transform: translateY(-4px) scale(1.03); } }
     @keyframes splash-progress { to { transform: translateX(140%); } }
-    :focus-visible {
-      outline: 3px solid rgba(19,185,255,.38);
-      outline-offset: 2px;
-    }
+    :focus-visible { outline: 3px solid rgba(19,185,255,.38); outline-offset: 2px; }
     .table-link {
       display: inline-flex;
       align-items: center;
@@ -427,10 +343,7 @@
       text-decoration: none;
       white-space: nowrap;
     }
-    .table-wrap {
-      width: 100%;
-      overflow: visible;
-    }
+    .table-wrap { width: 100%; overflow: visible; }
     .table-wrap table { max-width: 100%; }
     .menu-toggle { display: none; }
     .sidebar-backdrop { display: none; }
@@ -444,11 +357,7 @@
       cursor: pointer;
     }
     @media (max-width: 800px) {
-      .sidebar {
-        width: 250px;
-        transform: translateX(100%);
-        transition: transform .2s ease;
-      }
+      .sidebar { width: 250px; transform: translateX(100%); transition: transform .2s ease; }
       .menu-toggle:checked ~ .sidebar { transform: translateX(0); }
       .menu-toggle:checked ~ .sidebar-backdrop {
         display: block;
@@ -460,7 +369,7 @@
       .main { margin-right: 0; padding: 0 16px 16px; }
       .topbar {
         display: grid;
-        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-columns: auto minmax(0, 1fr) auto;
         align-items: center;
         gap: 10px;
         height: auto;
@@ -468,15 +377,11 @@
         margin: 0 -16px 16px;
         padding: 12px 16px;
       }
-      .topbar h1 { min-width: 0; font-size: 20px; line-height: 1.4; grid-column: 3; grid-row: 1; }
-      .topbar-user { grid-column: 2; grid-row: 1; }
+      .topbar h1 { min-width: 0; font-size: 20px; line-height: 1.4; grid-column: 2; grid-row: 1; }
+      .topbar-user { grid-column: 3; grid-row: 1; }
       .topbar-user form { display: none; }
       .side-logout { display: block; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.10); }
-      .page-actions {
-        grid-column: 1 / -1;
-        display: flex;
-  
-      }
+      .page-actions { grid-column: 1 / -1; display: flex; }
       .page-actions .btn {
         display: flex;
         align-items: center;
@@ -486,7 +391,7 @@
         text-align: center;
         font-size: 14px;
       }
-      .menu-button { display: inline-block; }
+      .menu-button { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; }
       .page-card { padding: 16px; }
       .page-card form button,
       .page-card form .btn {
@@ -494,15 +399,15 @@
         align-items: center;
         justify-content: center;
         min-height: 44px;
-        margin: 6px 0;
+        margin: 0;
       }
     }
     @media (max-width: 600px) {
       .main { padding-bottom: 20px; }
       .page-card { border-radius: 11px; }
-      .table-wrap { margin-inline: -2px; width: calc(100% + 4px); }
+      .table-wrap { margin-inline: 0; width: 100%; }
       .page-actions { flex-wrap: nowrap; gap: 6px; }
-      .page-actions .btn { min-width: 0; flex: 1 1 0; white-space: nowrap; font-size: 13px; overflow: hidden; }
+      .page-actions .btn { min-width: 0; flex: 1 1 0; white-space: nowrap; font-size: 13px; overflow: hidden; padding: 8px 4px; }
       .toast { left: 12px; bottom: 12px; max-width: calc(100% - 24px); }
     }
     @media (max-width: 420px) {
@@ -512,8 +417,6 @@
       .page-card { padding: 12px; }
     }
     @media (max-width: 360px) {
-      .page-actions { grid-template-columns: 1fr; }
-      
       .topbar { padding-right: 10px; padding-left: 10px; }
       .topbar h1 { font-size: 17px; }
     }
@@ -592,12 +495,7 @@
     .notif-list li.t-stale .notif-icon { color: #e8a13c; }
     .notif-time { font-size: 12px; color: #93a1b3; white-space: nowrap; }
     @media (max-width: 700px) {
-      .notif-panel {
-        position: fixed;
-        top: 70px;
-        inset-inline: 12px;
-        width: auto;
-      }
+      .notif-panel { position: fixed; top: 70px; inset-inline: 12px; width: auto; }
     }
   </style>
   <script>
@@ -617,16 +515,11 @@
     @media screen and (max-width: 600px) {
       body { font-size: 14px; }
       .main .topbar h1 { font-size: 18px; }
-      .main .btn,
-      .main button,
-      .main form input,
-      .main form select,
-      .main form textarea { font-size: 14px; }
-      .main .page-card h2,
-      .main .invoice-summary h2 { font-size: 16px; }
+      .main .btn, .main button { font-size: 14px; }
+      .main form input, .main form select, .main form textarea { font-size: 16px; }
+      .main .page-card h2, .main .invoice-summary h2 { font-size: 16px; }
       .main .account-heading h2 { font-size: 17px; }
-      .main .account-heading p,
-      .main .account-field label { font-size: 13px; }
+      .main .account-heading p, .main .account-field label { font-size: 13px; }
       .main .role { font-size: 12px; }
       .main .invoice-page { font-size: 14px; }
       .main .invoice-page .invoice-title { font-size: 16px; }
@@ -638,13 +531,9 @@
     @media screen and (max-width: 360px) {
       body { font-size: 13px; }
       .main .topbar h1 { font-size: 16px; }
-      .main .btn,
-      .main button,
-      .main form input,
-      .main form select,
-      .main form textarea { font-size: 13px; }
-      .main .page-card h2,
-      .main .invoice-summary h2 { font-size: 15px; }
+      .main .btn, .main button { font-size: 13px; }
+      .main form input, .main form select, .main form textarea { font-size: 16px; }
+      .main .page-card h2, .main .invoice-summary h2 { font-size: 15px; }
       .main .account-heading h2 { font-size: 16px; }
       .main .invoice-page .invoice-title { font-size: 15px; }
       .main .invoice-page .invoice-number { font-size: 12px; }
@@ -653,10 +542,10 @@
   </style>
 </head>
 <body>
-  <div class="splash-screen" id="splash-screen" role="status" aria-live="polite" aria-label="جارٍ تحميل الصيانه تك">
+  <div class="splash-screen" id="splash-screen" role="status" aria-live="polite" aria-label="جارٍ تحميل الصيانة تك">
     <div class="splash-content">
       <div class="splash-mark">ST</div>
-      <div class="splash-name">الصيانه- <span>تك </span></div>
+      <div class="splash-name">الصيانة <span>تك</span></div>
       <div class="splash-caption">نجهز مساحة عملك</div>
       <div class="splash-loader" aria-hidden="true"></div>
     </div>
@@ -669,23 +558,23 @@
       <a href="{% url 'ticket_list' %}" class="{% if request.resolver_match.url_name == 'ticket_list' %}active{% endif %}">
         <span class="nav-icon"><span class="material-symbols-rounded" data-icon="build" data-hover-icon="handyman">build</span></span> طلبات الصيانة
       </a>
-      <a href="{% url 'customer_add' %}" class="{% if request.resolver_match.url_name == 'customer_add' %}active{% endif %}">
+      <a href="{% url 'customer_add' %}" class="{% if request.resolver_match.url_name == 'customer_add' %}active{% endif %}" {% if not request.user.is_superuser %}style="opacity:.45;pointer-events:none;cursor:not-allowed" title="الزائر للعرض فقط"{% endif %}>
         <span class="nav-icon"><span class="material-symbols-rounded" data-icon="person_add" data-hover-icon="person_add_alt">person_add</span></span> عميل جديد
       </a>
       <a href="{% url 'customer_list' %}" class="{% if request.resolver_match.url_name == 'customer_list' %}active{% endif %}">
         <span class="nav-icon"><span class="material-symbols-rounded" data-icon="group_search" data-hover-icon="groups">group_search</span></span> العملاء والبحث
       </a>
-      <a href="{% url 'device_add' %}" class="{% if request.resolver_match.url_name == 'device_add' %}active{% endif %}">
+      <a href="{% url 'device_add' %}" class="{% if request.resolver_match.url_name == 'device_add' %}active{% endif %}" {% if not request.user.is_superuser %}style="opacity:.45;pointer-events:none;cursor:not-allowed" title="الزائر للعرض فقط"{% endif %}>
         <span class="nav-icon"><span class="material-symbols-rounded" data-icon="devices" data-hover-icon="laptop_mac">devices</span></span> جهاز جديد
       </a>
-      <a href="{% url 'ticket_add' %}" class="{% if request.resolver_match.url_name == 'ticket_add' %}active{% endif %}">
+      <a href="{% url 'ticket_add' %}" class="{% if request.resolver_match.url_name == 'ticket_add' %}active{% endif %}" {% if not request.user.is_superuser %}style="opacity:.45;pointer-events:none;cursor:not-allowed" title="الزائر للعرض فقط"{% endif %}>
         <span class="nav-icon"><span class="material-symbols-rounded" data-icon="note_add" data-hover-icon="add_notes">note_add</span></span> طلب جديد
       </a>
       {% if request.user.is_superuser %}
       <a href="{% url 'user_list' %}" class="{% if request.resolver_match.url_name == 'user_list' or request.resolver_match.url_name == 'user_add' or request.resolver_match.url_name == 'user_password' %}active{% endif %}">
         <span class="nav-icon"><span class="material-symbols-rounded" data-icon="manage_accounts" data-hover-icon="admin_panel_settings">manage_accounts</span></span> المستخدمون
       </a>
-	   <a href="{% url 'admin_chat' %}" class="{% if request.resolver_match.url_name == 'admin_chat' %}active{% endif %}">
+      <a href="{% url 'admin_chat' %}" class="{% if request.resolver_match.url_name == 'admin_chat' %}active{% endif %}">
         <span class="nav-icon"><span class="material-symbols-rounded" data-icon="smart_toy" data-hover-icon="robot_2">smart_toy</span></span> المساعد الذكي
       </a>
       {% endif %}
@@ -781,12 +670,8 @@
       }
 
       document.querySelectorAll(".side-nav a, .btn, button, .table-link, .menu-button").forEach(function (element) {
-        element.addEventListener("pointerenter", function () {
-          setIcon(element, true);
-        });
-        element.addEventListener("pointerleave", function () {
-          setIcon(element, false);
-        });
+        element.addEventListener("pointerenter", function () { setIcon(element, true); });
+        element.addEventListener("pointerleave", function () { setIcon(element, false); });
         element.addEventListener("pointerdown", function () {
           var icon = element.querySelector(".material-symbols-rounded");
           if (!icon) return;
@@ -807,7 +692,7 @@
           ripple.style.width = ripple.style.height = size + "px";
           ripple.style.left = (event.clientX - rect.left - size / 2) + "px";
           ripple.style.top = (event.clientY - rect.top - size / 2) + "px";
-          if (!element.classList.contains("account-password-toggle")){ element.style.position = element.style.position || "relative"; }
+          if (!element.classList.contains("account-password-toggle")) { element.style.position = element.style.position || "relative"; }
           element.style.overflow = "hidden";
           element.appendChild(ripple);
           setTimeout(function () { ripple.remove(); }, 600);
@@ -834,7 +719,7 @@
         });
       });
 
-     document.querySelectorAll("[data-password-toggle]").forEach(function (toggle) {
+      document.querySelectorAll("[data-password-toggle]").forEach(function (toggle) {
         toggle.addEventListener("click", function () {
           var wrapper = toggle.closest(".account-password-wrap");
           var input = wrapper && wrapper.querySelector("input");
@@ -962,7 +847,7 @@
   </script>
   {% if messages %}
   <script>
-    window.appToast("{% for message in messages %}{{ message|escapejs }}{% endfor %}");
+    window.appToast("{% for message in messages %}{{ message|escapejs }} {% endfor %}");
   </script>
   {% endif %}
 </body>

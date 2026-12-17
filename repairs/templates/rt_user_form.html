@@ -35,43 +35,52 @@
       border-radius: 10px;
       background: #f3f8fe;
       color: #405b77;
+      font-size: 14px;
       line-height: 1.65;
     }
     .account-form .form-notice .material-symbols-rounded { color: #0468d7; }
     .account-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
     .account-field { min-width: 0; }
-    .account-field label { display: block; margin: 0 0 7px; color: #26384b; font-size: 14px; font-weight: 800; }
-    .account-field input {
+    .account-field label { display: block; margin: 0 0 6px; color: #26384b; font-size: 14px; font-weight: 800; }
+    .account-field input,
+    .account-field select,
+    .account-field textarea {
       width: 100%;
-      min-height: 46px;
-      border: 1px solid #cfd9e5;
-      border-radius: 9px;
-      padding: 10px 12px;
-      background: #fff;
+      min-height: 48px;
+      border: 1px solid #d6dfeb;
+      border-radius: 12px;
+      padding: 10px 14px;
+      background: #fbfcfe;
       color: #1f2937;
-      font: inherit;
-      transition: border-color .16s ease, box-shadow .16s ease;
+      font-family: inherit;
+      font-size: 16px;
+      box-sizing: border-box;
+      transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
     }
-    .account-field input:hover { border-color: #9db8d3; }
-    .account-field input:focus { outline: none; border-color: #0468d7; box-shadow: 0 0 0 3px rgba(4,104,215,.11); }
-    .account-password-wrap { position: relative; height: 46px; }
-    .account-password-wrap input {
-      height: 46px;
-      padding-right: 52px;
-      padding-left: 12px;
+    .account-field input[type="checkbox"] { width: 20px; min-height: 20px; padding: 0; accent-color: var(--primary); }
+    .account-field input:hover,
+    .account-field select:hover,
+    .account-field textarea:hover { border-color: #9db8d3; }
+    .account-field input:focus,
+    .account-field select:focus,
+    .account-field textarea:focus {
+      outline: none;
+      border-color: #0468d7;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(4,104,215,.12);
     }
+    .account-password-wrap { position: relative; height: 48px; }
+    .account-password-wrap input { height: 48px; padding-right: 52px; padding-left: 14px; }
     .account-password-wrap input::-ms-reveal,
-    .account-password-wrap input::-ms-clear {
-      display: none;
-    }
+    .account-password-wrap input::-ms-clear { display: none; }
     .account-password-toggle,
     form .account-password-toggle,
     .page-card form .account-password-toggle {
       position: absolute;
       right: 6px;
       top: 50%;
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       min-height: 0;
       margin: 0;
       display: grid;
@@ -95,15 +104,34 @@
     .account-field .helptext { display: block; margin-top: 7px; line-height: 1.55; }
     .account-field .errorlist { margin-top: 8px; }
     .account-errors { margin: 0 0 18px; }
-    .account-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #edf1f5; }
-    .account-actions .btn, .account-actions button { min-height: 44px; }
-    .account-actions .btn { display: inline-flex; align-items: center; justify-content: center; }
+    .account-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #edf1f5;
+    }
+    .account-actions .btn,
+    .account-actions button {
+      min-height: 48px;
+      padding: 0 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+      box-sizing: border-box;
+    }
     @media (max-width: 600px) {
       .account-heading { padding: 18px; }
       .account-form { padding: 18px; }
       .account-fields { grid-template-columns: 1fr; gap: 16px; }
-      .account-actions { display: grid; grid-template-columns: 1fr; }
-      .account-actions .btn, .account-actions button { width: 100%; }
+      .account-actions .btn, .account-actions button { flex: 1; padding: 0 12px; }
     }
   </style>
 {% endblock %}
@@ -135,18 +163,17 @@
               {% if field.field.widget.input_type == "password" %}
                 <div class="account-password-wrap">
                   {{ field }}
-                 
-<button class="account-password-toggle" type="button" data-password-toggle title="إظهار كلمة المرور" aria-label="إظهار كلمة المرور">
-  <svg class="icon-eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
-    <circle cx="12" cy="12" r="3"/>
-  </svg>
-  <svg class="icon-eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
-    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 10 8 10 8a17.8 17.8 0 0 1-2.16 3.19M6.06 6.06A16.9 16.9 0 0 0 2 12s3.5 7 10 7a9.9 9.9 0 0 0 5.94-1.94"/>
-    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
-    <line x1="2" y1="2" x2="22" y2="22"/>
-  </svg>
-</button>
+                  <button class="account-password-toggle" type="button" data-password-toggle title="إظهار كلمة المرور" aria-label="إظهار كلمة المرور">
+                    <svg class="icon-eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    <svg class="icon-eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 10 8 10 8a17.8 17.8 0 0 1-2.16 3.19M6.06 6.06A16.9 16.9 0 0 0 2 12s3.5 7 10 7a9.9 9.9 0 0 0 5.94-1.94"/>
+                      <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                      <line x1="2" y1="2" x2="22" y2="22"/>
+                    </svg>
+                  </button>
                 </div>
               {% else %}
                 {{ field }}

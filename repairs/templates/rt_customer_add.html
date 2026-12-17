@@ -1,14 +1,65 @@
 {% extends "base.html" %}
 {% block title %}عميل جديد{% endblock %}
 {% block topbar %}<h1>إضافة عميل</h1>{% endblock %}
+{% block extra_css %}
+  <style>
+    .customer-form { max-width: 640px; }
+    .form-note { margin: 0 0 20px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .customer-form p { margin: 0 0 16px; }
+    .customer-form label { display: block; margin: 0 0 6px; font-size: 14px; font-weight: 700; color: #34445a; }
+    .customer-form input,
+    .customer-form select,
+    .customer-form textarea {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid #d6dfeb;
+      border-radius: 12px;
+      padding: 10px 14px;
+      background: #fbfcfe;
+      font-family: inherit;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    .customer-form input:focus,
+    .customer-form select:focus,
+    .customer-form textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(4,104,215,.12);
+    }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .form-actions button,
+    .form-actions a {
+      min-height: 48px;
+      padding: 0 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+      box-sizing: border-box;
+    }
+    @media (max-width: 600px) {
+      .customer-form { max-width: none; }
+      .form-actions button, .form-actions a { flex: 1; padding: 0 12px; }
+    }
+  </style>
+{% endblock %}
 {% block content %}
   <section class="page-card">
-    <p>الخطوة التالية: إضافة جهاز للعميل.</p>
-    <form method="post">
+    <p class="form-note">الخطوة التالية: إضافة جهاز للعميل.</p>
+    <form class="customer-form" method="post">
       {% csrf_token %}
       {{ form.as_p }}
-      <button class="icon-btn" type="submit"><span class="material-symbols-rounded">save</span>حفظ</button>
-      <a class="btn secondary icon-btn" href="{% url 'ticket_list' %}"><span class="material-symbols-rounded">arrow_forward</span>رجوع للقائمة</a>
+      <div class="form-actions">
+        <button class="icon-btn" type="submit"><span class="material-symbols-rounded">save</span>حفظ</button>
+        <a class="btn secondary icon-btn" href="{% url 'ticket_list' %}"><span class="material-symbols-rounded">arrow_forward</span>رجوع للقائمة</a>
+      </div>
     </form>
   </section>
 {% endblock %}

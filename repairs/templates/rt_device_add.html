@@ -1,14 +1,65 @@
 {% extends "base.html" %}
-{% block title %}جهاز جديد{% endblock %}
-{% block topbar %}<h1>إضافة جهاز</h1>{% endblock %}
+{% block title %}{% if form.instance.pk %}تعديل جهاز{% else %}جهاز جديد{% endif %}{% endblock %}
+{% block topbar %}<h1>{% if form.instance.pk %}تعديل جهاز{% else %}إضافة جهاز{% endif %}</h1>{% endblock %}
+{% block extra_css %}
+  <style>
+    .device-form { max-width: 640px; }
+    .form-note { margin: 0 0 20px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .device-form p { margin: 0 0 16px; }
+    .device-form label { display: block; margin: 0 0 6px; font-size: 14px; font-weight: 700; color: #34445a; }
+    .device-form input,
+    .device-form select,
+    .device-form textarea {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid #d6dfeb;
+      border-radius: 12px;
+      padding: 10px 14px;
+      background: #fbfcfe;
+      font-family: inherit;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    .device-form input:focus,
+    .device-form select:focus,
+    .device-form textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(4,104,215,.12);
+    }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .form-actions button,
+    .form-actions a {
+      min-height: 48px;
+      padding: 0 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+      box-sizing: border-box;
+    }
+    @media (max-width: 600px) {
+      .device-form { max-width: none; }
+      .form-actions button, .form-actions a { flex: 1; padding: 0 12px; }
+    }
+  </style>
+{% endblock %}
 {% block content %}
   <section class="page-card">
-    <p>بعد الحفظ تنتقل إلى إضافة طلب صيانة.</p>
-    <form method="post">
+    <p class="form-note">{% if form.instance.pk %}بعد الحفظ ترجع إلى قائمة العملاء.{% else %}بعد الحفظ تنتقل إلى إضافة طلب صيانة.{% endif %}</p>
+    <form class="device-form" method="post">
       {% csrf_token %}
       {{ form.as_p }}
-      <button class="icon-btn" type="submit"><span class="material-symbols-rounded">save</span>حفظ</button>
-      <a class="btn secondary icon-btn" href="{% url 'ticket_list' %}"><span class="material-symbols-rounded">arrow_forward</span>رجوع للقائمة</a>
+      <div class="form-actions">
+        <button class="icon-btn" type="submit"><span class="material-symbols-rounded">save</span>حفظ</button>
+        <a class="btn secondary icon-btn" href="{% if form.instance.pk %}{% url 'customer_list' %}{% else %}{% url 'ticket_list' %}{% endif %}"><span class="material-symbols-rounded">arrow_forward</span>رجوع للقائمة</a>
+      </div>
     </form>
   </section>
 {% endblock %}
