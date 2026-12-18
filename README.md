@@ -12,8 +12,8 @@ An Arabic (RTL) web app for running a device-repair shop: register customers and
 |---|---|---|
 | زائر تجريبي (للاطلاع فقط) / Demo visitor (read-only) | `new` | `user1234` |
 
-حساب الزائر للاطلاع فقط حتى يستكشف أصحاب العمل النظام بأمان دون تغيير بيانات العرض.
-The visitor account is read-only so employers can explore the system safely.
+حساب الزائر للاطلاع فقط .
+The visitor account is read-only .
 
 ## 📸 لقطات | Screenshots
 
