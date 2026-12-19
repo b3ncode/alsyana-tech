@@ -18,6 +18,19 @@ class TicketForm(forms.ModelForm):
         }
 
 
+class TicketAddForm(forms.Form):
+    customer_name = forms.CharField(label="اسم العميل", max_length=120)
+    customer_phone = forms.CharField(label="رقم الجوال", max_length=30, required=False)
+    device_brand = forms.CharField(label="ماركة الجهاز", max_length=80)
+    device_model = forms.CharField(label="موديل الجهاز", max_length=80)
+    serial_number = forms.CharField(label="الرقم التسلسلي", max_length=80, required=False)
+    reported_issue = forms.CharField(label="المشكلة", widget=forms.Textarea)
+    status = forms.ChoiceField(label="الحالة", choices=RepairTicket.Status.choices)
+
+    def clean_customer_phone(self):
+        return _normalize_phone(self.cleaned_data.get("customer_phone"))
+
+
 class TicketStatusForm(forms.ModelForm):
     class Meta:
         model = RepairTicket

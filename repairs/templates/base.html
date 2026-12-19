@@ -416,28 +416,28 @@
     html[data-theme="dark"] .stat-card .stat-note { color: var(--muted); }
     html[data-theme="dark"] .status-chip.active { background: var(--primary); color: #fff; }
     html[data-theme="dark"] .tickets-table th,
-    html[data-theme="dark"] .customer-table th { background: #0e2740; color: var(--muted); border-color: var(--border); }
+    html[data-theme="dark"] .customer-table th { background: #1c1c1c; color: var(--muted); border-color: var(--border); }
     html[data-theme="dark"] .tickets-table td,
     html[data-theme="dark"] .customer-table td { border-color: var(--border); color: var(--text); }
     html[data-theme="dark"] .tickets-table tbody tr:hover td,
-    html[data-theme="dark"] .customer-table tbody tr:hover td { background: #16324f; }
+    html[data-theme="dark"] .customer-table tbody tr:hover td { background: #1c1c1c; }
     html[data-theme="dark"] .delete-button { background: var(--surface); border-color: #6b3434; color: #ff9a9a; }
     html[data-theme="dark"] .errorlist { background: #3a1d1d; color: #ffb3b3; }
     html[data-theme="dark"] input,
     html[data-theme="dark"] select,
     html[data-theme="dark"] textarea {
-      background: #0e2740;
+      background: #1c1c1c;
       border-color: var(--border);
       color: var(--text);
     }
     html[data-theme="dark"] .invoice { background: #fff; color: #243746; }
-	html[data-theme="dark"] .page-card form input,
+    html[data-theme="dark"] .page-card form input,
     html[data-theme="dark"] .page-card form select,
     html[data-theme="dark"] .page-card form textarea,
     html[data-theme="dark"] .account-field input {
-    background: #1c1c1c !important;
-    border-color: #2b2b2b !important;
-    color: #f2f2f2 !important;
+      background: #1c1c1c !important;
+      border-color: #2b2b2b !important;
+      color: #f2f2f2 !important;
     }
     html[data-theme="dark"] .page-card form label,
     html[data-theme="dark"] .account-field label { color: #f2f2f2 !important; }
@@ -652,17 +652,17 @@
       <a href="{% url 'ticket_list' %}" class="{% if request.resolver_match.url_name == 'ticket_list' %}active{% endif %}">
         <span class="nav-icon"><span class="material-symbols-rounded" data-icon="build" data-hover-icon="handyman">build</span></span> طلبات الصيانة
       </a>
-      <a href="{% url 'customer_add' %}" class="{% if request.resolver_match.url_name == 'customer_add' %}active{% endif %}" {% if not request.user.is_superuser %}style="opacity:.45;pointer-events:none;cursor:not-allowed" title="الزائر للعرض فقط"{% endif %}>
-        <span class="nav-icon"><span class="material-symbols-rounded" data-icon="person_add" data-hover-icon="person_add_alt">person_add</span></span> عميل جديد
+      <a href="{% url 'ticket_add' %}" class="{% if request.resolver_match.url_name == 'ticket_add' %}active{% endif %}" {% if not request.user.is_superuser %}style="opacity:.45;pointer-events:none;cursor:not-allowed" title="الزائر للعرض فقط"{% endif %}>
+        <span class="nav-icon"><span class="material-symbols-rounded" data-icon="note_add" data-hover-icon="add_notes">note_add</span></span> طلب جديد
       </a>
       <a href="{% url 'customer_list' %}" class="{% if request.resolver_match.url_name == 'customer_list' %}active{% endif %}">
         <span class="nav-icon"><span class="material-symbols-rounded" data-icon="group_search" data-hover-icon="groups">group_search</span></span> العملاء والبحث
       </a>
+      <a href="{% url 'customer_add' %}" class="{% if request.resolver_match.url_name == 'customer_add' %}active{% endif %}" {% if not request.user.is_superuser %}style="opacity:.45;pointer-events:none;cursor:not-allowed" title="الزائر للعرض فقط"{% endif %}>
+        <span class="nav-icon"><span class="material-symbols-rounded" data-icon="person_add" data-hover-icon="person_add_alt">person_add</span></span> عميل جديد
+      </a>
       <a href="{% url 'device_add' %}" class="{% if request.resolver_match.url_name == 'device_add' %}active{% endif %}" {% if not request.user.is_superuser %}style="opacity:.45;pointer-events:none;cursor:not-allowed" title="الزائر للعرض فقط"{% endif %}>
         <span class="nav-icon"><span class="material-symbols-rounded" data-icon="devices" data-hover-icon="laptop_mac">devices</span></span> جهاز جديد
-      </a>
-      <a href="{% url 'ticket_add' %}" class="{% if request.resolver_match.url_name == 'ticket_add' %}active{% endif %}" {% if not request.user.is_superuser %}style="opacity:.45;pointer-events:none;cursor:not-allowed" title="الزائر للعرض فقط"{% endif %}>
-        <span class="nav-icon"><span class="material-symbols-rounded" data-icon="note_add" data-hover-icon="add_notes">note_add</span></span> طلب جديد
       </a>
       {% if request.user.is_superuser %}
       <a href="{% url 'user_list' %}" class="{% if request.resolver_match.url_name == 'user_list' or request.resolver_match.url_name == 'user_add' or request.resolver_match.url_name == 'user_password' %}active{% endif %}">

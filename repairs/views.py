@@ -12,7 +12,7 @@ from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 
-from .forms import CustomerForm, DeviceForm, InvoiceForm, TicketForm, TicketStatusForm
+from .forms import CustomerForm, DeviceForm, InvoiceForm, TicketAddForm, TicketForm, TicketStatusForm
 from .models import Customer, Device, Invoice, RepairTicket
 
 FAQ_DAILY_LIMIT = 20
@@ -258,12 +258,31 @@ def ticket_list(request):
     )
 def ticket_add(request):
     if request.method == "POST":
-        form = TicketForm(request.POST)
+        form = TicketAddForm(request.POST)
         if form.is_valid():
-            form.save()
+            data = form.cleaned_data
+            customer = None
+            if data["customer_phone"]:
+                customer = Customer.objects.filter(phone=data["customer_phone"]).first()
+            if customer is None:
+                customer = Customer.objects.create(
+                    name=data["customer_name"],
+                    phone=data["customer_phone"],
+                )
+            device = Device.objects.create(
+                customer=customer,
+                brand=data["device_brand"],
+                model=data["device_model"],
+                serial_number=data["serial_number"],
+            )
+            RepairTicket.objects.create(
+                device=device,
+                reported_issue=data["reported_issue"],
+                status=data["status"],
+            )
             return redirect("ticket_list")
     else:
-        form = TicketForm()
+        form = TicketAddForm()
     return render(request, "rt_ticket_add.html", {"form": form})
 
 
