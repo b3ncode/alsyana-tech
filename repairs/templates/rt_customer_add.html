@@ -45,9 +45,15 @@
       box-sizing: border-box;
     }
     @media (max-width: 600px) {
-      .customer-form { max-width: none; }
-      .form-actions button, .form-actions a { flex: 1; padding: 0 12px; }
-    }
+   .customer-form { max-width: none; }
+   .form-actions button, .form-actions a {
+    flex: 1 1 45%;
+    padding: 0 10px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .form-actions button[name="next_action"][value="ticket"] { flex-basis: 100%; }
+}
   </style>
 {% endblock %}
 {% block content %}
