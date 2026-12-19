@@ -47,11 +47,33 @@ class InvoiceForm(forms.ModelForm):
         return value
 
 
+def _normalize_phone(phone):
+    phone = (phone or "").strip().replace(" ", "").replace("-", "")
+    if phone.startswith("+"):
+        return "+" + "".join(ch for ch in phone[1:] if ch.isdigit())
+    return "".join(ch for ch in phone if ch.isdigit())
+
+
 class CustomerForm(forms.ModelForm):
     class Meta:
         model = Customer
         fields = ["name", "phone"]
         labels = {"name": "اسم العميل", "phone": "رقم الجوال"}
+
+    def clean_phone(self):
+        phone = _normalize_phone(self.cleaned_data.get("phone"))
+        if not phone:
+            return phone
+        duplicates = Customer.objects.exclude(phone="")
+        if self.instance.pk:
+            duplicates = duplicates.exclude(pk=self.instance.pk)
+        for customer in duplicates:
+            if _normalize_phone(customer.phone) == phone:
+                raise forms.ValidationError(
+                    "الرقم دا مسجل قبل كدا للعميل «%s». ابحث عنو في صفحة العملاء بدل ما تضيفو من جديد."
+                    % customer.name
+                )
+        return phone
 
 
 class DeviceForm(forms.ModelForm):
