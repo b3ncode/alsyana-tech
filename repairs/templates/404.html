@@ -9,6 +9,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..120,400..700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("repairtrack-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (error) {}
+    })();
+  </script>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -49,6 +58,10 @@
       text-decoration: none;
     }
     a:hover { background: #0358ad; }
+    html[data-theme="dark"] body { background: #000000; color: #f2f2f2; color-scheme: dark; }
+    html[data-theme="dark"] .card { background: #121212; border-color: #2b2b2b; box-shadow: none; }
+    html[data-theme="dark"] h1 { color: #4da3ff; }
+    html[data-theme="dark"] p { color: #a8a8a8; }
     @media (max-width: 600px) {
       .card { padding: 30px 18px; border-radius: 18px; }
       h1 { font-size: 56px; }

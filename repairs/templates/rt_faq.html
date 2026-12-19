@@ -9,6 +9,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..120,400..700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("repairtrack-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (error) {}
+    })();
+  </script>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -116,6 +125,18 @@
       text-decoration: none;
     }
     .faq-back a:hover { text-decoration: underline; }
+    html[data-theme="dark"] body { background: #000000; color: #f2f2f2; color-scheme: dark; }
+    html[data-theme="dark"] .faq-card { background: #121212; border-color: #2b2b2b; box-shadow: none; }
+    html[data-theme="dark"] .faq-head h1 { color: #f2f2f2; }
+    html[data-theme="dark"] .faq-head p { color: #a8a8a8; }
+    html[data-theme="dark"] #chat-log { border-top-color: #2b2b2b; }
+    html[data-theme="dark"] .msg.bot { background: #1c1c1c; border-color: #2b2b2b; color: #f2f2f2; }
+    html[data-theme="dark"] .msg.thinking { color: #a8a8a8; }
+    html[data-theme="dark"] .msg.error { background: #3a1d1d; color: #ffb3b3; border-color: #6b3434; }
+    html[data-theme="dark"] .chat-row textarea { background: #1c1c1c; border-color: #2b2b2b; color: #f2f2f2; }
+    html[data-theme="dark"] .chat-row textarea:focus { background: #1c1c1c; border-color: #4da3ff; }
+    html[data-theme="dark"] .chat-row textarea::placeholder { color: #8a8a8a; }
+    html[data-theme="dark"] .faq-back a { color: #4da3ff; }
     @media (max-width: 600px) {
       body { padding: 12px; }
       .faq-card { height: calc(100dvh - 24px); padding: 16px; border-radius: 18px; }

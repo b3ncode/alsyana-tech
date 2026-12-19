@@ -55,6 +55,9 @@
     .customer-table .delete-button { background: #fff; color: #c33; border: 1px solid #eccaca; }
     .customer-table .whatsapp-btn { background: #fff; color: #128c4a; border: 1px solid #bfe6cf; text-decoration: none; }
     .customer-table .whatsapp-btn:hover { background: #eefaf2; }
+    html[data-theme="dark"] .customer-table .btn { background: var(--surface); color: var(--text); border-color: var(--border); }
+    html[data-theme="dark"] .customer-table .whatsapp-btn { background: var(--surface); color: #7be2a8; border-color: #245c3a; }
+    html[data-theme="dark"] .customer-table .whatsapp-btn:hover { background: #173d28; }
     .customer-table .material-symbols-rounded { font-size: 18px; }
     .customer-table form { margin: 0; }
     .phone-cell { display: flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap; }
@@ -78,6 +81,7 @@
         overflow: hidden;
         box-sizing: border-box;
       }
+      html[data-theme="dark"] .customer-table tbody tr { background: var(--surface); }
       .customer-table td:nth-child(n) { width: auto; text-align: right; }
       .customer-table td {
         display: flex;
@@ -89,6 +93,7 @@
         border-inline-start: 0;
         box-sizing: border-box;
       }
+      html[data-theme="dark"] .customer-table td { border-bottom-color: var(--border); }
       .customer-table td::before {
         content: attr(data-label);
         color: var(--muted);
@@ -185,7 +190,7 @@
             <div class="phone-cell">
               <bdi dir="ltr">{{ c.phone|default:"—" }}</bdi>
               {% if c.phone %}
-              <a class="whatsapp-btn" href="https://wa.me/{{ c.phone|cut:'+'|cut:' '|cut:'-' }}?text={{ 'السلام عليكم '|add:c.name|add:'، معاك الصيانة تك بخصوص جهازك.'|urlencode }}" target="_blank" rel="noopener" {% if not user.is_superuser %}style="opacity:.45;pointer-events:none;cursor:not-allowed" title="الزائر للعرض فقط"{% endif %}><span class="material-symbols-rounded">chat</span> واتساب</a>
+              <a class="whatsapp-btn" href="https://wa.me/{{ c.phone|cut:'+'|cut:' '|cut:'-' }}?text={{ 'السلام عليكم '|add:c.name|add:'، معاك الصيانة تك بخصوص جهازك.'|urlencode }}" target="_blank" rel="noopener" {% if not user.is_superuser %}style="opacity:.35;pointer-events:none;cursor:not-allowed" title="الزائر للعرض فقط"{% endif %}><span class="material-symbols-rounded">chat</span> واتساب</a>
               {% endif %}
             </div>
           </td>
