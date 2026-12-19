@@ -19,7 +19,7 @@
       line-height: 1;
       box-sizing: border-box;
     }
-    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .stat-card {
       padding: 16px;
       border: 1px solid #e3eaf2;
@@ -27,9 +27,12 @@
       background: #fbfcfe;
       box-sizing: border-box;
     }
+    .stat-card.alert { border-color: #f3ceca; background: #fff6f5; }
     .stat-card .stat-label { display: flex; align-items: center; gap: 7px; color: #617184; font-size: 13px; font-weight: 800; }
     .stat-card .stat-label .material-symbols-rounded { font-size: 20px; color: var(--primary); }
+    .stat-card.alert .stat-label .material-symbols-rounded { color: #c33; }
     .stat-card .stat-value { margin-top: 8px; color: #1d2b3f; font-size: 28px; font-weight: 850; line-height: 1.2; }
+    .stat-card.alert .stat-value { color: #a91f1f; }
     .stat-card .stat-note { margin-top: 4px; color: #68778a; font-size: 13px; line-height: 1.6; }
     .filter-row { display: grid; grid-template-columns: minmax(0, 1fr) 220px auto auto; gap: 8px; margin-bottom: 12px; }
     .filter-row input, .filter-row select {
@@ -102,6 +105,21 @@
     .tickets-table th:nth-child(7), .tickets-table td:nth-child(7) { width: 9%; }
     .tickets-table tbody tr:hover td { background: #fbfdff; }
     .ticket-id { color: var(--primary); font-weight: 800; direction: ltr; }
+    .stale-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 5px;
+      padding: 3px 8px;
+      border: 1px solid #f3ceca;
+      border-radius: 999px;
+      background: #fff6f5;
+      color: #a91f1f;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .stale-badge .material-symbols-rounded { font-size: 15px; }
     .issue-cell { line-height: 1.4; }
     .status-form { display: flex; align-items: center; gap: 6px; width: 100%; }
     .status-form fieldset {
@@ -182,16 +200,13 @@
       .tickets-table .empty-state { display: block; text-align: center; padding: 22px 10px !important; }
       .tickets-table .empty-state::before { content: none; }
     }
-    @media (max-width: 900px) {
-      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
     @media (max-width: 700px) {
       .filter-row { grid-template-columns: 1fr; }
       .filter-row input, .filter-row select, .filter-row button, .filter-row a { width: 100%; }
       .status-chip { flex: 1 1 auto; }
     }
     @media (max-width: 480px) {
-      .stats-grid { gap: 8px; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .stat-card { padding: 12px; }
       .stat-card .stat-value { font-size: 23px; }
       .tickets-table tbody tr { padding-right: 11px; padding-left: 11px; }
@@ -218,6 +233,11 @@
         <div class="stat-label"><span class="material-symbols-rounded">task_alt</span>جاهز للتسليم</div>
         <div class="stat-value">{{ stats.ready_tickets }}</div>
         <div class="stat-note">بانتظار استلام العميل</div>
+      </div>
+      <div class="stat-card {% if stats.stale_tickets %}alert{% endif %}">
+        <div class="stat-label"><span class="material-symbols-rounded">schedule</span>طلبات متأخرة</div>
+        <div class="stat-value">{{ stats.stale_tickets }}</div>
+        <div class="stat-note">بدون تحديث أكثر من 3 أيام</div>
       </div>
       <div class="stat-card">
         <div class="stat-label"><span class="material-symbols-rounded">groups</span>العملاء والأجهزة</div>
@@ -257,7 +277,10 @@
         <tbody>
           {% for t, sform in rows %}
           <tr>
-            <td data-label="رقم الطلب"><span class="ticket-id">#{{ t.id }}</span></td>
+            <td data-label="رقم الطلب">
+              <span class="ticket-id">#{{ t.id }}</span>
+              {% if t.is_stale %}<br><span class="stale-badge"><span class="material-symbols-rounded">schedule</span>متأخر {{ t.stale_days }} يوم</span>{% endif %}
+            </td>
             <td data-label="العميل"><strong>{{ t.device.customer.name }}</strong></td>
             <td data-label="الجهاز">{{ t.device.brand }} {{ t.device.model }}</td>
             <td class="issue-cell" data-label="المشكلة">{{ t.reported_issue }}</td>

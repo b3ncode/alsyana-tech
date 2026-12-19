@@ -210,7 +210,16 @@ def ticket_list(request):
         if number.isdigit():
             query |= Q(id=int(number))
         tickets = tickets.filter(query)
-    rows = [(t, TicketStatusForm(instance=t)) for t in tickets]
+
+    stale_limit = timezone.now() - timedelta(days=3)
+    rows = []
+    for t in tickets:
+        t.is_stale = (
+            t.status != RepairTicket.Status.DELIVERED
+            and t.updated_at < stale_limit
+        )
+        t.stale_days = (timezone.now() - t.updated_at).days if t.is_stale else 0
+        rows.append((t, TicketStatusForm(instance=t)))
 
     status_counts = {
         row["status"]: row["n"]
@@ -223,6 +232,9 @@ def ticket_list(request):
         ).count(),
         "ready_tickets": status_counts.get(RepairTicket.Status.READY, 0),
         "delivered_tickets": status_counts.get(RepairTicket.Status.DELIVERED, 0),
+        "stale_tickets": RepairTicket.objects.filter(
+            updated_at__lt=stale_limit
+        ).exclude(status=RepairTicket.Status.DELIVERED).count(),
         "customers": Customer.objects.count(),
         "devices": Device.objects.count(),
         "invoices_total": Invoice.objects.aggregate(
@@ -244,8 +256,6 @@ def ticket_list(request):
             "stats": stats,
         },
     )
-
-
 def ticket_add(request):
     if request.method == "POST":
         form = TicketForm(request.POST)
