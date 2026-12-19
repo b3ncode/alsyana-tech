@@ -3,6 +3,34 @@ from django import forms
 from .models import Customer, Device, Invoice, RepairTicket
 
 
+def _normalize_phone(phone):
+    phone = (phone or "").strip().replace(" ", "").replace("-", "")
+    if not phone:
+        return ""
+    digits = "".join(ch for ch in phone if ch.isdigit())
+    if phone.startswith("+"):
+        normalized = "+" + digits
+    elif digits.startswith("966") and len(digits) == 12:
+        normalized = "+" + digits
+    elif digits.startswith("249") and len(digits) == 12:
+        normalized = "+" + digits
+    elif digits.startswith("05") and len(digits) == 10:
+        normalized = "+966" + digits[1:]
+    elif digits.startswith(("09", "01")) and len(digits) == 10:
+        normalized = "+249" + digits[1:]
+    else:
+        raise forms.ValidationError(
+            "رقم الجوال غير صحيح. اكتبو سعودي 05xxxxxxxx أو سوداني 09xxxxxxxx أو بالصيغة الدولية +966 / +249."
+        )
+    if normalized.startswith("+966") and len(normalized) != 13:
+        raise forms.ValidationError("الرقم السعودي لازم يكون +966 وبعدو 9 أرقام.")
+    if normalized.startswith("+249") and len(normalized) != 13:
+        raise forms.ValidationError("الرقم السوداني لازم يكون +249 وبعدو 9 أرقام.")
+    if not normalized.startswith(("+966", "+249")):
+        raise forms.ValidationError("بنقبل الأرقام السعودية +966 والسودانية +249 بس.")
+    return normalized
+
+
 class TicketForm(forms.ModelForm):
     device = forms.ModelChoiceField(
         queryset=Device.objects.all(), label="الجهاز", empty_label="- اختر -"
@@ -60,13 +88,6 @@ class InvoiceForm(forms.ModelForm):
         return value
 
 
-def _normalize_phone(phone):
-    phone = (phone or "").strip().replace(" ", "").replace("-", "")
-    if phone.startswith("+"):
-        return "+" + "".join(ch for ch in phone[1:] if ch.isdigit())
-    return "".join(ch for ch in phone if ch.isdigit())
-
-
 class CustomerForm(forms.ModelForm):
     class Meta:
         model = Customer
@@ -81,7 +102,11 @@ class CustomerForm(forms.ModelForm):
         if self.instance.pk:
             duplicates = duplicates.exclude(pk=self.instance.pk)
         for customer in duplicates:
-            if _normalize_phone(customer.phone) == phone:
+            try:
+                existing = _normalize_phone(customer.phone)
+            except forms.ValidationError:
+                existing = customer.phone
+            if existing == phone:
                 raise forms.ValidationError(
                     "الرقم دا مسجل قبل كدا للعميل «%s». ابحث عنو في صفحة العملاء بدل ما تضيفو من جديد."
                     % customer.name
