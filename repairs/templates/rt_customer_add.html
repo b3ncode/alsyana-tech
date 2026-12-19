@@ -6,7 +6,7 @@
     .customer-form { max-width: 640px; }
     .form-note { margin: 0 0 20px; color: var(--muted); font-size: 14px; line-height: 1.7; }
     .customer-form p { margin: 0 0 16px; }
-    .customer-form label { display: block; margin: 0 0 6px; font-size: 14px; font-weight: 700; color: #34445a; }
+    .customer-form label { display: block; margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--text); }
     .customer-form input,
     .customer-form select,
     .customer-form textarea {
@@ -52,13 +52,13 @@
 {% endblock %}
 {% block content %}
   <section class="page-card">
-    <p class="form-note">الخطوة التالية: إضافة جهاز للعميل.</p>
     <form class="customer-form" method="post">
       {% csrf_token %}
       {{ form.as_p }}
       <div class="form-actions">
-        <button class="icon-btn" type="submit"><span class="material-symbols-rounded">save</span>حفظ</button>
-        <a class="btn secondary icon-btn" href="{% url 'ticket_list' %}"><span class="material-symbols-rounded">arrow_forward</span>رجوع للقائمة</a>
+        <button class="icon-btn" type="submit" name="next_action" value="ticket"><span class="material-symbols-rounded">note_add</span>حفظ وإضافة طلب</button>
+        <button class="btn secondary icon-btn" type="submit" name="next_action" value="customer"><span class="material-symbols-rounded">save</span>حفظ العميل بس</button>
+        <a class="btn secondary icon-btn" href="{% url 'customer_list' %}"><span class="material-symbols-rounded">arrow_forward</span>رجوع للعملاء</a>
       </div>
     </form>
   </section>

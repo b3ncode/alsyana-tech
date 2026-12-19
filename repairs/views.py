@@ -282,9 +282,10 @@ def ticket_add(request):
             )
             return redirect("ticket_list")
     else:
-        form = TicketAddForm()
-    return render(request, "rt_ticket_add.html", {"form": form})
-
+        form = TicketAddForm(initial={
+        "customer_name": request.GET.get("customer_name", ""),
+        "customer_phone": request.GET.get("customer_phone", ""),})
+        return render(request, "rt_ticket_add.html", {"form": form})
 
 def ticket_status(request, ticket_id):
     ticket = get_object_or_404(RepairTicket, id=ticket_id)
@@ -323,7 +324,12 @@ def customer_add(request):
         form = CustomerForm(request.POST)
         if form.is_valid():
             customer = form.save()
-            return redirect("/device/add/?customer=%d" % customer.id)
+            if request.POST.get("next_action") == "ticket":
+                return redirect(
+                    "/add/?customer_name=%s&customer_phone=%s"
+                    % (customer.name, customer.phone)
+                )
+            return redirect("customer_list")
     else:
         form = CustomerForm()
     return render(request, "rt_customer_add.html", {"form": form})
