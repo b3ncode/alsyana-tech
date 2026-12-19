@@ -205,10 +205,13 @@
       .filter-row input, .filter-row select, .filter-row button, .filter-row a { width: 100%; }
       .status-chip { flex: 1 1 auto; }
     }
-    @media (max-width: 480px) {
+    @media (max-width: 700px) {
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .stat-card { padding: 12px; }
+      .stat-card:last-child { grid-column: 1 / -1; }
       .stat-card .stat-value { font-size: 23px; }
+    }
+    @media (max-width: 480px) {
       .tickets-table tbody tr { padding-right: 11px; padding-left: 11px; }
       .tickets-table td { grid-template-columns: minmax(64px, 25%) minmax(0, 1fr); gap: 7px; }
     }
