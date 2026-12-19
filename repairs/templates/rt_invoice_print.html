@@ -172,7 +172,9 @@
       line-height: 1.65;
       overflow-wrap: anywhere;
     }
-    .label { color: #526977; font-weight: bold; }
+    .label { color: #526977; font-weight: bold; text-align: right; }
+    .value { text-align: right; justify-self: start; min-width: 0; }
+    .value bdi { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
     table {
       width: 100%;
       table-layout: fixed;
@@ -335,29 +337,22 @@
       <section class="details">
         <article class="detail-card">
           <h2>بيانات العميل والجهاز</h2>
-          <p><span class="label">العميل:</span> {{ invoice.ticket.device.customer.name }}</p>
+          <p><span class="label">العميل:</span> <span class="value">{{ invoice.ticket.device.customer.name }}</span></p>
           {% if invoice.ticket.device.customer.phone %}
-          <p><span class="label">الجوال:</span> <bdi dir="ltr">{{ invoice.ticket.device.customer.phone }}</bdi></p>
+         <p><span class="label">الجوال:</span> <span class="value"><bdi dir="ltr">+{{ invoice.ticket.device.customer.phone|cut:"+" }}</bdi></span></p>
           {% endif %}
-          <p><span class="label">الجهاز:</span> {{ invoice.ticket.device.brand }} {{ invoice.ticket.device.model }}</p>
+          <p><span class="label">الجهاز:</span> <span class="value">{{ invoice.ticket.device.brand }} {{ invoice.ticket.device.model }}</span></p>
           {% if invoice.ticket.device.serial_number %}
-          <p><span class="label">الرقم التسلسلي:</span> <bdi dir="ltr">{{ invoice.ticket.device.serial_number }}</bdi></p>
+          <p><span class="label">الرقم التسلسلي:</span> <span class="value"><bdi dir="ltr">{{ invoice.ticket.device.serial_number }}</bdi></span></p>
           {% endif %}
         </article>
 
         <article class="detail-card">
           <h2>بيانات الفاتورة</h2>
-          <p><span class="label">التاريخ:</span> {{ invoice.created_at|date:"Y-m-d" }}</p>
-          <p><span class="label">رقم الطلب:</span> ({{ invoice.ticket.id }})</p>
-          <p><span class="label">الحالة:</span>
-            {% if invoice.ticket.status == "received" %}تم الاستلام
-            {% elif invoice.ticket.status == "checking" %}قيد الفحص
-            {% elif invoice.ticket.status == "waiting_parts" %}بانتظار قطع الغيار
-            {% elif invoice.ticket.status == "ready" %}جاهز للتسليم
-            {% elif invoice.ticket.status == "delivered" %}تم التسليم
-            {% else %}{{ invoice.ticket.get_status_display }}{% endif %}
-          </p>
-          <p><span class="label">المشكلة:</span> {{ invoice.ticket.reported_issue }}</p>
+          <p><span class="label">التاريخ:</span> <span class="value"><bdi dir="ltr">{{ invoice.created_at|date:"Y-m-d" }}</bdi></span></p>
+          <p><span class="label">رقم الطلب:</span> <span class="value">({{ invoice.ticket.id }})</span></p>
+          <p><span class="label">الحالة:</span> <span class="value">{{ invoice.ticket.get_status_display }}</span></p>
+          <p><span class="label">المشكلة:</span> <span class="value">{{ invoice.ticket.reported_issue }}</span></p>
         </article>
       </section>
 
@@ -388,4 +383,4 @@
       <footer class="footer">شكراً لتعاملك معنا<br><b>by BenCode</b></footer>
     </main>
   </section>
-{% endblock %}لا
+{% endblock %}
