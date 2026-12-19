@@ -1,15 +1,19 @@
-from .models import Customer, Invoice, RepairTicket
-from .models import Customer, Device, Invoice, RepairTicket
-from django.shortcuts import get_object_or_404, redirect, render
+import datetime
+import json
+import os
+from datetime import timedelta
+
 from django.contrib.auth import get_user_model
-from django.contrib.auth.decorators import user_passes_test
+from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib.auth.forms import SetPasswordForm, UserCreationForm
-from django.db.models import Q
+from django.db.models import Count, Q
 from django.db.models.deletion import ProtectedError
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 
 from .forms import CustomerForm, DeviceForm, InvoiceForm, TicketForm, TicketStatusForm
-from .models import Customer, Invoice, RepairTicket
-import datetime
+from .models import Customer, Device, Invoice, RepairTicket
 
 FAQ_DAILY_LIMIT = 20
 
@@ -86,13 +90,8 @@ def faq_chat(request):
         return JsonResponse({"reply": reply})
     return render(request, "rt_faq.html")
 
+
 # ===== المساعد الذكي (للمدير فقط) =====
-import json
-import os
-
-from django.db.models import Count
-from django.http import JsonResponse
-
 CHAT_MODEL = "gemini-3.5-flash-lite"
 
 CHAT_SYSTEM = (
@@ -104,7 +103,6 @@ CHAT_SYSTEM = (
     "لا تخترع أرقامًا غير موجودة. "
     "لا تصل إليك أسماء العملاء أو بياناتهم؛ إذا سُئلت عنها فوضّح ذلك."
 )
-
 
 
 def _chat_stats():
@@ -163,7 +161,10 @@ def _ask_gemini(history):
     except Exception as exc:
         return None, "تعذر الاتصال بخدمة Gemini: %s" % exc
 
+
 admin_only = user_passes_test(lambda u: u.is_superuser, login_url="/")
+
+
 @admin_only
 def admin_chat(request):
     if request.method == "POST":
@@ -188,10 +189,38 @@ def admin_chat(request):
         return JsonResponse({"reply": reply})
     return render(request, "rt_chat.html")
 
+
 def ticket_list(request):
+    q = request.GET.get("q", "").strip()
+    status = request.GET.get("status", "").strip()
     tickets = RepairTicket.objects.select_related("device__customer", "invoice")
+    valid_statuses = {value for value, _label in RepairTicket.Status.choices}
+    if status in valid_statuses:
+        tickets = tickets.filter(status=status)
+    else:
+        status = ""
+    if q:
+        query = (
+            Q(device__customer__name__icontains=q)
+            | Q(device__brand__icontains=q)
+            | Q(device__model__icontains=q)
+            | Q(reported_issue__icontains=q)
+        )
+        number = q.lstrip("#").strip()
+        if number.isdigit():
+            query |= Q(id=int(number))
+        tickets = tickets.filter(query)
     rows = [(t, TicketStatusForm(instance=t)) for t in tickets]
-    return render(request, "rt_ticket_list.html", {"rows": rows})
+    return render(
+        request,
+        "rt_ticket_list.html",
+        {
+            "rows": rows,
+            "q": q,
+            "status": status,
+            "statuses": RepairTicket.Status.choices,
+        },
+    )
 
 
 def ticket_add(request):
@@ -246,6 +275,8 @@ def customer_add(request):
     else:
         form = CustomerForm()
     return render(request, "rt_customer_add.html", {"form": form})
+
+
 def device_edit(request, device_id):
     device = get_object_or_404(Device, id=device_id)
     if request.method == "POST":
@@ -257,6 +288,7 @@ def device_edit(request, device_id):
         form = DeviceForm(instance=device)
     return render(request, "rt_device_add.html", {"form": form})
 
+
 def device_add(request):
     if request.method == "POST":
         form = DeviceForm(request.POST)
@@ -266,6 +298,7 @@ def device_add(request):
     else:
         form = DeviceForm(initial={"customer": request.GET.get("customer")})
     return render(request, "rt_device_add.html", {"form": form})
+
 
 def customer_list(request):
     q = request.GET.get("q", "").strip()
@@ -295,6 +328,8 @@ def customer_delete(request, customer_id):
         except ProtectedError:
             return _blocked(request, "العميل (عنده أجهزة أو طلبات مسجلة)")
     return redirect("customer_list")
+
+
 def device_delete(request, device_id):
     device = get_object_or_404(Device, id=device_id)
     if request.method == "POST":
@@ -303,6 +338,7 @@ def device_delete(request, device_id):
         except ProtectedError:
             return _blocked(request, "الجهاز (عنده طلبات صيانة مسجلة)")
     return redirect("customer_list")
+
 
 User = get_user_model()
 
@@ -320,7 +356,6 @@ def _arabic(form):
         field.label = LABELS.get(name, field.label)
         field.help_text = ""
     return form
-admin_only = user_passes_test(lambda u: u.is_superuser, login_url="/")
 
 
 @admin_only
@@ -351,13 +386,9 @@ def user_password(request, user_id):
     else:
         form = _arabic(SetPasswordForm(target))
     return render(request, "rt_user_form.html", {"form": form, "title": "إعادة تعيين كلمة المرور", "target": target})
+
+
 # ===== الإشعارات (داخل الموقع) =====
-from datetime import timedelta
-
-from django.contrib.auth.decorators import login_required
-from django.utils import timezone
-
-
 def _days_word(n):
     if n == 1:
         return "يوم واحد"
