@@ -19,6 +19,18 @@
       line-height: 1;
       box-sizing: border-box;
     }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat-card {
+      padding: 16px;
+      border: 1px solid #e3eaf2;
+      border-radius: 14px;
+      background: #fbfcfe;
+      box-sizing: border-box;
+    }
+    .stat-card .stat-label { display: flex; align-items: center; gap: 7px; color: #617184; font-size: 13px; font-weight: 800; }
+    .stat-card .stat-label .material-symbols-rounded { font-size: 20px; color: var(--primary); }
+    .stat-card .stat-value { margin-top: 8px; color: #1d2b3f; font-size: 28px; font-weight: 850; line-height: 1.2; }
+    .stat-card .stat-note { margin-top: 4px; color: #68778a; font-size: 13px; line-height: 1.6; }
     .filter-row { display: grid; grid-template-columns: minmax(0, 1fr) 220px auto auto; gap: 8px; margin-bottom: 12px; }
     .filter-row input, .filter-row select {
       margin: 0;
@@ -170,12 +182,18 @@
       .tickets-table .empty-state { display: block; text-align: center; padding: 22px 10px !important; }
       .tickets-table .empty-state::before { content: none; }
     }
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 700px) {
       .filter-row { grid-template-columns: 1fr; }
       .filter-row input, .filter-row select, .filter-row button, .filter-row a { width: 100%; }
       .status-chip { flex: 1 1 auto; }
     }
     @media (max-width: 480px) {
+      .stats-grid { gap: 8px; }
+      .stat-card { padding: 12px; }
+      .stat-card .stat-value { font-size: 23px; }
       .tickets-table tbody tr { padding-right: 11px; padding-left: 11px; }
       .tickets-table td { grid-template-columns: minmax(64px, 25%) minmax(0, 1fr); gap: 7px; }
     }
@@ -188,6 +206,28 @@
         <a class="btn icon-btn" href="{% url 'ticket_add' %}" {% if not user.is_superuser %}style="opacity:.45;pointer-events:none;cursor:not-allowed" title="الزائر للعرض فقط"{% endif %}><span class="material-symbols-rounded">note_add</span>طلب جديد</a>
         <a class="btn secondary icon-btn" href="{% url 'customer_add' %}" {% if not user.is_superuser %}style="opacity:.45;pointer-events:none;cursor:not-allowed" title="الزائر للعرض فقط"{% endif %}><span class="material-symbols-rounded">person_add</span>عميل جديد</a>
         <a class="btn secondary icon-btn" href="{% url 'device_add' %}" {% if not user.is_superuser %}style="opacity:.45;pointer-events:none;cursor:not-allowed" title="الزائر للعرض فقط"{% endif %}><span class="material-symbols-rounded">devices</span>جهاز جديد</a>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label"><span class="material-symbols-rounded">build</span>طلبات مفتوحة</div>
+        <div class="stat-value">{{ stats.open_tickets }}</div>
+        <div class="stat-note">من أصل {{ stats.total_tickets }} طلب</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label"><span class="material-symbols-rounded">task_alt</span>جاهز للتسليم</div>
+        <div class="stat-value">{{ stats.ready_tickets }}</div>
+        <div class="stat-note">بانتظار استلام العميل</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label"><span class="material-symbols-rounded">groups</span>العملاء والأجهزة</div>
+        <div class="stat-value">{{ stats.customers }} / {{ stats.devices }}</div>
+        <div class="stat-note">عميل / جهاز مسجل</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label"><span class="material-symbols-rounded">receipt_long</span>مجموع الفواتير</div>
+        <div class="stat-value"><bdi dir="ltr">{{ stats.invoices_total|floatformat:2 }}</bdi></div>
+        <div class="stat-note">ر.س — أجور عمل + قطع غيار</div>
       </div>
     </div>
     <form class="filter-row" method="get">

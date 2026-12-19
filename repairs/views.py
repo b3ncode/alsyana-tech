@@ -6,7 +6,7 @@ from datetime import timedelta
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib.auth.forms import SetPasswordForm, UserCreationForm
-from django.db.models import Count, Q
+from django.db.models import Count, F, Q, Sum
 from django.db.models.deletion import ProtectedError
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -211,6 +211,28 @@ def ticket_list(request):
             query |= Q(id=int(number))
         tickets = tickets.filter(query)
     rows = [(t, TicketStatusForm(instance=t)) for t in tickets]
+
+    status_counts = {
+        row["status"]: row["n"]
+        for row in RepairTicket.objects.values("status").annotate(n=Count("id"))
+    }
+    stats = {
+        "total_tickets": RepairTicket.objects.count(),
+        "open_tickets": RepairTicket.objects.exclude(
+            status=RepairTicket.Status.DELIVERED
+        ).count(),
+        "ready_tickets": status_counts.get(RepairTicket.Status.READY, 0),
+        "delivered_tickets": status_counts.get(RepairTicket.Status.DELIVERED, 0),
+        "customers": Customer.objects.count(),
+        "devices": Device.objects.count(),
+        "invoices_total": Invoice.objects.aggregate(
+            total=Sum(F("labor_cost") + F("parts_cost"))
+        )["total"] or 0,
+        "by_status": [
+            (label, status_counts.get(value, 0))
+            for value, label in RepairTicket.Status.choices
+        ],
+    }
     return render(
         request,
         "rt_ticket_list.html",
@@ -219,6 +241,7 @@ def ticket_list(request):
             "q": q,
             "status": status,
             "statuses": RepairTicket.Status.choices,
+            "stats": stats,
         },
     )
 
