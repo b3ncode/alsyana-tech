@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..120,400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     body {
@@ -60,9 +61,9 @@
     }
     .login-form-wrap input:focus {
       outline: none;
-      border-color: #2672c9;
+      border-color: #0468d7;
       background: #fff;
-      box-shadow: 0 0 0 4px rgba(38,114,201,.12);
+      box-shadow: 0 0 0 4px rgba(4,104,215,.12);
     }
     .password-wrap { position: relative; height: 48px; }
     .password-wrap input { height: 48px; padding-right: 48px; padding-left: 14px; }
@@ -97,12 +98,12 @@
     }
     .login-form-wrap .password-wrap .password-toggle:hover {
       background: #eef4fa;
-      color: #1d66b5;
+      color: #0468d7;
       transform: translateY(-50%);
     }
     .password-toggle:focus-visible,
     .login-form-wrap button:focus-visible {
-      outline: 3px solid rgba(38,114,201,.28);
+      outline: 3px solid rgba(4,104,215,.28);
       outline-offset: 3px;
     }
     .login-form-wrap button[type="submit"] {
@@ -111,15 +112,16 @@
       margin-top: 24px;
       border: 0;
       border-radius: 12px;
-      background: #1768b7;
+      background: linear-gradient(135deg, #0468d7, #38bdf8);
       color: #fff;
       font-family: inherit;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 10px 20px rgba(4,104,215,.30);
       transition: background .18s ease, transform .18s ease, opacity .18s ease;
     }
-    .login-form-wrap button[type="submit"]:hover { background: #125a9f; transform: translateY(-1px); }
+    .login-form-wrap button[type="submit"]:hover { background: linear-gradient(135deg, #0553ad, #0468d7); transform: translateY(-1px); }
     .login-form-wrap button[type="submit"]:disabled { opacity: .65; cursor: wait; transform: none; }
     .errorlist {
       margin: 10px 0 0;
@@ -136,6 +138,7 @@
     .login-links a {
       display: inline-flex;
       align-items: center;
+      gap: 7px;
       min-height: 44px;
       padding: 0 8px;
       color: #0468d7;
@@ -143,6 +146,18 @@
       text-decoration: none;
     }
     .login-links a:hover { text-decoration: underline; }
+    .login-links .material-symbols-rounded {
+      width: 28px !important; height: 28px !important;
+      flex: 0 0 28px;
+      aspect-ratio: 1;
+      display: grid; place-items: center;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 17px;
+      line-height: 1;
+    }
+    .login-links p:first-child .material-symbols-rounded { background: linear-gradient(135deg, #7c3aed, #c084fc); }
+    .login-links p:last-child .material-symbols-rounded { background: linear-gradient(135deg, #64748b, #94a3b8); }
     .splash-screen {
       display: none;
       position: fixed;
@@ -196,19 +211,23 @@
     @media (max-width: 700px) {
       body { padding: 16px; }
       .login-shell { grid-template-columns: 1fr; max-width: 420px; border-radius: 18px; }
-      .login-brand { padding: 24px 24px 0; }
-      .brand-logo { max-width: 200px; margin: 0 auto; }
-      .login-form-wrap { padding: 24px; }
-      .login-form-wrap h2 { font-size: 24px; }
+      .login-brand { padding: 20px 24px 0; }
+      .brand-logo { max-width: 170px; margin: 0 auto; }
+      .login-form-wrap { padding: 20px 24px 24px; }
+      .login-form-wrap h2 { font-size: 21px; }
+      .login-form-wrap p { font-size: 13px; margin-bottom: 18px; }
+      .login-form-wrap button[type="submit"] { height: 44px; font-size: 14px; }
+      .login-links p { font-size: 13px; }
+      .login-links .material-symbols-rounded { width: 24px !important; height: 24px !important; flex-basis: 24px; font-size: 15px; border-radius: 7px; }
       .splash-logo { width: min(200px, 64vw); max-height: 132px; }
       .splash-name { font-size: 27px; }
     }
     @media (max-width: 360px) {
       body { padding: 12px; }
       .login-shell { border-radius: 16px; }
-      .brand-logo { max-width: 170px; }
-      .login-form-wrap { padding: 20px 16px; }
-      .login-form-wrap h2 { font-size: 22px; }
+      .brand-logo { max-width: 150px; }
+      .login-form-wrap { padding: 18px 16px 20px; }
+      .login-form-wrap h2 { font-size: 20px; }
       .splash-logo { width: min(176px, 66vw); }
       .splash-name { font-size: 25px; }
       .splash-caption { font-size: 13px; }
@@ -272,8 +291,8 @@
         <button type="submit">دخول</button>
       </form>
       <div class="login-links">
-        <p><a href="{% url 'faq_chat' %}">زائر؟ اسأل المساعد عن النظام</a></p>
-        <p><a href="{% url 'about' %}">عن المطور</a></p>
+        <p><a href="{% url 'faq_chat' %}"><span class="material-symbols-rounded">smart_toy</span>زائر؟ اسأل المساعد عن النظام</a></p>
+        <p><a href="{% url 'about' %}"><span class="material-symbols-rounded">person</span>عن المطور</a></p>
       </div>
     </section>
   </main>

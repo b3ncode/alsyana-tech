@@ -4,7 +4,21 @@
 {% block extra_css %}
   <style>
     .customer-form { max-width: 640px; }
-    .form-note { margin: 0 0 20px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .form-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 22px; }
+    .form-head-icon {
+      flex: 0 0 56px;
+      width: 56px !important; height: 56px !important;
+      aspect-ratio: 1;
+      display: grid; place-items: center;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #d97706, #fbbf24);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(217,119,6,.35);
+    }
+    .form-head-icon .material-symbols-rounded { font-size: 30px; line-height: 1; }
+    .form-head-text { padding-top: 13px; }
+    .form-head h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; }
+    .form-note { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
     .customer-form p { margin: 0 0 16px; }
     .customer-form label { display: block; margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--text); }
     .customer-form input,
@@ -44,22 +58,41 @@
       line-height: 1;
       box-sizing: border-box;
     }
+    .form-actions button[name="next_action"][value="ticket"] {
+      border: 0;
+      background: linear-gradient(135deg, #0468d7, #38bdf8);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(4,104,215,.30);
+      cursor: pointer;
+    }
+    .form-actions button[name="next_action"][value="ticket"]:hover { background: linear-gradient(135deg, #0553ad, #0468d7); }
+    @media (max-width: 700px) {
+      .form-head { gap: 10px; margin-bottom: 18px; }
+      .form-head-icon { width: 44px !important; height: 44px !important; flex-basis: 44px; border-radius: 12px; }
+      .form-head-icon .material-symbols-rounded { font-size: 23px; }
+      .form-head-text { padding-top: 8px; }
+      .form-head h2 { font-size: 17px; margin-bottom: 5px; }
+      .form-note { font-size: 13px; }
+      .form-actions button, .form-actions a { min-height: 44px; }
+    }
     @media (max-width: 600px) {
-   .customer-form { max-width: none; }
-   .form-actions button, .form-actions a {
-    flex: 1 1 45%;
-    padding: 0 10px;
-    font-size: 14px;
-    white-space: nowrap;
-  }
-  .form-actions button[name="next_action"][value="ticket"] { flex-basis: 100%; }
-}
+      .customer-form { max-width: none; }
+      .form-actions button, .form-actions a { flex: 1 1 45%; padding: 0 10px; font-size: 14px; white-space: nowrap; }
+      .form-actions button[name="next_action"][value="ticket"] { flex-basis: 100%; }
+    }
   </style>
 {% endblock %}
 {% block content %}
   <section class="page-card">
     <form class="customer-form" method="post">
       {% csrf_token %}
+      <div class="form-head">
+        <span class="form-head-icon"><span class="material-symbols-rounded">person_add</span></span>
+        <div class="form-head-text">
+          <h2>عميل جديد</h2>
+          <p class="form-note">أدخل اسم العميل ورقم جواله، وبعد الحفظ اختر تضيف ليهو طلب صيانة أو تحفظو بس.</p>
+        </div>
+      </div>
       {{ form.as_p }}
       <div class="form-actions">
         <button class="icon-btn" type="submit" name="next_action" value="ticket"><span class="material-symbols-rounded">note_add</span>حفظ وإضافة طلب</button>

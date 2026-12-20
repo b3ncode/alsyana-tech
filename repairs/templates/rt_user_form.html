@@ -6,24 +6,29 @@
     .account-card { max-width: 760px; margin: 0 auto; padding: 0; overflow: hidden; }
     .account-heading {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 14px;
       padding: 22px 26px;
-      border-bottom: 1px solid #e8edf3;
-      background: linear-gradient(110deg, #f8fbff, #fff);
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(110deg, #fdf2f8, #fff);
     }
+    html[data-theme="dark"] .account-heading { background: linear-gradient(110deg, #2a1220, #121212); }
     .account-heading-icon {
-      width: 48px;
-      height: 48px;
-      flex: 0 0 48px;
+      width: 56px !important;
+      height: 56px !important;
+      flex: 0 0 56px;
+      aspect-ratio: 1;
       display: grid;
       place-items: center;
-      border-radius: 14px;
-      background: #eaf3ff;
-      color: #0468d7;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #db2777, #f472b6);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(219,39,119,.35);
     }
-    .account-heading h2 { margin: 0 0 4px; color: #20344a; font-size: 20px; }
-    .account-heading p { margin: 0; color: #697889; font-size: 14px; line-height: 1.6; }
+    .account-heading-icon .material-symbols-rounded { font-size: 30px; line-height: 1; }
+    .account-heading-text { padding-top: 13px; }
+    .account-heading h2 { margin: 0 0 8px; color: var(--text); font-size: 20px; line-height: 1.3; }
+    .account-heading p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
     .account-form { padding: 24px 26px 26px; }
     .account-form .form-notice {
       display: flex;
@@ -38,10 +43,11 @@
       font-size: 14px;
       line-height: 1.65;
     }
+    html[data-theme="dark"] .account-form .form-notice { background: #12263f; border-color: #24507e; color: #bcd8f5; }
     .account-form .form-notice .material-symbols-rounded { color: #0468d7; }
     .account-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
     .account-field { min-width: 0; }
-    .account-field label { display: block; margin: 0 0 6px; color: #26384b; font-size: 14px; font-weight: 800; }
+    .account-field label { display: block; margin: 0 0 6px; color: var(--text); font-size: 14px; font-weight: 800; }
     .account-field input,
     .account-field select,
     .account-field textarea {
@@ -110,7 +116,7 @@
       gap: 8px;
       margin-top: 24px;
       padding-top: 20px;
-      border-top: 1px solid #edf1f5;
+      border-top: 1px solid var(--border);
     }
     .account-actions .btn,
     .account-actions button {
@@ -127,9 +133,26 @@
       line-height: 1;
       box-sizing: border-box;
     }
-    @media (max-width: 600px) {
-      .account-heading { padding: 18px; }
+    .account-actions button[type="submit"] {
+      border: 0;
+      background: linear-gradient(135deg, #0468d7, #38bdf8);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(4,104,215,.30);
+      cursor: pointer;
+    }
+    .account-actions button[type="submit"]:hover { background: linear-gradient(135deg, #0553ad, #0468d7); }
+    @media (max-width: 700px) {
+      .account-heading { padding: 18px; gap: 10px; }
+      .account-heading-icon { width: 44px !important; height: 44px !important; flex-basis: 44px; border-radius: 12px; }
+      .account-heading-icon .material-symbols-rounded { font-size: 23px; }
+      .account-heading-text { padding-top: 8px; }
+      .account-heading h2 { font-size: 17px; margin-bottom: 5px; }
+      .account-heading p { font-size: 13px; }
       .account-form { padding: 18px; }
+      .account-form .form-notice { font-size: 13px; }
+      .account-actions .btn, .account-actions button { min-height: 44px; font-size: 14px; }
+    }
+    @media (max-width: 600px) {
       .account-fields { grid-template-columns: 1fr; gap: 16px; }
       .account-actions .btn, .account-actions button { flex: 1; padding: 0 12px; }
     }
@@ -139,7 +162,7 @@
   <section class="page-card account-card">
     <header class="account-heading">
       <div class="account-heading-icon"><span class="material-symbols-rounded">{% if target %}lock_reset{% else %}person_add{% endif %}</span></div>
-      <div>
+      <div class="account-heading-text">
         <h2>{% if target %}تحديث بيانات الدخول{% else %}إنشاء حساب مستخدم{% endif %}</h2>
         <p>{% if target %}تعيين كلمة مرور جديدة للمستخدم {{ target.username }}.{% else %}أدخل اسم المستخدم وكلمة المرور لإضافة حساب جديد للنظام.{% endif %}</p>
       </div>

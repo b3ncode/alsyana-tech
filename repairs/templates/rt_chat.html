@@ -12,11 +12,25 @@
     box-sizing: border-box;
   }
   .chat-hint {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     color: var(--muted);
     font-size: 14px;
     line-height: 1.7;
     margin: 0 0 12px;
   }
+  .chat-hint-icon {
+    flex: 0 0 40px;
+    width: 40px !important; height: 40px !important;
+    aspect-ratio: 1;
+    display: grid; place-items: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #7c3aed, #c084fc);
+    color: #fff;
+    box-shadow: 0 8px 16px rgba(124,58,237,.30);
+  }
+  .chat-hint-icon .material-symbols-rounded { font-size: 20px; line-height: 1; }
   #chat-log {
     flex: 1;
     min-height: 0;
@@ -35,7 +49,7 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
-  .msg.user { align-self: flex-start; background: var(--primary); color: #fff; }
+  .msg.user { align-self: flex-start; background: linear-gradient(135deg, #0468d7, #38bdf8); color: #fff; }
   .msg.bot { align-self: flex-end; background: #eef3f9; border: 1px solid var(--border); color: var(--text); }
   .msg.thinking { color: var(--muted); }
   .msg.error { background: #fff2f2; color: #b42318; border-color: #f3c2c2; }
@@ -77,35 +91,62 @@
   .chat-row button {
     flex: 0 0 auto;
     min-height: 48px;
-    padding: 0 20px;
+    height: 48px;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     border: 0;
     border-radius: 12px;
-    background: var(--primary);
+    background: linear-gradient(135deg, #0468d7, #38bdf8);
     color: #fff;
     font-family: inherit;
     font-size: 15px;
     font-weight: 700;
     line-height: 1;
+    white-space: nowrap;
     cursor: pointer;
+    box-sizing: border-box;
   }
-  .chat-row button:hover { background: var(--primary-dark); }
+  .chat-row button:hover { background: linear-gradient(135deg, #0553ad, #0468d7); }
   .chat-row button:disabled { opacity: .6; cursor: default; }
+  .chat-row button .material-symbols-rounded {
+    width: 28px !important; height: 28px !important;
+    flex: 0 0 28px;
+    aspect-ratio: 1;
+    display: grid; place-items: center;
+    border-radius: 8px;
+    background: rgba(255,255,255,.22);
+    color: #fff;
+    font-size: 17px;
+    line-height: 1;
+  }
   @media (max-width: 800px) {
     .chat-card { height: calc(100dvh - 160px); min-height: 340px; }
     .msg { max-width: 90%; }
-    .chat-row button { padding: 0 16px; }
+    .chat-row button { padding: 0 14px; }
+  }
+  @media (max-width: 700px) {
+    .chat-hint { font-size: 13px; gap: 8px; }
+    .chat-hint-icon { width: 34px !important; height: 34px !important; flex-basis: 34px; border-radius: 10px; }
+    .chat-hint-icon .material-symbols-rounded { font-size: 17px; }
+    .msg { font-size: 14px; padding: 9px 12px; }
+    .chat-row input { min-height: 44px; }
+    .chat-row button { min-height: 44px; height: 44px; font-size: 14px; }
+    .chat-row button .material-symbols-rounded { width: 24px !important; height: 24px !important; flex-basis: 24px; font-size: 15px; border-radius: 7px; }
   }
 </style>
 {% endblock %}
 {% block content %}
 <div class="page-card chat-card">
-  <p class="chat-hint">يساعدك في استخدام النظام ويرى أرقامًا إجمالية فقط، بدون أسماء العملاء أو بياناتهم.</p>
+  <p class="chat-hint"><span class="chat-hint-icon"><span class="material-symbols-rounded">smart_toy</span></span><span>يساعدك في استخدام النظام ويرى أرقامًا إجمالية فقط، بدون أسماء العملاء أو بياناتهم.</span></p>
   <div id="chat-log">
     <div class="msg bot">أهلًا! أنا مساعد الصيانة تك. اسألني عن النظام أو عن الأرقام الحالية.</div>
   </div>
   <div class="chat-row">
     <input id="chat-input" type="text" placeholder="اكتب سؤالك هنا…" autocomplete="off">
-    <button id="chat-send" type="button">إرسال</button>
+    <button id="chat-send" type="button"><span class="material-symbols-rounded">send</span>إرسال</button>
   </div>
 </div>
 <script>

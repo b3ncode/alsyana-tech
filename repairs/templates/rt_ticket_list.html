@@ -8,32 +8,105 @@
     .page-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .page-actions .btn {
       min-height: 48px;
-      padding: 0 20px;
+      padding: 0 18px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
       border-radius: 12px;
       font-size: 15px;
       font-weight: 700;
       line-height: 1;
       box-sizing: border-box;
     }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
-    .stat-card {
-      padding: 16px;
-      border: 1px solid #e3eaf2;
-      border-radius: 14px;
-      background: #fbfcfe;
-      box-sizing: border-box;
+    .page-actions .btn .material-symbols-rounded {
+      width: 28px !important; height: 28px !important;
+      aspect-ratio: 1;
+      display: grid; place-items: center;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 17px;
+      flex: 0 0 28px;
     }
-    .stat-card.alert { border-color: #f3ceca; background: #fff6f5; }
-    .stat-card .stat-label { display: flex; align-items: center; gap: 7px; color: #617184; font-size: 13px; font-weight: 800; }
-    .stat-card .stat-label .material-symbols-rounded { font-size: 20px; color: var(--primary); }
-    .stat-card.alert .stat-label .material-symbols-rounded { color: #c33; }
-    .stat-card .stat-value { margin-top: 8px; color: #1d2b3f; font-size: 28px; font-weight: 850; line-height: 1.2; }
-    .stat-card.alert .stat-value { color: #a91f1f; }
-    .stat-card .stat-note { margin-top: 4px; color: #68778a; font-size: 13px; line-height: 1.6; }
+    .page-actions .btn:nth-child(1) {
+      border: 0;
+      background: linear-gradient(135deg, #0468d7, #38bdf8);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(4,104,215,.30);
+    }
+    .page-actions .btn:nth-child(1):hover { background: linear-gradient(135deg, #0553ad, #0468d7); }
+    .page-actions .btn:nth-child(1) .material-symbols-rounded { background: rgba(255,255,255,.22); }
+    .page-actions .btn.secondary { background: #fff; color: #1d2b3f; border: 1px solid #d6dfeb; }
+    .page-actions .btn.secondary:hover { background: #f2f7fc; }
+    html[data-theme="dark"] .page-actions .btn.secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    html[data-theme="dark"] .page-actions .btn.secondary:hover { background: #1c1c1c; }
+    .page-actions .btn:nth-child(2) .material-symbols-rounded { background: linear-gradient(135deg, #d97706, #fbbf24); box-shadow: 0 5px 12px rgba(217,119,6,.30); }
+    .page-actions .btn:nth-child(3) .material-symbols-rounded { background: linear-gradient(135deg, #0d9488, #2dd4bf); box-shadow: 0 5px 12px rgba(13,148,136,.30); }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 16px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #dbeafe, #e0e7ff 45%, #fef3c7);
+      perspective: 900px;
+    }
+    .stat-card {
+      position: relative;
+      overflow: hidden;
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,.95);
+      border-radius: 20px;
+      background: rgba(255,255,255,.66);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-sizing: border-box;
+      text-decoration: none;
+      color: inherit;
+      transition: transform .3s ease, box-shadow .3s ease;
+      will-change: transform;
+    }
+    .stat-card::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 40%;
+      inset-inline-start: -60%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+      transform: skewX(-18deg);
+      transition: inset-inline-start .55s ease;
+      pointer-events: none;
+    }
+    .stat-card:hover { box-shadow: 0 20px 40px rgba(15,23,42,.18); }
+    .stat-card:hover::after { inset-inline-start: 120%; }
+    .stat-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .stat-card .stat-label { color: #475569; font-size: 14px; font-weight: 800; }
+    .stat-icon {
+      flex: 0 0 56px;
+      width: 56px !important; height: 56px !important;
+      aspect-ratio: 1;
+      display: grid; place-items: center;
+      border-radius: 16px;
+      color: #fff;
+    }
+    .stat-icon .material-symbols-rounded { font-size: 30px; }
+    .stat-card.blue .stat-icon { background: linear-gradient(135deg, #0468d7, #38bdf8); box-shadow: 0 10px 20px rgba(4,104,215,.35); }
+    .stat-card.green .stat-icon { background: linear-gradient(135deg, #16a34a, #4ade80); box-shadow: 0 10px 20px rgba(22,163,74,.35); }
+    .stat-card.red .stat-icon { background: linear-gradient(135deg, #dc2626, #f87171); box-shadow: 0 10px 20px rgba(220,38,38,.35); }
+    .stat-card.purple .stat-icon { background: linear-gradient(135deg, #7c3aed, #c084fc); box-shadow: 0 10px 20px rgba(124,58,237,.35); }
+    .stat-card.amber .stat-icon { background: linear-gradient(135deg, #d97706, #fbbf24); box-shadow: 0 10px 20px rgba(217,119,6,.35); }
+    .stat-card .stat-value { margin-top: 6px; font-size: 44px; font-weight: 850; line-height: 1.25; }
+    .stat-card.blue .stat-value { color: #0468d7; }
+    .stat-card.green .stat-value { color: #16a34a; }
+    .stat-card.red .stat-value { color: #dc2626; }
+    .stat-card.purple .stat-value { color: #7c3aed; }
+    .stat-card.amber .stat-value { color: #b45309; }
+    .stat-card .stat-note { margin-top: 2px; color: #64748b; font-size: 12px; line-height: 1.6; }
+    html[data-theme="dark"] .stats-grid { background: linear-gradient(135deg, #0b1f3a, #121212 55%, #2a1f05); }
+    html[data-theme="dark"] .stat-card { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); }
+    html[data-theme="dark"] .stat-card .stat-label { color: #cbd5e1; }
+    html[data-theme="dark"] .stat-card .stat-note { color: #94a3b8; }
     .filter-row { display: grid; grid-template-columns: minmax(0, 1fr) 220px auto auto; gap: 8px; margin-bottom: 12px; }
     .filter-row input, .filter-row select {
       margin: 0;
@@ -66,6 +139,14 @@
       line-height: 1;
       box-sizing: border-box;
     }
+    .filter-row button {
+      border: 0;
+      background: linear-gradient(135deg, #0468d7, #38bdf8);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(4,104,215,.30);
+      cursor: pointer;
+    }
+    .filter-row button:hover { background: linear-gradient(135deg, #0553ad, #0468d7); }
     .status-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .status-chip {
       min-height: 40px;
@@ -83,7 +164,9 @@
       box-sizing: border-box;
     }
     .status-chip:hover { background: #f2f7fc; }
-    .status-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .status-chip.active { background: linear-gradient(135deg, #0468d7, #38bdf8); border-color: transparent; color: #fff; box-shadow: 0 8px 16px rgba(4,104,215,.30); }
+    html[data-theme="dark"] .status-chip { background: var(--surface); border-color: var(--border); color: var(--text); }
+    html[data-theme="dark"] .status-chip.active { background: linear-gradient(135deg, #0468d7, #38bdf8); color: #fff; }
     .tickets-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
     .tickets-table th {
       background: #f7f9fc;
@@ -97,12 +180,12 @@
     .tickets-table th, .tickets-table td { border-inline-start: 1px solid #e6edf5; }
     .tickets-table th:first-child, .tickets-table td:first-child { border-inline-start: 0; }
     .tickets-table th:nth-child(1), .tickets-table td:nth-child(1) { width: 9%; }
-    .tickets-table th:nth-child(2), .tickets-table td:nth-child(2) { width: 13%; }
+    .tickets-table th:nth-child(2), .tickets-table td:nth-child(2) { width: 14%; }
     .tickets-table th:nth-child(3), .tickets-table td:nth-child(3) { width: 15%; }
-    .tickets-table th:nth-child(4), .tickets-table td:nth-child(4) { width: 14%; }
-    .tickets-table th:nth-child(5), .tickets-table td:nth-child(5) { width: 26%; }
-    .tickets-table th:nth-child(6), .tickets-table td:nth-child(6) { width: 14%; }
-    .tickets-table th:nth-child(7), .tickets-table td:nth-child(7) { width: 9%; }
+    .tickets-table th:nth-child(4), .tickets-table td:nth-child(4) { width: 15%; }
+    .tickets-table th:nth-child(5), .tickets-table td:nth-child(5) { width: 21%; }
+    .tickets-table th:nth-child(6), .tickets-table td:nth-child(6) { width: 20%; }
+    .tickets-table th:nth-child(7), .tickets-table td:nth-child(7) { width: 6%; }
     .tickets-table tbody tr:hover td { background: #fbfdff; }
     .ticket-id { color: var(--primary); font-weight: 800; direction: ltr; }
     .stale-badge {
@@ -130,40 +213,91 @@
       min-inline-size: 0;
     }
     .status-form select {
-      flex: 1;
+      flex: 1 1 auto;
       min-width: 0;
       width: auto;
-      height: 40px;
-      min-height: 40px;
+      height: 40px !important;
+      min-height: 40px !important;
+      max-height: 40px;
       padding: 5px 8px;
       box-sizing: border-box;
     }
     .status-form fieldset:disabled select { opacity: .55; cursor: not-allowed; }
     .status-form button {
-      flex: 0 0 auto;
-      width: 40px;
-      height: 40px;
-      min-height: 40px;
-      padding: 0;
+      flex: 0 0 40px !important;
+      width: 40px !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      max-height: 40px;
+      aspect-ratio: 1;
+      align-self: center;
+      padding: 0 !important;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       box-sizing: border-box;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0468d7, #38bdf8);
+      color: #fff;
+      box-shadow: 0 8px 16px rgba(4,104,215,.30);
+      cursor: pointer;
     }
+    .status-form button:hover { background: linear-gradient(135deg, #0553ad, #0468d7); }
+    .status-form button .material-symbols-rounded { font-size: 20px; line-height: 1; }
     .table-link {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 8px;
       color: var(--primary);
       font-weight: 750;
       text-decoration: none;
       white-space: nowrap;
-      border-radius: 7px;
-      padding: 6px 4px;
+      border-radius: 10px;
+      padding: 0 4px;
     }
     .table-link:hover { background: var(--primary-soft); }
-    .delete-button { background: #fff; color: #c33; border: 1px solid #eccaca; padding: 6px 10px; white-space: nowrap; }
-    .delete-button:hover { background: #fff2f2; border-color: #dfa0a0; color: #a91f1f; }
+    .table-link .material-symbols-rounded {
+      flex: 0 0 40px !important;
+      width: 40px !important; height: 40px !important;
+      aspect-ratio: 1;
+      align-self: center;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #d97706, #fbbf24);
+      color: #fff;
+      font-size: 20px;
+      line-height: 1;
+      box-shadow: 0 8px 16px rgba(217,119,6,.30);
+    }
+    .table-link.add-invoice .material-symbols-rounded {
+      background: linear-gradient(135deg, #16a34a, #4ade80);
+      box-shadow: 0 8px 16px rgba(22,163,74,.30);
+    }
+    .delete-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 40px !important;
+      width: 40px !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      max-height: 40px;
+      aspect-ratio: 1;
+      align-self: center;
+      padding: 0 !important;
+      border: 1px solid #f3ceca;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fff6f5, #ffe9e7);
+      color: #c81e1e;
+      font-family: inherit;
+      cursor: pointer;
+      box-sizing: border-box;
+    }
+    .delete-button .material-symbols-rounded { font-size: 20px; line-height: 1; }
+    .delete-button:hover { background: linear-gradient(135deg, #dc2626, #f87171); border-color: transparent; color: #fff; box-shadow: 0 8px 16px rgba(220,38,38,.30); }
+    html[data-theme="dark"] .delete-button { background: #2a1414; border-color: #6b3434; color: #ff9a9a; }
+    html[data-theme="dark"] .delete-button:hover { background: linear-gradient(135deg, #dc2626, #f87171); color: #fff; }
     .empty-state { text-align: center; color: var(--muted); padding: 38px 12px !important; }
     @media (max-width: 1280px) {
       .tickets-toolbar { align-items: flex-start; }
@@ -180,6 +314,7 @@
         overflow: hidden;
         box-sizing: border-box;
       }
+      html[data-theme="dark"] .tickets-table tbody tr { background: var(--surface); }
       .tickets-table td:nth-child(n) { width: auto; }
       .tickets-table td {
         display: grid;
@@ -193,23 +328,57 @@
         word-break: normal;
         box-sizing: border-box;
       }
+      html[data-theme="dark"] .tickets-table td { border-bottom-color: var(--border); }
       .tickets-table td::before { content: attr(data-label); color: var(--muted); font-size: 12px; font-weight: 800; }
       .tickets-table td:last-child { border-bottom: 0; }
-      .tickets-table .status-form { display: flex; align-items: center; gap: 6px; min-width: 0; }
-      .tickets-table .status-form select { width: auto; min-width: 0; }
+      .tickets-table .status-form { display: flex; align-items: center; gap: 6px; min-width: 0; width: 100%; }
+      .tickets-table .status-form select { width: auto; min-width: 0; flex: 1 1 auto; }
+      .tickets-table td:nth-child(6) .table-link { justify-self: end; padding: 0; }
+      .tickets-table td:nth-child(7) form { display: flex; justify-content: flex-end; align-items: center; width: 100%; }
       .tickets-table .empty-state { display: block; text-align: center; padding: 22px 10px !important; }
       .tickets-table .empty-state::before { content: none; }
     }
-    @media (max-width: 700px) {
-      .filter-row { grid-template-columns: 1fr; }
-      .filter-row input, .filter-row select, .filter-row button, .filter-row a { width: 100%; }
-      .status-chip { flex: 1 1 auto; }
+    @media (max-width: 1200px) {
+      .stats-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .stat-card { grid-column: span 2; }
+      .stat-card:nth-child(4), .stat-card:nth-child(5) { grid-column: span 3; }
     }
     @media (max-width: 700px) {
-      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .stat-card { padding: 12px; }
+      .page-actions { gap: 6px; }
+      .page-actions .btn { min-height: 42px; padding: 0 12px; font-size: 13px; gap: 6px; border-radius: 10px; }
+      .page-actions .btn .material-symbols-rounded { width: 24px !important; height: 24px !important; flex-basis: 24px !important; font-size: 15px; border-radius: 7px; }
+      .filter-row { grid-template-columns: 1fr; }
+      .filter-row input, .filter-row select, .filter-row button, .filter-row a { width: 100%; }
+      .status-chip { flex: 1 1 auto; min-height: 36px; font-size: 13px; padding: 0 12px; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; border-radius: 18px; }
+      .stat-card, .stat-card:nth-child(4) { grid-column: auto; padding: 12px; border-radius: 16px; }
       .stat-card:last-child { grid-column: 1 / -1; }
-      .stat-card .stat-value { font-size: 23px; }
+      .stat-card .stat-label { font-size: 13px; }
+      .stat-icon { width: 36px !important; height: 36px !important; flex-basis: 36px !important; border-radius: 10px; }
+      .stat-icon .material-symbols-rounded { font-size: 20px; }
+      .stat-card .stat-value { font-size: 24px; margin-top: 4px; }
+      .stat-card .stat-note { font-size: 11px; }
+      .tickets-table td { font-size: 14px; }
+      .status-form select {
+        height: 34px !important;
+        min-height: 34px !important;
+        max-height: 34px;
+        font-size: 13px;
+        padding: 4px 8px;
+      }
+      .status-form button, .delete-button {
+        width: 34px !important; height: 34px !important;
+        min-height: 34px !important; max-height: 34px;
+        flex: 0 0 34px !important;
+        border-radius: 10px;
+      }
+      .status-form button .material-symbols-rounded, .delete-button .material-symbols-rounded { font-size: 17px; }
+      .table-link { font-size: 14px; gap: 6px; }
+      .table-link .material-symbols-rounded {
+        width: 34px !important; height: 34px !important;
+        flex: 0 0 34px !important;
+        border-radius: 10px; font-size: 17px;
+      }
     }
     @media (max-width: 480px) {
       .tickets-table tbody tr { padding-right: 11px; padding-left: 11px; }
@@ -227,28 +396,43 @@
       </div>
     </div>
     <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-label"><span class="material-symbols-rounded">build</span>طلبات مفتوحة</div>
+      <a class="stat-card blue" href="{% url 'ticket_list' %}">
+        <div class="stat-head">
+          <span class="stat-label">طلبات مفتوحة</span>
+          <span class="stat-icon"><span class="material-symbols-rounded">assignment</span></span>
+        </div>
         <div class="stat-value">{{ stats.open_tickets }}</div>
         <div class="stat-note">من أصل {{ stats.total_tickets }} طلب</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label"><span class="material-symbols-rounded">task_alt</span>جاهز للتسليم</div>
+      </a>
+      <a class="stat-card green" href="{% url 'ticket_list' %}?status={{ 'جاهز للتسليم'|urlencode }}">
+        <div class="stat-head">
+          <span class="stat-label">جاهز للتسليم</span>
+          <span class="stat-icon"><span class="material-symbols-rounded">task_alt</span></span>
+        </div>
         <div class="stat-value">{{ stats.ready_tickets }}</div>
         <div class="stat-note">بانتظار استلام العميل</div>
-      </div>
-      <div class="stat-card {% if stats.stale_tickets %}alert{% endif %}">
-        <div class="stat-label"><span class="material-symbols-rounded">schedule</span>طلبات متأخرة</div>
+      </a>
+      <div class="stat-card red">
+        <div class="stat-head">
+          <span class="stat-label">طلبات متأخرة</span>
+          <span class="stat-icon"><span class="material-symbols-rounded">schedule</span></span>
+        </div>
         <div class="stat-value">{{ stats.stale_tickets }}</div>
         <div class="stat-note">بدون تحديث أكثر من 3 أيام</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label"><span class="material-symbols-rounded">groups</span>العملاء والأجهزة</div>
+      <a class="stat-card purple" href="{% url 'customer_list' %}">
+        <div class="stat-head">
+          <span class="stat-label">العملاء والأجهزة</span>
+          <span class="stat-icon"><span class="material-symbols-rounded">groups</span></span>
+        </div>
         <div class="stat-value">{{ stats.customers }} / {{ stats.devices }}</div>
         <div class="stat-note">عميل / جهاز مسجل</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label"><span class="material-symbols-rounded">receipt_long</span>مجموع الفواتير</div>
+      </a>
+      <div class="stat-card amber">
+        <div class="stat-head">
+          <span class="stat-label">مجموع الفواتير</span>
+          <span class="stat-icon"><span class="material-symbols-rounded">receipt_long</span></span>
+        </div>
         <div class="stat-value"><bdi dir="ltr">{{ stats.invoices_total|floatformat:2 }}</bdi></div>
         <div class="stat-note">ر.س — أجور عمل + قطع غيار</div>
       </div>
@@ -296,15 +480,15 @@
             </td>
             <td data-label="الفاتورة">
               {% if t.invoice %}
-                <a class="table-link" href="{% url 'invoice_print' t.invoice.id %}"><span class="material-symbols-rounded">receipt_long</span>عرض وطباعة</a>
+                <a class="table-link" href="{% url 'invoice_print' t.invoice.id %}"><span class="material-symbols-rounded">print</span>عرض وطباعة</a>
               {% else %}
-                {% if user.is_superuser %}<a class="table-link" href="{% url 'invoice_add' t.id %}"><span class="material-symbols-rounded">add_card</span>إضافة فاتورة</a>{% else %}—{% endif %}
+                {% if user.is_superuser %}<a class="table-link add-invoice" href="{% url 'invoice_add' t.id %}"><span class="material-symbols-rounded">add_card</span>إضافة فاتورة</a>{% else %}—{% endif %}
               {% endif %}
             </td>
             <td data-label="حذف">
               <form method="post" action="{% url 'ticket_delete' t.id %}" data-confirm="تحذف الطلب رقم {{ t.id }} وفاتورته (إن وجدت)؟">
                 {% csrf_token %}
-                <button class="delete-button" type="submit" {% if not user.is_superuser %}disabled style="opacity:.45;cursor:not-allowed;pointer-events:none" title="الزائر للعرض فقط"{% endif %}><span class="material-symbols-rounded">delete</span>حذف</button>
+                <button class="delete-button" type="submit" title="حذف الطلب" aria-label="حذف الطلب" {% if not user.is_superuser %}disabled style="opacity:.45;cursor:not-allowed;pointer-events:none"{% endif %}><span class="material-symbols-rounded">delete</span></button>
               </form>
             </td>
           </tr>
@@ -315,4 +499,17 @@
       </table>
     </div>
   </section>
+  <script>
+    document.querySelectorAll('.stat-card').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5;
+        var y = (e.clientY - r.top) / r.height - .5;
+        card.style.transform = 'rotateY(' + (x * 10) + 'deg) rotateX(' + (-y * 10) + 'deg) translateY(-4px)';
+      });
+      card.addEventListener('pointerleave', function () {
+        card.style.transform = '';
+      });
+    });
+  </script>
 {% endblock %}

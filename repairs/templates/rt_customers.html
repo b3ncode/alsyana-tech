@@ -23,22 +23,53 @@
     }
     .search-row button, .search-row a {
       min-height: 48px;
-      padding: 0 20px;
+      height: 48px;
+      padding: 0 18px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
       border-radius: 12px;
       font-family: inherit;
       font-size: 15px;
       font-weight: 700;
       line-height: 1;
+      white-space: nowrap;
       box-sizing: border-box;
     }
+    .search-row button {
+      border: 1px solid transparent;
+      background: linear-gradient(135deg, #0468d7, #38bdf8);
+      color: #fff;
+      cursor: pointer;
+    }
+    .search-row button:hover { background: linear-gradient(135deg, #0553ad, #0468d7); }
+    .search-row a {
+      background: #fff;
+      color: #1d2b3f;
+      border: 1px solid #d6dfeb;
+      text-decoration: none;
+    }
+    .search-row a:hover { background: #f2f7fc; }
+    html[data-theme="dark"] .search-row a { background: var(--surface); color: var(--text); border-color: var(--border); }
+    html[data-theme="dark"] .search-row a:hover { background: #1c1c1c; }
+    .search-row button .material-symbols-rounded,
+    .search-row a .material-symbols-rounded {
+      width: 28px !important; height: 28px !important;
+      flex: 0 0 28px;
+      aspect-ratio: 1;
+      display: grid; place-items: center;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 17px;
+      line-height: 1;
+    }
+    .search-row button .material-symbols-rounded { background: rgba(255,255,255,.22); }
+    .search-row a .material-symbols-rounded { background: linear-gradient(135deg, #d97706, #fbbf24); }
     .customer-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
-    .customer-table th:nth-child(1), .customer-table td:nth-child(1) { width: 52%; text-align: right; }
-    .customer-table th:nth-child(2), .customer-table td:nth-child(2) { width: 30%; text-align: center; }
-    .customer-table th:nth-child(3), .customer-table td:nth-child(3) { width: 18%; text-align: center; }
+    .customer-table th:nth-child(1), .customer-table td:nth-child(1) { width: 58%; text-align: right; }
+    .customer-table th:nth-child(2), .customer-table td:nth-child(2) { width: 32%; text-align: center; }
+    .customer-table th:nth-child(3), .customer-table td:nth-child(3) { width: 10%; text-align: center; }
     .customer-table th { background: #f7f9fc; color: #617184; padding: 12px; border-bottom: 1px solid #dde5ed; }
     .customer-table td { padding: 13px 12px; border-bottom: 1px solid #d6dfeb; vertical-align: middle; }
     .customer-table td:nth-child(2), .customer-table td:nth-child(3) { vertical-align: bottom; }
@@ -46,24 +77,66 @@
     .customer-table th:first-child, .customer-table td:first-child { border-inline-start: 0; }
     .customer-table td:nth-child(3) form { display: flex; justify-content: center; }
     .customer-table .btn, .customer-table .delete-button, .customer-table .whatsapp-btn {
-      width: 125px; height: 40px; padding: 0 10px;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1;
-      border-radius: 10px; white-space: nowrap; box-sizing: border-box;
+      width: 40px !important; height: 40px !important; min-height: 40px !important; max-height: 40px;
+      flex: 0 0 40px;
+      aspect-ratio: 1;
+      padding: 0 !important;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: inherit; line-height: 1;
+      border-radius: 12px; white-space: nowrap; box-sizing: border-box;
+      cursor: pointer; text-decoration: none;
     }
-    .customer-table .btn { background: #fff; color: #1d2b3f; border: 1px solid #d6dfeb; }
-    .customer-table .delete-button { background: #fff; color: #c33; border: 1px solid #eccaca; }
-    .customer-table .whatsapp-btn { background: #fff; color: #128c4a; border: 1px solid #bfe6cf; text-decoration: none; }
-    .customer-table .whatsapp-btn:hover { background: #eefaf2; }
-    html[data-theme="dark"] .customer-table .btn { background: var(--surface); color: var(--text); border-color: var(--border); }
-    html[data-theme="dark"] .customer-table .whatsapp-btn { background: var(--surface); color: #7be2a8; border-color: #245c3a; }
-    html[data-theme="dark"] .customer-table .whatsapp-btn:hover { background: #173d28; }
-    .customer-table .material-symbols-rounded { font-size: 18px; }
+    .customer-table .btn {
+      background: linear-gradient(135deg, #0468d7, #38bdf8);
+      color: #fff; border: 0;
+      box-shadow: 0 8px 16px rgba(4,104,215,.30);
+    }
+    .customer-table .btn:hover { background: linear-gradient(135deg, #0553ad, #0468d7); }
+    .customer-table .delete-button {
+      background: linear-gradient(135deg, #fff6f5, #ffe9e7);
+      color: #c81e1e; border: 1px solid #f3ceca;
+    }
+    .customer-table .delete-button:hover { background: linear-gradient(135deg, #dc2626, #f87171); border-color: transparent; color: #fff; box-shadow: 0 8px 16px rgba(220,38,38,.30); }
+    .customer-table .whatsapp-btn {
+      background: linear-gradient(135deg, #16a34a, #4ade80);
+      color: #fff; border: 0;
+      box-shadow: 0 8px 16px rgba(22,163,74,.30);
+    }
+    .customer-table .whatsapp-btn:hover { background: linear-gradient(135deg, #128c4a, #16a34a); }
+    html[data-theme="dark"] .customer-table .delete-button { background: #2a1414; border-color: #6b3434; color: #ff9a9a; }
+    html[data-theme="dark"] .customer-table .delete-button:hover { background: linear-gradient(135deg, #dc2626, #f87171); color: #fff; }
+    .customer-table .material-symbols-rounded { font-size: 20px; line-height: 1; }
     .customer-table form { margin: 0; }
     .phone-cell { display: flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap; }
     .device-row { margin-top: 6px; display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; }
     .device-row .btn { margin-inline-start: auto; }
+    .device-icon {
+      flex: 0 0 40px;
+      width: 40px !important; height: 40px !important;
+      aspect-ratio: 1;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0d9488, #2dd4bf);
+      color: #fff;
+      box-shadow: 0 8px 16px rgba(13,148,136,.30);
+    }
+    .device-icon .material-symbols-rounded { font-size: 20px; line-height: 1; }
     .device-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @media (max-width: 700px) {
+      .search-row button, .search-row a { min-height: 44px; height: 44px; font-size: 14px; }
+      .search-row button .material-symbols-rounded,
+      .search-row a .material-symbols-rounded { width: 24px !important; height: 24px !important; flex-basis: 24px; font-size: 15px; border-radius: 7px; }
+      .customer-table td { font-size: 14px; }
+      .customer-table .btn, .customer-table .delete-button, .customer-table .whatsapp-btn {
+        width: 34px !important; height: 34px !important;
+        min-height: 34px !important; max-height: 34px;
+        flex-basis: 34px;
+        border-radius: 10px;
+      }
+      .customer-table .material-symbols-rounded { font-size: 17px; }
+      .device-icon { width: 34px !important; height: 34px !important; flex-basis: 34px; border-radius: 10px; }
+      .device-icon .material-symbols-rounded { font-size: 17px; }
+    }
     @media (max-width: 600px) {
       .search-row { grid-template-columns: 1fr; }
       .search-row input { width: 100%; }
@@ -97,7 +170,7 @@
       .customer-table td::before {
         content: attr(data-label);
         color: var(--muted);
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 800;
         flex: 0 0 auto;
       }
@@ -107,7 +180,6 @@
       .customer-table .empty-state { display: block; text-align: center; }
       .customer-table .empty-state::before { content: none; }
       .phone-cell { gap: 10px; }
-      .customer-table .whatsapp-btn { width: auto; height: 36px; padding: 0 12px; }
       .device-row {
         flex-basis: 100%;
         display: flex;
@@ -119,39 +191,6 @@
       }
       .device-row .btn { margin-inline-start: 0; }
       .device-name { flex: 1; min-width: 0; font-size: 14px; }
-      .device-row .btn, .device-row .delete-button {
-        flex: 0 0 auto;
-        width: auto;
-        height: 36px;
-        min-height: 36px;
-        padding: 0 12px;
-        font-family: inherit;
-        font-size: 14px;
-        font-weight: 700;
-        line-height: 1;
-        border-radius: 10px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 4px;
-      }
-      .device-row .material-symbols-rounded { font-size: 18px; }
-      .customer-table td:nth-child(3) .delete-button {
-        flex: 0 0 auto;
-        width: auto;
-        height: 46px;
-        min-height: 46px;
-        padding: 0 28px;
-        font-family: inherit;
-        font-size: 15px;
-        font-weight: 700;
-        line-height: 1;
-        border-radius: 12px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-      }
     }
   </style>
 {% endblock %}
@@ -176,12 +215,12 @@
             {{ c.name }}
             {% for d in c.devices.all %}
             <div class="device-row">
-              <span class="material-symbols-rounded">laptop</span>
+              <span class="device-icon"><span class="material-symbols-rounded">laptop</span></span>
               <span class="device-name">{{ d.brand }} {{ d.model }}</span>
-              <a class="btn secondary icon-btn" {% if not user.is_superuser %}style="opacity:.45;pointer-events:none;cursor:not-allowed" title="الزائر للعرض فقط"{% endif %} href="{% url 'device_edit' d.id %}"><span class="material-symbols-rounded">edit</span> تعديل</a>
+              <a class="btn secondary icon-btn" title="تعديل الجهاز" aria-label="تعديل الجهاز" {% if not user.is_superuser %}style="opacity:.45;pointer-events:none;cursor:not-allowed"{% endif %} href="{% url 'device_edit' d.id %}"><span class="material-symbols-rounded">edit</span></a>
               <form method="post" action="{% url 'device_delete' d.id %}" data-confirm="تحذف الجهاز {{ d.brand }} {{ d.model }}؟" style="display:inline">
                 {% csrf_token %}
-                <button class="delete-button" type="submit" {% if not user.is_superuser %}disabled style="opacity:.45;cursor:not-allowed;pointer-events:none" title="الزائر للعرض فقط"{% endif %}><span class="material-symbols-rounded">delete</span> حذف</button>
+                <button class="delete-button" type="submit" title="حذف الجهاز" aria-label="حذف الجهاز" {% if not user.is_superuser %}disabled style="opacity:.45;cursor:not-allowed;pointer-events:none"{% endif %}><span class="material-symbols-rounded">delete</span></button>
               </form>
             </div>
             {% endfor %}
@@ -190,14 +229,14 @@
             <div class="phone-cell">
               <bdi dir="ltr">{{ c.phone|default:"—" }}</bdi>
               {% if c.phone %}
-              <a class="whatsapp-btn" href="https://wa.me/{{ c.phone|cut:'+'|cut:' '|cut:'-' }}?text={{ 'السلام عليكم '|add:c.name|add:'، معاك الصيانة تك بخصوص جهازك.'|urlencode }}" target="_blank" rel="noopener" {% if not user.is_superuser %}style="opacity:.35;pointer-events:none;cursor:not-allowed" title="الزائر للعرض فقط"{% endif %}><span class="material-symbols-rounded">chat</span> واتساب</a>
+              <a class="whatsapp-btn" title="واتساب" aria-label="واتساب" href="https://wa.me/{{ c.phone|cut:'+'|cut:' '|cut:'-' }}?text={{ 'السلام عليكم '|add:c.name|add:'، معاك الصيانة تك بخصوص جهازك.'|urlencode }}" target="_blank" rel="noopener" {% if not user.is_superuser %}style="opacity:.35;pointer-events:none;cursor:not-allowed"{% endif %}><span class="material-symbols-rounded">chat</span></a>
               {% endif %}
             </div>
           </td>
           <td data-label="حذف">
             <form method="post" action="{% url 'customer_delete' c.id %}" data-confirm="تحذف العميل {{ c.name }}؟">
               {% csrf_token %}
-              <button class="delete-button" type="submit" {% if not user.is_superuser %}disabled style="opacity:.45;cursor:not-allowed;pointer-events:none" title="الزائر للعرض فقط"{% endif %}><span class="material-symbols-rounded">delete</span> حذف العميل</button>
+              <button class="delete-button" type="submit" title="حذف العميل" aria-label="حذف العميل" {% if not user.is_superuser %}disabled style="opacity:.45;cursor:not-allowed;pointer-events:none"{% endif %}><span class="material-symbols-rounded">delete</span></button>
             </form>
           </td>
         </tr>

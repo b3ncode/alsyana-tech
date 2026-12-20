@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..120,400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200" rel="stylesheet">
   <script>
     (function () {
       try {
@@ -45,8 +46,20 @@
       box-shadow: 0 20px 56px rgba(31, 51, 74, .09);
       padding: 20px;
     }
-    .faq-head { margin-bottom: 12px; }
-    .faq-head h1 { margin: 0 0 6px; font-size: 22px; color: #20344a; }
+    .faq-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 12px; }
+    .faq-head-icon {
+      flex: 0 0 56px;
+      width: 56px !important; height: 56px !important;
+      aspect-ratio: 1;
+      display: grid; place-items: center;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #7c3aed, #c084fc);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(124,58,237,.35);
+    }
+    .faq-head-icon .material-symbols-rounded { font-size: 30px; line-height: 1; }
+    .faq-head-text { padding-top: 13px; }
+    .faq-head h1 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; color: #20344a; }
     .faq-head p { margin: 0; color: #697889; font-size: 14px; line-height: 1.7; }
     #chat-log {
       flex: 1;
@@ -68,7 +81,7 @@
       white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
-    .msg.user { align-self: flex-start; background: #0468d7; color: #fff; }
+    .msg.user { align-self: flex-start; background: linear-gradient(135deg, #0468d7, #38bdf8); color: #fff; }
     .msg.bot { align-self: flex-end; background: #eef3f9; border: 1px solid #d9e2ec; }
     .msg.thinking { color: #697889; }
     .msg.error { background: #fff2f2; color: #b42318; border-color: #f3c2c2; }
@@ -101,23 +114,42 @@
     }
     .chat-row button {
       min-height: 48px;
-      padding: 0 20px;
+      height: 48px;
+      padding: 0 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       border: 0;
       border-radius: 12px;
-      background: #0468d7;
+      background: linear-gradient(135deg, #0468d7, #38bdf8);
       color: #fff;
       font-family: inherit;
       font-size: 15px;
       font-weight: 700;
       line-height: 1;
+      white-space: nowrap;
       cursor: pointer;
+      box-sizing: border-box;
     }
-    .chat-row button:hover { background: #0358ad; }
+    .chat-row button:hover { background: linear-gradient(135deg, #0553ad, #0468d7); }
     .chat-row button:disabled { opacity: .6; cursor: default; }
+    .chat-row button .material-symbols-rounded {
+      width: 28px !important; height: 28px !important;
+      flex: 0 0 28px;
+      aspect-ratio: 1;
+      display: grid; place-items: center;
+      border-radius: 8px;
+      background: rgba(255,255,255,.22);
+      color: #fff;
+      font-size: 17px;
+      line-height: 1;
+    }
     .faq-back { margin: 8px 0 0; text-align: center; font-size: 14px; }
     .faq-back a {
       display: inline-flex;
       align-items: center;
+      gap: 6px;
       min-height: 44px;
       padding: 0 6px;
       color: #0468d7;
@@ -125,6 +157,18 @@
       text-decoration: none;
     }
     .faq-back a:hover { text-decoration: underline; }
+    .faq-back .material-symbols-rounded {
+      width: 24px !important; height: 24px !important;
+      flex: 0 0 24px;
+      aspect-ratio: 1;
+      display: grid; place-items: center;
+      border-radius: 7px;
+      color: #fff;
+      font-size: 15px;
+      line-height: 1;
+    }
+    .faq-back a:first-child .material-symbols-rounded { background: linear-gradient(135deg, #64748b, #94a3b8); }
+    .faq-back a:last-child .material-symbols-rounded { background: linear-gradient(135deg, #0468d7, #38bdf8); }
     html[data-theme="dark"] body { background: #000000; color: #f2f2f2; color-scheme: dark; }
     html[data-theme="dark"] .faq-card { background: #121212; border-color: #2b2b2b; box-shadow: none; }
     html[data-theme="dark"] .faq-head h1 { color: #f2f2f2; }
@@ -137,28 +181,44 @@
     html[data-theme="dark"] .chat-row textarea:focus { background: #1c1c1c; border-color: #4da3ff; }
     html[data-theme="dark"] .chat-row textarea::placeholder { color: #8a8a8a; }
     html[data-theme="dark"] .faq-back a { color: #4da3ff; }
+    @media (max-width: 700px) {
+      .faq-head { gap: 10px; }
+      .faq-head-icon { width: 44px !important; height: 44px !important; flex-basis: 44px; border-radius: 12px; }
+      .faq-head-icon .material-symbols-rounded { font-size: 23px; }
+      .faq-head-text { padding-top: 8px; }
+      .faq-head h1 { font-size: 17px; margin-bottom: 5px; }
+      .faq-head p { font-size: 13px; }
+      .msg { font-size: 14px; padding: 9px 12px; }
+      .chat-row textarea { min-height: 44px; }
+      .chat-row button { min-height: 44px; height: 44px; font-size: 14px; }
+      .chat-row button .material-symbols-rounded { width: 24px !important; height: 24px !important; flex-basis: 24px; font-size: 15px; border-radius: 7px; }
+      .faq-back { font-size: 13px; }
+    }
     @media (max-width: 600px) {
       body { padding: 12px; }
       .faq-card { height: calc(100dvh - 24px); padding: 16px; border-radius: 18px; }
       .msg { max-width: 90%; }
-      .chat-row button { padding: 0 16px; }
+      .chat-row button { padding: 0 14px; }
     }
   </style>
 </head>
 <body>
   <main class="faq-card">
     <header class="faq-head">
-      <h1>مساعد الزوار</h1>
-      <p>اسأل عن نظام «الصيانة تك»: ماذا يفعل وكيف بُني. البيانات في هذا العرض تجريبية، والمساعد يرى أرقامًا إجمالية فقط.</p>
+      <span class="faq-head-icon"><span class="material-symbols-rounded">smart_toy</span></span>
+      <div class="faq-head-text">
+        <h1>مساعد الزوار</h1>
+        <p>اسأل عن نظام «الصيانة تك»: ماذا يفعل وكيف بُني. البيانات في هذا العرض تجريبية، والمساعد يرى أرقامًا إجمالية فقط.</p>
+      </div>
     </header>
     <div id="chat-log">
       <div class="msg bot">أهلًا بك! أنا مساعد الزوار في «الصيانة تك». اسألني عن هذا النظام أو عن الأرقام الحالية.</div>
     </div>
     <div class="chat-row">
       <textarea id="chat-input" rows="1" placeholder="اكتب سؤالك هنا…" autocomplete="off"></textarea>
-      <button id="chat-send" type="button">إرسال</button>
+      <button id="chat-send" type="button"><span class="material-symbols-rounded">send</span>إرسال</button>
     </div>
-    <p class="faq-back"><a href="{% url 'about' %}">عن المطور</a> · <a href="{% url 'login' %}">الدخول إلى النظام</a></p>
+    <p class="faq-back"><a href="{% url 'about' %}"><span class="material-symbols-rounded">person</span>عن المطور</a> · <a href="{% url 'login' %}"><span class="material-symbols-rounded">login</span>الدخول إلى النظام</a></p>
   </main>
   <script>
     (function () {

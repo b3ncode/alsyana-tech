@@ -23,24 +23,44 @@
     .actions button,
     .actions a {
       min-height: 48px;
-      padding: 0 20px;
+      height: 48px;
+      padding: 0 18px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      border: 0;
+      gap: 8px;
       border-radius: 12px;
       font-family: inherit;
       font-size: 15px;
       font-weight: 700;
       line-height: 1;
+      white-space: nowrap;
       text-decoration: none;
       cursor: pointer;
       box-sizing: border-box;
     }
-    .actions button { background: #2f617d; color: #fff; }
-    .actions button:hover { background: #203b4d; }
-    .actions a { background: #fff; color: #243746; border: 1px solid #cbd6dc; }
+    .actions button {
+      border: 1px solid transparent;
+      background: linear-gradient(135deg, #0468d7, #38bdf8);
+      color: #fff;
+    }
+    .actions button:hover { background: linear-gradient(135deg, #0553ad, #0468d7); }
+    .actions a { background: #fff; color: #1d2b3f; border: 1px solid #d6dfeb; }
+    .actions a:hover { background: #f2f7fc; }
+    html[data-theme="dark"] .actions a { background: var(--surface); color: var(--text); border-color: var(--border); }
+    html[data-theme="dark"] .actions a:hover { background: #1c1c1c; }
+    .actions .material-symbols-rounded {
+      width: 28px !important; height: 28px !important;
+      flex: 0 0 28px;
+      aspect-ratio: 1;
+      display: grid; place-items: center;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 17px;
+      line-height: 1;
+    }
+    .actions button .material-symbols-rounded { background: rgba(255,255,255,.22); }
+    .actions a .material-symbols-rounded { background: linear-gradient(135deg, #64748b, #94a3b8); }
     .invoice {
       width: 100%;
       max-width: 198mm;
@@ -248,6 +268,10 @@
       .detail-card p { grid-template-columns: 90px minmax(0, 1fr); gap: 8px; }
       th, td { padding: 10px 9px; }
       .amount { font-size: 13px; }
+    }
+    @media (max-width: 700px) {
+      .actions button, .actions a { min-height: 44px; height: 44px; font-size: 14px; }
+      .actions .material-symbols-rounded { width: 24px !important; height: 24px !important; flex-basis: 24px; font-size: 15px; border-radius: 7px; }
     }
     @media screen and (max-width: 600px) {
       .invoice-header {

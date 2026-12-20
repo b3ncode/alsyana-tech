@@ -6,44 +6,97 @@
     .users-toolbar { display: flex; justify-content: flex-end; margin-bottom: 18px; }
     .users-toolbar .btn {
       min-height: 48px;
-      padding: 0 20px;
+      height: 48px;
+      padding: 0 18px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
+      border: 1px solid transparent;
       border-radius: 12px;
+      background: linear-gradient(135deg, #0468d7, #38bdf8);
+      color: #fff;
       font-size: 15px;
       font-weight: 700;
       line-height: 1;
+      white-space: nowrap;
       box-sizing: border-box;
     }
+    .users-toolbar .btn .material-symbols-rounded {
+      width: 28px !important; height: 28px !important;
+      flex: 0 0 28px;
+      aspect-ratio: 1;
+      display: grid; place-items: center;
+      border-radius: 8px;
+      background: rgba(255,255,255,.22);
+      color: #fff;
+      font-size: 17px;
+      line-height: 1;
+    }
     .users-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
-    .users-table th:nth-child(1), .users-table td:nth-child(1) { width: 40%; text-align: right; }
-    .users-table th:nth-child(2), .users-table td:nth-child(2) { width: 30%; text-align: center; }
+    .users-table th:nth-child(1), .users-table td:nth-child(1) { width: 45%; text-align: right; }
+    .users-table th:nth-child(2), .users-table td:nth-child(2) { width: 25%; text-align: center; }
     .users-table th:nth-child(3), .users-table td:nth-child(3) { width: 30%; text-align: center; }
     .users-table th { background: #f7f9fc; color: #617184; padding: 12px; border-bottom: 1px solid #dde5ed; }
     .users-table td { padding: 12px; border-bottom: 1px solid #d6dfeb; vertical-align: middle; }
     .users-table th, .users-table td { border-inline-start: 1px solid #d6dfeb; }
     .users-table th:first-child, .users-table td:first-child { border-inline-start: 0; }
-    .role { display: inline-block; border-radius: 999px; background: #eaf3ff; color: #0764c7; padding: 5px 12px; font-size: 13px; font-weight: 800; white-space: nowrap; }
+    .user-cell { display: flex; align-items: center; gap: 10px; }
+    .user-icon {
+      flex: 0 0 40px;
+      width: 40px !important; height: 40px !important;
+      aspect-ratio: 1;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #db2777, #f472b6);
+      color: #fff;
+      box-shadow: 0 8px 16px rgba(219,39,119,.30);
+    }
+    .user-icon .material-symbols-rounded { font-size: 20px; line-height: 1; }
+    .role {
+      display: inline-flex; align-items: center; gap: 5px;
+      border-radius: 999px; background: #eaf3ff; color: #0764c7;
+      padding: 6px 12px; font-size: 13px; font-weight: 800; white-space: nowrap;
+    }
+    .role .material-symbols-rounded { font-size: 16px; line-height: 1; }
     .role.user { background: #eef1f4; color: #52616f; }
+    html[data-theme="dark"] .role { background: #12315e; color: #9ec9ff; }
+    html[data-theme="dark"] .role.user { background: #2a2a2a; color: #c9c9c9; }
     .users-table .table-link {
-      min-height: 40px;
-      padding: 0 14px;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: 1px solid #d6dfeb;
+      gap: 8px;
+      color: var(--primary);
+      font-weight: 750;
+      text-decoration: none;
+      white-space: nowrap;
       border-radius: 10px;
-      background: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1;
-      box-sizing: border-box;
+      padding: 0 4px;
     }
     .users-table .table-link:hover { background: var(--primary-soft); }
+    .users-table .table-link .material-symbols-rounded {
+      flex: 0 0 40px;
+      width: 40px !important; height: 40px !important;
+      aspect-ratio: 1;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #d97706, #fbbf24);
+      color: #fff;
+      font-size: 20px;
+      line-height: 1;
+      box-shadow: 0 8px 16px rgba(217,119,6,.30);
+    }
     .empty-state { text-align: center; color: var(--muted); padding: 32px 12px !important; }
+    @media (max-width: 700px) {
+      .users-toolbar .btn { min-height: 44px; height: 44px; font-size: 14px; }
+      .users-toolbar .btn .material-symbols-rounded { width: 24px !important; height: 24px !important; flex-basis: 24px; font-size: 15px; border-radius: 7px; }
+      .users-table td { font-size: 14px; }
+      .user-icon { width: 34px !important; height: 34px !important; flex-basis: 34px; border-radius: 10px; }
+      .user-icon .material-symbols-rounded { font-size: 17px; }
+      .users-table .table-link { font-size: 14px; gap: 6px; }
+      .users-table .table-link .material-symbols-rounded { width: 34px !important; height: 34px !important; flex-basis: 34px; border-radius: 10px; font-size: 17px; }
+      .role { font-size: 12px; padding: 5px 10px; }
+    }
     @media (max-width: 600px) {
       .users-toolbar .btn { width: 100%; }
       .users-table { table-layout: auto; }
@@ -59,6 +112,7 @@
         overflow: hidden;
         box-sizing: border-box;
       }
+      html[data-theme="dark"] .users-table tbody tr { background: var(--surface); }
       .users-table td:nth-child(n) { width: auto; text-align: right; }
       .users-table td {
         display: flex;
@@ -70,10 +124,11 @@
         border-inline-start: 0;
         box-sizing: border-box;
       }
+      html[data-theme="dark"] .users-table td { border-bottom-color: var(--border); }
       .users-table td::before {
         content: attr(data-label);
         color: var(--muted);
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 800;
         flex: 0 0 auto;
       }
@@ -92,8 +147,13 @@
         <tbody>
           {% for u in users %}
           <tr>
-            <td data-label="اسم المستخدم"><strong>{{ u.username }}</strong></td>
-            <td data-label="النوع">{% if u.is_superuser %}<span class="role">مدير</span>{% else %}<span class="role user">مستخدم عادي</span>{% endif %}</td>
+            <td data-label="اسم المستخدم">
+              <span class="user-cell">
+                <span class="user-icon"><span class="material-symbols-rounded">person</span></span>
+                <strong>{{ u.username }}</strong>
+              </span>
+            </td>
+            <td data-label="النوع">{% if u.is_superuser %}<span class="role"><span class="material-symbols-rounded">shield_person</span>مدير</span>{% else %}<span class="role user"><span class="material-symbols-rounded">person</span>مستخدم عادي</span>{% endif %}</td>
             <td data-label="كلمة المرور"><a class="table-link" href="{% url 'user_password' u.id %}"><span class="material-symbols-rounded">lock_reset</span>إعادة تعيين</a></td>
           </tr>
           {% empty %}
