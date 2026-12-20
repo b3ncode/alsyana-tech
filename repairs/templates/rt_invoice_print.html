@@ -195,6 +195,13 @@
     .label { color: #526977; font-weight: bold; text-align: right; }
     .value { text-align: right; justify-self: start; min-width: 0; }
     .value bdi { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+    .phone-blur {
+      display: inline-block;
+      filter: blur(4px);
+      opacity: .75;
+      user-select: none;
+      pointer-events: none;
+    }
     table {
       width: 100%;
       table-layout: fixed;
@@ -363,7 +370,7 @@
           <h2>بيانات العميل والجهاز</h2>
           <p><span class="label">العميل:</span> <span class="value">{{ invoice.ticket.device.customer.name }}</span></p>
           {% if invoice.ticket.device.customer.phone %}
-         <p><span class="label">الجوال:</span> <span class="value"><bdi dir="ltr">+{{ invoice.ticket.device.customer.phone|cut:"+" }}</bdi></span></p>
+          <p><span class="label">الجوال:</span> <span class="value">{% if user.is_superuser %}<bdi dir="ltr">+{{ invoice.ticket.device.customer.phone|cut:"+" }}</bdi>{% else %}<bdi dir="ltr" title="رقم الجوال مخفي عن الزائر">{{ invoice.ticket.device.customer.phone|slice:":5" }}<span class="phone-blur" aria-hidden="true">12345678</span></bdi>{% endif %}</span></p>
           {% endif %}
           <p><span class="label">الجهاز:</span> <span class="value">{{ invoice.ticket.device.brand }} {{ invoice.ticket.device.model }}</span></p>
           {% if invoice.ticket.device.serial_number %}
