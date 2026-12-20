@@ -19,11 +19,11 @@ The visitor account is read-only .
 
 | الرئيسية (كمبيوتر) | الرئيسية (جوال) |
 |:---:|:---:|
-| ![الرئيسية على الكمبيوتر](screenshots/home-desktop.png), (screenshots/home-desktop2.png),| ![الرئيسية على الجوال](screenshots/home-mobile.png) |
+| ![الرئيسية على الكمبيوتر](screenshots/home-desktop.png)| ![الرئيسية على الجوال](screenshots/home-mobile.png) |
 
 | تسجيل الدخول (كمبيوتر) | تسجيل الدخول (جوال) |
 |:---:|:---:|
-| ![تسجيل الدخول على الكمبيوتر](screenshots/login-desktop.png) | ![تسجيل الدخول على الجوال](screenshots/login-mobile.jpg) |
+| ![تسجيل الدخول على الكمبيوتر](screenshots/login-desktop.png) | ![تسجيل الدخول على الجوال](screenshots/login-mobile.png) |
 
 | فاتورة جاهزة للطباعة |
 |:---:|
