@@ -19,7 +19,7 @@ The visitor account is read-only .
 
 | الرئيسية (كمبيوتر) | الرئيسية (جوال) |
 |:---:|:---:|
-| ![الرئيسية على الكمبيوتر](screenshots/home-desktop.png)| ![الرئيسية على الجوال](screenshots/home-mobile.png) |
+| ![الرئيسية على الكمبيوتر](screenshots/home-desktop.png)| ![الرئيسية على الجوال](screenshots/home-mobile.png) |![الرئيسية على الكمبيوتر](screenshots/home-desktop2.png)
 
 | تسجيل الدخول (كمبيوتر) | تسجيل الدخول (جوال) |
 |:---:|:---:|
