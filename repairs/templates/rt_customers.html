@@ -4,66 +4,16 @@
 {% block extra_css %}
   <style>
     .search-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; margin-bottom: 18px; }
-    .search-row input {
-      margin: 0;
-      min-height: 48px;
-      padding: 10px 14px;
-      border: 1px solid #d6dfeb;
-      border-radius: 12px;
-      background: #fbfcfe;
-      font-family: inherit;
-      font-size: 16px;
-      box-sizing: border-box;
-    }
-    .search-row input:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: #fff;
-      box-shadow: 0 0 0 4px rgba(4,104,215,.12);
-    }
-    .search-row button, .search-row a {
-      min-height: 48px;
-      height: 48px;
-      padding: 0 18px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1;
-      white-space: nowrap;
-      box-sizing: border-box;
-    }
-    .search-row button {
-      border: 1px solid transparent;
-      background: linear-gradient(135deg, #0468d7, #38bdf8);
-      color: #fff;
-      cursor: pointer;
-    }
+    .search-row input { margin: 0; min-height: 48px; padding: 10px 14px; border: 1px solid #d6dfeb; border-radius: 12px; background: #fbfcfe; font-family: inherit; font-size: 16px; box-sizing: border-box; }
+    .search-row input:focus { outline: none; border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgba(4,104,215,.12); }
+    .search-row button, .search-row a { min-height: 48px; height: 48px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1; white-space: nowrap; box-sizing: border-box; }
+    .search-row button { border: 1px solid transparent; background: linear-gradient(135deg, #0468d7, #38bdf8); color: #fff; cursor: pointer; }
     .search-row button:hover { background: linear-gradient(135deg, #0553ad, #0468d7); }
-    .search-row a {
-      background: #fff;
-      color: #1d2b3f;
-      border: 1px solid #d6dfeb;
-      text-decoration: none;
-    }
+    .search-row a { background: #fff; color: #1d2b3f; border: 1px solid #d6dfeb; text-decoration: none; }
     .search-row a:hover { background: #f2f7fc; }
     html[data-theme="dark"] .search-row a { background: var(--surface); color: var(--text); border-color: var(--border); }
     html[data-theme="dark"] .search-row a:hover { background: #1c1c1c; }
-    .search-row button .material-symbols-rounded,
-    .search-row a .material-symbols-rounded {
-      width: 28px !important; height: 28px !important;
-      flex: 0 0 28px;
-      aspect-ratio: 1;
-      display: grid; place-items: center;
-      border-radius: 8px;
-      color: #fff;
-      font-size: 17px;
-      line-height: 1;
-    }
+    .search-row button .material-symbols-rounded, .search-row a .material-symbols-rounded { width: 28px !important; height: 28px !important; flex: 0 0 28px; aspect-ratio: 1; display: grid; place-items: center; border-radius: 8px; color: #fff; font-size: 17px; line-height: 1; }
     .search-row button .material-symbols-rounded { background: rgba(255,255,255,.22); }
     .search-row a .material-symbols-rounded { background: linear-gradient(135deg, #d97706, #fbbf24); }
     .customer-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
@@ -76,85 +26,31 @@
     .customer-table th, .customer-table td { border-inline-start: 1px solid #d6dfeb; }
     .customer-table th:first-child, .customer-table td:first-child { border-inline-start: 0; }
     .customer-table td:nth-child(3) form { display: flex; justify-content: center; }
-    .customer-table .btn, .customer-table .delete-button, .customer-table .whatsapp-btn {
-      width: 40px !important; height: 40px !important; min-height: 40px !important; max-height: 40px;
-      flex: 0 0 40px;
-      aspect-ratio: 1;
-      padding: 0 !important;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-family: inherit; line-height: 1;
-      border-radius: 12px; white-space: nowrap; box-sizing: border-box;
-      cursor: pointer; text-decoration: none;
-    }
-    .customer-table .delete-customer {
-      width: auto !important;
-      flex: 0 0 auto;
-      aspect-ratio: auto;
-      gap: 6px;
-      padding: 0 14px !important;
-      font-size: 14px;
-      font-weight: 700;
-    }
-    .customer-table .btn {
-      background: linear-gradient(135deg, #0468d7, #38bdf8);
-      color: #fff; border: 0;
-      box-shadow: 0 8px 16px rgba(4,104,215,.30);
-    }
+    .customer-table .btn, .customer-table .delete-button, .customer-table .whatsapp-btn { width: 40px !important; height: 40px !important; min-height: 40px !important; max-height: 40px; flex: 0 0 40px; aspect-ratio: 1; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; font-family: inherit; line-height: 1; border-radius: 12px; white-space: nowrap; box-sizing: border-box; cursor: pointer; text-decoration: none; }
+    .customer-table .delete-customer { width: auto !important; flex: 0 0 auto; aspect-ratio: auto; gap: 6px; padding: 0 14px !important; font-size: 14px; font-weight: 700; }
+    .customer-table .btn { background: linear-gradient(135deg, #0468d7, #38bdf8); color: #fff; border: 0; box-shadow: 0 8px 16px rgba(4,104,215,.30); }
     .customer-table .btn:hover { background: linear-gradient(135deg, #0553ad, #0468d7); }
-    .customer-table .delete-button {
-      background: linear-gradient(135deg, #fff6f5, #ffe9e7);
-      color: #c81e1e; border: 1px solid #f3ceca;
-    }
+    .customer-table .delete-button { background: linear-gradient(135deg, #fff6f5, #ffe9e7); color: #c81e1e; border: 1px solid #f3ceca; }
     .customer-table .delete-button:hover { background: linear-gradient(135deg, #dc2626, #f87171); border-color: transparent; color: #fff; box-shadow: 0 8px 16px rgba(220,38,38,.30); }
-    .customer-table .whatsapp-btn {
-      background: linear-gradient(135deg, #16a34a, #4ade80);
-      color: #fff; border: 0;
-      box-shadow: 0 8px 16px rgba(22,163,74,.30);
-    }
+    .customer-table .whatsapp-btn { background: linear-gradient(135deg, #16a34a, #4ade80); color: #fff; border: 0; box-shadow: 0 8px 16px rgba(22,163,74,.30); }
     .customer-table .whatsapp-btn:hover { background: linear-gradient(135deg, #128c4a, #16a34a); }
     html[data-theme="dark"] .customer-table .delete-button { background: #2a1414; border-color: #6b3434; color: #ff9a9a; }
     html[data-theme="dark"] .customer-table .delete-button:hover { background: linear-gradient(135deg, #dc2626, #f87171); color: #fff; }
     .customer-table .material-symbols-rounded { font-size: 20px; line-height: 1; }
     .customer-table form { margin: 0; }
     .phone-cell { display: flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap; }
-    .phone-blur {
-      display: inline-block;
-      filter: blur(4px);
-      opacity: .75;
-      user-select: none;
-      pointer-events: none;
-    }
+    .phone-blur { display: inline-block; filter: blur(4px); opacity: .75; user-select: none; pointer-events: none; }
     .device-row { margin-top: 6px; display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; }
     .device-row .btn { margin-inline-start: auto; }
-    .device-icon {
-      flex: 0 0 40px;
-      width: 40px !important; height: 40px !important;
-      aspect-ratio: 1;
-      display: grid; place-items: center;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #0d9488, #2dd4bf);
-      color: #fff;
-      box-shadow: 0 8px 16px rgba(13,148,136,.30);
-    }
+    .device-icon { flex: 0 0 40px; width: 40px !important; height: 40px !important; aspect-ratio: 1; display: grid; place-items: center; border-radius: 12px; background: linear-gradient(135deg, #0d9488, #2dd4bf); color: #fff; box-shadow: 0 8px 16px rgba(13,148,136,.30); }
     .device-icon .material-symbols-rounded { font-size: 20px; line-height: 1; }
     .device-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     @media (max-width: 700px) {
       .search-row button, .search-row a { min-height: 44px; height: 44px; font-size: 14px; }
-      .search-row button .material-symbols-rounded,
-      .search-row a .material-symbols-rounded { width: 24px !important; height: 24px !important; flex-basis: 24px; font-size: 15px; border-radius: 7px; }
+      .search-row button .material-symbols-rounded, .search-row a .material-symbols-rounded { width: 24px !important; height: 24px !important; flex-basis: 24px; font-size: 15px; border-radius: 7px; }
       .customer-table td { font-size: 14px; }
-      .customer-table .btn, .customer-table .delete-button, .customer-table .whatsapp-btn {
-        width: 34px !important; height: 34px !important;
-        min-height: 34px !important; max-height: 34px;
-        flex-basis: 34px;
-        border-radius: 10px;
-      }
-      .customer-table .delete-customer {
-        width: auto !important;
-        flex-basis: auto;
-        padding: 0 12px !important;
-        font-size: 13px;
-      }
+      .customer-table .btn, .customer-table .delete-button, .customer-table .whatsapp-btn { width: 34px !important; height: 34px !important; min-height: 34px !important; max-height: 34px; flex-basis: 34px; border-radius: 10px; }
+      .customer-table .delete-customer { width: auto !important; flex-basis: auto; padding: 0 12px !important; font-size: 13px; }
       .customer-table .material-symbols-rounded { font-size: 17px; }
       .device-icon { width: 34px !important; height: 34px !important; flex-basis: 34px; border-radius: 10px; }
       .device-icon .material-symbols-rounded { font-size: 17px; }
@@ -166,52 +62,20 @@
       .customer-table { table-layout: auto; }
       .customer-table, .customer-table tbody { display: block; width: 100%; }
       .customer-table thead { display: none; }
-      .customer-table tbody tr {
-        display: block;
-        margin-bottom: 14px;
-        padding: 14px;
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        background: #fff;
-        overflow: hidden;
-        box-sizing: border-box;
-      }
+      .customer-table tbody tr { display: block; margin-bottom: 14px; padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: #fff; overflow: hidden; box-sizing: border-box; }
       html[data-theme="dark"] .customer-table tbody tr { background: var(--surface); }
       .customer-table td:nth-child(n) { width: auto; text-align: right; }
-      .customer-table td {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 12px 0;
-        border-bottom: 1px solid #edf1f5;
-        border-inline-start: 0;
-        box-sizing: border-box;
-      }
+      .customer-table td { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid #edf1f5; border-inline-start: 0; box-sizing: border-box; }
       html[data-theme="dark"] .customer-table td { border-bottom-color: var(--border); }
-      .customer-table td::before {
-        content: attr(data-label);
-        color: var(--muted);
-        font-size: 12px;
-        font-weight: 800;
-        flex: 0 0 auto;
-      }
+      .customer-table td::before { content: attr(data-label); color: var(--muted); font-size: 12px; font-weight: 800; flex: 0 0 auto; }
       .customer-table td:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-      .customer-table td:last-child { border-bottom: 0; justify-content: flex-end; padding-top: 10px; }
-      .customer-table td:last-child::before { content: none; }
+      .customer-table td:last-child { border-bottom: 0; justify-content: space-between; padding-top: 10px; }
+      .customer-table td:last-child::before { content: "إجراء لا يمكن التراجع عنه"; color: var(--muted); font-size: 11px; font-weight: 600; line-height: 1.4; }
       .customer-table td:last-child form { display: flex; justify-content: flex-end; }
       .customer-table .empty-state { display: block; text-align: center; }
       .customer-table .empty-state::before { content: none; }
       .phone-cell { gap: 10px; }
-      .device-row {
-        flex-basis: 100%;
-        display: flex;
-        flex-wrap: nowrap;
-        align-items: center;
-        gap: 8px;
-        width: 100%;
-        margin-top: 10px;
-      }
+      .device-row { flex-basis: 100%; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; width: 100%; margin-top: 10px; }
       .device-row .btn { margin-inline-start: 0; }
       .device-name { flex: 1; min-width: 0; font-size: 14px; }
     }
