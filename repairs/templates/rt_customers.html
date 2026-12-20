@@ -67,9 +67,9 @@
     .search-row button .material-symbols-rounded { background: rgba(255,255,255,.22); }
     .search-row a .material-symbols-rounded { background: linear-gradient(135deg, #d97706, #fbbf24); }
     .customer-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
-    .customer-table th:nth-child(1), .customer-table td:nth-child(1) { width: 58%; text-align: right; }
-    .customer-table th:nth-child(2), .customer-table td:nth-child(2) { width: 32%; text-align: center; }
-    .customer-table th:nth-child(3), .customer-table td:nth-child(3) { width: 10%; text-align: center; }
+    .customer-table th:nth-child(1), .customer-table td:nth-child(1) { width: 54%; text-align: right; }
+    .customer-table th:nth-child(2), .customer-table td:nth-child(2) { width: 30%; text-align: center; }
+    .customer-table th:nth-child(3), .customer-table td:nth-child(3) { width: 16%; text-align: center; }
     .customer-table th { background: #f7f9fc; color: #617184; padding: 12px; border-bottom: 1px solid #dde5ed; }
     .customer-table td { padding: 13px 12px; border-bottom: 1px solid #d6dfeb; vertical-align: middle; }
     .customer-table td:nth-child(2), .customer-table td:nth-child(3) { vertical-align: bottom; }
@@ -85,6 +85,15 @@
       font-family: inherit; line-height: 1;
       border-radius: 12px; white-space: nowrap; box-sizing: border-box;
       cursor: pointer; text-decoration: none;
+    }
+    .customer-table .delete-customer {
+      width: auto !important;
+      flex: 0 0 auto;
+      aspect-ratio: auto;
+      gap: 6px;
+      padding: 0 14px !important;
+      font-size: 14px;
+      font-weight: 700;
     }
     .customer-table .btn {
       background: linear-gradient(135deg, #0468d7, #38bdf8);
@@ -108,6 +117,13 @@
     .customer-table .material-symbols-rounded { font-size: 20px; line-height: 1; }
     .customer-table form { margin: 0; }
     .phone-cell { display: flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap; }
+    .phone-blur {
+      display: inline-block;
+      filter: blur(4px);
+      opacity: .75;
+      user-select: none;
+      pointer-events: none;
+    }
     .device-row { margin-top: 6px; display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; }
     .device-row .btn { margin-inline-start: auto; }
     .device-icon {
@@ -132,6 +148,12 @@
         min-height: 34px !important; max-height: 34px;
         flex-basis: 34px;
         border-radius: 10px;
+      }
+      .customer-table .delete-customer {
+        width: auto !important;
+        flex-basis: auto;
+        padding: 0 12px !important;
+        font-size: 13px;
       }
       .customer-table .material-symbols-rounded { font-size: 17px; }
       .device-icon { width: 34px !important; height: 34px !important; flex-basis: 34px; border-radius: 10px; }
@@ -175,8 +197,9 @@
         flex: 0 0 auto;
       }
       .customer-table td:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-      .customer-table td:last-child { border-bottom: 0; justify-content: center; }
+      .customer-table td:last-child { border-bottom: 0; justify-content: flex-end; padding-top: 10px; }
       .customer-table td:last-child::before { content: none; }
+      .customer-table td:last-child form { display: flex; justify-content: flex-end; }
       .customer-table .empty-state { display: block; text-align: center; }
       .customer-table .empty-state::before { content: none; }
       .phone-cell { gap: 10px; }
@@ -227,16 +250,25 @@
           </td>
           <td data-label="الجوال">
             <div class="phone-cell">
+              {% if user.is_superuser %}
               <bdi dir="ltr">{{ c.phone|default:"—" }}</bdi>
               {% if c.phone %}
-              <a class="whatsapp-btn" title="واتساب" aria-label="واتساب" href="https://wa.me/{{ c.phone|cut:'+'|cut:' '|cut:'-' }}?text={{ 'السلام عليكم '|add:c.name|add:'، معاك الصيانة تك بخصوص جهازك.'|urlencode }}" target="_blank" rel="noopener" {% if not user.is_superuser %}style="opacity:.35;pointer-events:none;cursor:not-allowed"{% endif %}><span class="material-symbols-rounded">chat</span></a>
+              <a class="whatsapp-btn" title="واتساب" aria-label="واتساب" href="https://wa.me/{{ c.phone|cut:'+'|cut:' '|cut:'-' }}?text={{ 'السلام عليكم '|add:c.name|add:'، معاك الصيانة تك بخصوص جهازك.'|urlencode }}" target="_blank" rel="noopener"><span class="material-symbols-rounded">chat</span></a>
+              {% endif %}
+              {% else %}
+              {% if c.phone %}
+              <bdi dir="ltr" title="رقم الجوال مخفي عن الزائر">{{ c.phone|slice:":5" }}<span class="phone-blur" aria-hidden="true">12345678</span></bdi>
+              {% else %}
+              <bdi dir="ltr">—</bdi>
+              {% endif %}
+              <span class="whatsapp-btn" title="الزائر للعرض فقط" aria-hidden="true" style="opacity:.35;pointer-events:none;cursor:not-allowed"><span class="material-symbols-rounded">chat</span></span>
               {% endif %}
             </div>
           </td>
           <td data-label="حذف">
             <form method="post" action="{% url 'customer_delete' c.id %}" data-confirm="تحذف العميل {{ c.name }}؟">
               {% csrf_token %}
-              <button class="delete-button" type="submit" title="حذف العميل" aria-label="حذف العميل" {% if not user.is_superuser %}disabled style="opacity:.45;cursor:not-allowed;pointer-events:none"{% endif %}><span class="material-symbols-rounded">delete</span></button>
+              <button class="delete-button delete-customer" type="submit" title="حذف العميل" aria-label="حذف العميل" {% if not user.is_superuser %}disabled style="opacity:.45;cursor:not-allowed;pointer-events:none"{% endif %}><span class="material-symbols-rounded">delete</span>حذف العميل</button>
             </form>
           </td>
         </tr>
