@@ -42,6 +42,17 @@
     html[data-theme="dark"] .page-actions .btn.secondary:hover { background: #1c1c1c; }
     .page-actions .btn:nth-child(2) .material-symbols-rounded { background: linear-gradient(135deg, #d97706, #fbbf24); box-shadow: 0 5px 12px rgba(217,119,6,.30); }
     .page-actions .btn:nth-child(3) .material-symbols-rounded { background: linear-gradient(135deg, #0d9488, #2dd4bf); box-shadow: 0 5px 12px rgba(13,148,136,.30); }
+    .visitor-disabled {
+      opacity: .32 !important;
+      filter: grayscale(.55) saturate(.5);
+      box-shadow: none !important;
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+    html[data-theme="dark"] .visitor-disabled {
+      opacity: .26 !important;
+      filter: grayscale(.7) saturate(.35) brightness(.8);
+    }
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -390,9 +401,9 @@
   <section class="page-card">
     <div class="tickets-toolbar">
       <div class="page-actions">
-        <a class="btn icon-btn" href="{% url 'ticket_add' %}" {% if not user.is_superuser %}style="opacity:.45;pointer-events:none;cursor:not-allowed" title="الزائر للعرض فقط"{% endif %}><span class="material-symbols-rounded">note_add</span>طلب جديد</a>
-        <a class="btn secondary icon-btn" href="{% url 'customer_add' %}" {% if not user.is_superuser %}style="opacity:.45;pointer-events:none;cursor:not-allowed" title="الزائر للعرض فقط"{% endif %}><span class="material-symbols-rounded">person_add</span>عميل جديد</a>
-        <a class="btn secondary icon-btn" href="{% url 'device_add' %}" {% if not user.is_superuser %}style="opacity:.45;pointer-events:none;cursor:not-allowed" title="الزائر للعرض فقط"{% endif %}><span class="material-symbols-rounded">devices</span>جهاز جديد</a>
+        <a class="btn icon-btn {% if not user.is_superuser %}visitor-disabled{% endif %}" href="{% url 'ticket_add' %}" title="الزائر للعرض فقط"><span class="material-symbols-rounded">note_add</span>طلب جديد</a>
+        <a class="btn secondary icon-btn {% if not user.is_superuser %}visitor-disabled{% endif %}" href="{% url 'customer_add' %}" title="الزائر للعرض فقط"><span class="material-symbols-rounded">person_add</span>عميل جديد</a>
+        <a class="btn secondary icon-btn {% if not user.is_superuser %}visitor-disabled{% endif %}" href="{% url 'device_add' %}" title="الزائر للعرض فقط"><span class="material-symbols-rounded">devices</span>جهاز جديد</a>
       </div>
     </div>
     <div class="stats-grid">
@@ -475,7 +486,7 @@
               <form class="status-form" method="post" action="{% url 'ticket_status' t.id %}">
                 {% csrf_token %}
                 <fieldset {% if not user.is_superuser %}disabled{% endif %}>{{ sform.status }}</fieldset>
-                <button type="submit" class="icon-btn" title="حفظ الحالة" aria-label="حفظ الحالة" {% if not user.is_superuser %}disabled style="opacity:.45;cursor:not-allowed;pointer-events:none"{% endif %}><span class="material-symbols-rounded">save</span></button>
+                <button type="submit" class="icon-btn {% if not user.is_superuser %}visitor-disabled{% endif %}" title="حفظ الحالة" aria-label="حفظ الحالة" {% if not user.is_superuser %}disabled{% endif %}><span class="material-symbols-rounded">save</span></button>
               </form>
             </td>
             <td data-label="الفاتورة">
@@ -488,7 +499,7 @@
             <td data-label="حذف">
               <form method="post" action="{% url 'ticket_delete' t.id %}" data-confirm="تحذف الطلب رقم {{ t.id }} وفاتورته (إن وجدت)؟">
                 {% csrf_token %}
-                <button class="delete-button" type="submit" title="حذف الطلب" aria-label="حذف الطلب" {% if not user.is_superuser %}disabled style="opacity:.45;cursor:not-allowed;pointer-events:none"{% endif %}><span class="material-symbols-rounded">delete</span></button>
+                <button class="delete-button {% if not user.is_superuser %}visitor-disabled{% endif %}" type="submit" title="حذف الطلب" aria-label="حذف الطلب" {% if not user.is_superuser %}disabled{% endif %}><span class="material-symbols-rounded">delete</span></button>
               </form>
             </td>
           </tr>
@@ -512,4 +523,4 @@
       });
     });
   </script>
-{% endblock %}
+{% endblock %}ر
