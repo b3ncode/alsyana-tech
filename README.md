@@ -17,17 +17,35 @@ The visitor account is read-only .
 
 ## 📸 لقطات | Screenshots
 
-| الرئيسية (كمبيوتر) | الرئيسية (جوال) |
-|:---:|:---:|
-| ![الرئيسية على الكمبيوتر](screenshots/home-desktop.png)| ![الرئيسية على الجوال](screenshots/home-mobile.png) |
+### صور الكمبيوتر | Desktop
 
-| تسجيل الدخول (كمبيوتر) | تسجيل الدخول (جوال) |
-|:---:|:---:|
-| ![تسجيل الدخول على الكمبيوتر](screenshots/login-desktop.png) | ![تسجيل الدخول على الجوال](screenshots/login-mobile.png) |
+**الشاشة الرئيسية**
 
-| فاتورة جاهزة للطباعة |
-|:---:|
-| ![فاتورة](screenshots/invoice-desktop.png) 
+![الشاشة الرئيسية على الكمبيوتر](screenshots/home-desktop.png)
+
+**تسجيل الدخول**
+
+![تسجيل الدخول على الكمبيوتر](screenshots/login-desktop.png)
+
+**الفاتورة**
+
+![الفاتورة على الكمبيوتر](screenshots/invoice-desktop.png)
+
+### صور الجوال | Mobile
+
+<table width="100%">
+  <thead>
+    <tr><th width="50%">الشاشة الرئيسية</th><th width="50%">تسجيل الدخول</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><a href="screenshots/home-mobile.png"><img src="screenshots/home-mobile.png" alt="الشاشة الرئيسية على الجوال" width="340"></a></td>
+      <td align="center"><a href="screenshots/login-mobile.png"><img src="screenshots/login-mobile.png" alt="تسجيل الدخول على الجوال" width="340"></a></td>
+    </tr>
+  </tbody>
+</table>
+
+
 
 ## ✨ المميزات | Features
 
