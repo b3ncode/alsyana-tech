@@ -23,7 +23,7 @@ The visitor account is read-only .
 
 | تسجيل الدخول (كمبيوتر) | تسجيل الدخول (جوال) |
 |:---:|:---:|
-| ![تسجيل الدخول على الكمبيوتر](screenshots/login-desktop.png) | ![تسجيل الدخول على الجوال](screenshots/login-mobile.png) |
+| ![تسجيل الدخول على الكمبيوتر](screenshots/login-desktop.png) | ![تسجيل الدخول على الجوال](screenshots/login-mobile.jpg) |
 
 | فاتورة جاهزة للطباعة |
 |:---:|
