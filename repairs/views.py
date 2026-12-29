@@ -1,5 +1,6 @@
 import datetime
 import json
+import logging
 import os
 from datetime import timedelta
 
@@ -14,6 +15,8 @@ from django.utils import timezone
 
 from .forms import CustomerForm, DeviceForm, InvoiceForm, TicketAddForm, TicketForm, TicketStatusForm
 from .models import Customer, Device, Invoice, RepairTicket
+
+logger = logging.getLogger(__name__)
 
 FAQ_DAILY_LIMIT = 20
 
@@ -158,8 +161,9 @@ def _ask_gemini(history):
             },
         )
         return response.text, None
-    except Exception as exc:
-        return None, "تعذر الاتصال بخدمة Gemini: %s" % exc
+    except Exception:
+        logger.exception("Gemini service call failed in _ask_gemini")
+        return None, "تعذر الاتصال بخدمة Gemini. يرجى المحاولة لاحقًا."
 
 
 admin_only = user_passes_test(lambda u: u.is_superuser, login_url="/")
